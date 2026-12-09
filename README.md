@@ -1,0 +1,61 @@
+# DragonMine Z: Expanded Worlds
+
+DragonMine Z and DMZ Sparking build their worlds out of their own stones:
+Namek stone and its deepslate, the Makai strata under the demon realm,
+Sacred Kai rock, the hell stone beneath Otherworld, the beehay, vampa and
+beerus rocks of the far worlds. Outside Namek, almost none of those worlds
+have any ores at all - you can mine a whole dimension of Sacred Kai rock
+and never find a piece of coal.
+
+This mod gives every one of those stones the eight ores vanilla gives its
+own: coal, copper, iron, gold, lapis, redstone, emerald and diamond,
+generated in the layers where the host stone actually forms, dropping the
+same items and carrying the same tags as the vanilla ore they mirror.
+
+## What it does
+
+The work is tracked in this repository's issues; each piece lands behind
+its own issue:
+
+- **Sacred Kai rock** - the full ore set in `rocky_stone`, which today has
+  no working ore generation at all.
+- **Makai strata** - ores in the demon realm's stones (`demon_rock`,
+  `makai_stone`, `makai_strata_stone`, `turquoise_rock`), alongside the
+  majilite that already lives there.
+- **Hell stone** - the ore set in the hell band under Otherworld
+  (`hell_stone`, `hell_deepstone`).
+- **Far world rocks** - ores in beehay, vampa and beerus stone, and ore
+  generation for the far worlds built on vanilla stone, sandstone and
+  terracotta, which currently generate with none.
+
+## Status
+
+In development - the content is tracked in this repository's issues. Every
+feature ships behind its own config knob, and nothing is generated unless
+its setting is on.
+
+## Dependencies
+
+| | Mod | Why |
+|---|---|---|
+| Required | Minecraft | - |
+| Required | Forge | - |
+| Optional | DragonMine Z | Its stones and dimensions are this mod's hosts; without it those features find no host and place nothing. |
+| Optional | DMZ Sparking | Its far-world stones are this mod's hosts; without it those features find no host and place nothing. |
+
+## Credits
+
+- Built on [Minecraft Forge](https://files.minecraftforge.net/).
+- [DragonMine Z](https://www.curseforge.com/minecraft/mc-mods/dragonminez).
+- [DMZ Sparking](https://www.curseforge.com/minecraft/mc-mods/dmzsparking).
+
+## License
+
+GNU Lesser General Public License v2.1 - see [`LICENSE`](LICENSE).
+Copyright (c) 2026 Bitwise Madness.
+
+## AI disclosure
+
+Parts of this project were written with the assistance of AI coding tools.
+AI-assisted code, data and documentation ship only after human review by the
+maintainers.
