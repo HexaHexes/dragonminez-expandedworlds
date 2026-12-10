@@ -43,6 +43,18 @@ legacyForge {
             server()
             programArgument '--nogui'
         }
+
+        // Regenerates src/generated/resources - the OreSpawn provider profile
+        // (issue #1). Both paths are root-relative: this node project lives in
+        // versions/<node>, while the tree datagen reads and writes lives at the
+        // repository root. runData is deliberately not wired into build; the
+        // committed output is guarded by CI's drift gate instead.
+        data {
+            data()
+            programArguments.addAll '--mod', project.property('mod_id').toString(), '--all',
+                    '--output', rootProject.file('src/generated/resources').absolutePath,
+                    '--existing', rootProject.file('src/main/resources').absolutePath
+        }
     }
 
     mods {
@@ -80,14 +92,36 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+// The generated OreSpawn provider profile ships as part of the mod's
+// resources: datagen owns everything under it, CI's drift gate keeps the
+// committed copy fresh, and the jar assertion checks it made the jar.
+sourceSets.main.resources.srcDir rootProject.file('src/generated/resources')
+
 repositories {
     mavenCentral()
+    // CurseMaven - resolves mod jars by CurseForge project + file id, so a
+    // clean checkout (and CI) resolves every jar without a local folder.
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
 }
 
 dependencies {
     testImplementation platform('org.junit:junit-bom:5.10.2')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // OreSpawn 4 (OreSpawn-4.1.0.120011.jar): the generation engine every rule
+    // in this addon is routed through (issue #1). Runtime only - the provider
+    // profile is datapack JSON, so nothing here compiles against its API. The
+    // pin rides with the dependency rather than gradle.properties, which the
+    // version doctrine keeps for version bumps alone.
+    //
+    // Scoped to this node on purpose: OreSpawn does not exist for 1.21.1 or
+    // Fabric, so it must never reach the other Stonecutter nodes' classpaths.
+    modRuntimeOnly 'curse.maven:mmd-orespawn-245586:9175609'
 }
 
 test {

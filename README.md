@@ -40,12 +40,40 @@ its setting is on.
 |---|---|---|
 | Required | Minecraft | - |
 | Required | Forge | - |
+| Required | MMD OreSpawn | The engine that places this mod's ore rules. Without it they do nothing and the worlds keep their stock ores. |
 | Optional | DragonMine Z | Its stones and dimensions are this mod's hosts; without it those features find no host and place nothing. |
 | Optional | DMZ Sparking | Its far-world stones are this mod's hosts; without it those features find no host and place nothing. |
+
+## Changing what generates
+
+Ore rules ship inside the mod, and MMD OreSpawn (the engine that places them)
+merges them into a snapshot saved in each world at
+`<world>/serverconfig/orespawn-worldgen.json`. A world started after an update
+takes the rules the mod shipped with. A world you have already been playing
+keeps its own snapshot, so updating the mod changes nothing in it until you
+edit that file, or delete it to take the shipped rules again, then run
+`/orespawn reload`.
+
+Three commands cover the rest.
+
+- `/orespawn status` reports which rules are live and whether chunks are
+  waiting to regenerate.
+- `/orespawn reload` re-reads the rules and the world snapshot without a
+  restart.
+- `/orespawn retrogen [radius]` queues chunks that are already loaded, which
+  is how a change reaches ground you have already walked over.
+
+If the packaged rules are ever malformed, OreSpawn marks this mod's rules
+inactive instead of running part of them, so nothing from this mod generates
+until they read cleanly again. Removing the mod restores the worlds' stock
+generation. Pack authors tuning a released pack should edit the world snapshot
+and reload rather than wait for a mod update, because the snapshot is what the
+world actually reads.
 
 ## Credits
 
 - Built on [Minecraft Forge](https://files.minecraftforge.net/).
+- Ore placement by [MMD OreSpawn](https://github.com/SkyBlade1978/OreSpawn).
 - [DragonMine Z](https://www.curseforge.com/minecraft/mc-mods/dragonminez).
 - [DMZ Sparking](https://www.curseforge.com/minecraft/mc-mods/dmzsparking).
 

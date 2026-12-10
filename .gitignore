@@ -6,3 +6,5 @@ run/
 .idea/
 repo/
 logs/
+# Datagen's hash index: rewritten by every runData, never shipped.
+src/generated/resources/.cache
