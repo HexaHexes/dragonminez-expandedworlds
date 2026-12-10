@@ -1,0 +1,26 @@
+{
+  "ores": {
+    "dragonminez_expandedworlds:stock/namek_stone_coal": {
+      "block": "dragonminez:namek_coal_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": false,
+          "frequency": 30,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 256,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": false,
+      "retrogen": false
+    }
+  },
+  "provider_modid": "dragonminez_expandedworlds",
+  "provider_revision": 1,
+  "schema_version": 5
+}
