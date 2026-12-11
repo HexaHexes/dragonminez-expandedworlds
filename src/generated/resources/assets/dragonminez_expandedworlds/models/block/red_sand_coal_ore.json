@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dragonminez_expandedworlds:block/red_sand_coal_ore"
+  }
+}

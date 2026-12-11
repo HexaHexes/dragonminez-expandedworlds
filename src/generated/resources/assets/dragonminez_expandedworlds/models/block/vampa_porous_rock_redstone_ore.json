@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/redstone_ore"
+    "all": "dragonminez_expandedworlds:block/vampa_porous_rock_redstone_ore"
   }
 }
