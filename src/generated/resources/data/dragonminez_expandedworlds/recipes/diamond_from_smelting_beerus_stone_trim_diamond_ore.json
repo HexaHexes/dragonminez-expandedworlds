@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "diamond",
+  "ingredient": {
+    "item": "dragonminez_expandedworlds:beerus_stone_trim_diamond_ore"
+  },
+  "result": "minecraft:diamond"
+}

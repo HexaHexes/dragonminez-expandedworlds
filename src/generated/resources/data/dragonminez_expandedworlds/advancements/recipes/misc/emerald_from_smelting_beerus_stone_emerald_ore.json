@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_beerus_stone_emerald_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dragonminez_expandedworlds:beerus_stone_emerald_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "dragonminez_expandedworlds:emerald_from_smelting_beerus_stone_emerald_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_beerus_stone_emerald_ore",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dragonminez_expandedworlds:emerald_from_smelting_beerus_stone_emerald_ore"
+    ]
+  },
+  "sends_telemetry_event": false
+}

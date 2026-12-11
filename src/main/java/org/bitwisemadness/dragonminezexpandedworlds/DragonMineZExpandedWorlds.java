@@ -6,6 +6,7 @@ import com.mojang.logging.LogUtils;
 import net.neoforged.fml.common.Mod;
 *///?} elif forge {
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
  //?} else {
 /*import net.fabricmc.api.ModInitializer;
  *///?}
@@ -38,15 +39,18 @@ public final class DragonMineZExpandedWorlds {
     //? if neoforge {
     /*public DragonMineZExpandedWorlds(IEventBus modBus) {
         LOGGER.info("DragonMine Z: Expanded Worlds initialized");
+        OreVariants.register(modBus);
     }
     *///?} elif forge {
     public DragonMineZExpandedWorlds() {
         LOGGER.info("DragonMine Z: Expanded Worlds initialized");
+        OreVariants.register(FMLJavaModLoadingContext.get().getModEventBus());
     }
      //?} else {
     /*@Override
     public void onInitialize() {
         LOGGER.info("DragonMine Z: Expanded Worlds initialized");
+        OreVariants.registerAll();
     }
      *///?}
 }

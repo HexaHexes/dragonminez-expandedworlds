@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_beehay_rock_deep_diamond_ore": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "dragonminez_expandedworlds:beehay_rock_deep_diamond_ore"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "dragonminez_expandedworlds:diamond_from_blasting_beehay_rock_deep_diamond_ore"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_beehay_rock_deep_diamond_ore",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dragonminez_expandedworlds:diamond_from_blasting_beehay_rock_deep_diamond_ore"
+    ]
+  },
+  "sends_telemetry_event": false
+}

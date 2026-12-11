@@ -11,6 +11,9 @@ This mod gives every one of those stones the eight ores vanilla gives its
 own: coal, copper, iron, gold, lapis, redstone, emerald and diamond,
 generated in the layers where the host stone actually forms, dropping the
 same items and carrying the same tags as the vanilla ore they mirror.
+Every one of those blocks already exists with those drops, tags and
+furnace recipes; the worlds start placing them as their piece of the work
+below lands.
 
 ## What it does
 
