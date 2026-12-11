@@ -1,5 +1,3794 @@
 {
   "ores": {
+    "dragonminez_expandedworlds:gap/beehay_rock_coal": {
+      "block": "dragonminez_expandedworlds:beehay_rock_coal_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_copper": {
+      "block": "dragonminez_expandedworlds:beehay_rock_copper_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_coal": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_coal_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_copper": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_copper_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_diamond": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_diamond_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_emerald": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_emerald_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_gold": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_gold_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_iron_a": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_iron_b": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_lapis": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_lapis_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_dark_redstone": {
+      "block": "dragonminez_expandedworlds:beehay_rock_dark_redstone_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_dark"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_coal": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_coal_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_copper": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_copper_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_diamond": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_diamond_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_emerald": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_emerald_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_gold": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_gold_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_iron_a": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_iron_b": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_lapis": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_lapis_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_deep_redstone": {
+      "block": "dragonminez_expandedworlds:beehay_rock_deep_redstone_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock_deep"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_diamond": {
+      "block": "dragonminez_expandedworlds:beehay_rock_diamond_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_emerald": {
+      "block": "dragonminez_expandedworlds:beehay_rock_emerald_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_gold": {
+      "block": "dragonminez_expandedworlds:beehay_rock_gold_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_iron_a": {
+      "block": "dragonminez_expandedworlds:beehay_rock_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_iron_b": {
+      "block": "dragonminez_expandedworlds:beehay_rock_iron_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_lapis": {
+      "block": "dragonminez_expandedworlds:beehay_rock_lapis_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beehay_rock_redstone": {
+      "block": "dragonminez_expandedworlds:beehay_rock_redstone_ore",
+      "dimensions": {
+        "dmzsparking:beehay": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beehay_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_coal": {
+      "block": "dragonminez_expandedworlds:beerus_stone_coal_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_copper": {
+      "block": "dragonminez_expandedworlds:beerus_stone_copper_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_diamond": {
+      "block": "dragonminez_expandedworlds:beerus_stone_diamond_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_emerald": {
+      "block": "dragonminez_expandedworlds:beerus_stone_emerald_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_gold": {
+      "block": "dragonminez_expandedworlds:beerus_stone_gold_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_iron_a": {
+      "block": "dragonminez_expandedworlds:beerus_stone_iron_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_iron_b": {
+      "block": "dragonminez_expandedworlds:beerus_stone_iron_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_lapis": {
+      "block": "dragonminez_expandedworlds:beerus_stone_lapis_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_redstone": {
+      "block": "dragonminez_expandedworlds:beerus_stone_redstone_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_coal": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_coal_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_copper": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_copper_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_diamond": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_diamond_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_emerald": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_emerald_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_gold": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_gold_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_iron_a": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_iron_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_iron_b": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_iron_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_lapis": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_lapis_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/beerus_stone_trim_redstone": {
+      "block": "dragonminez_expandedworlds:beerus_stone_trim_redstone_ore",
+      "dimensions": {
+        "dmzsparking:beerus_planet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:beerus_stone_trim"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_coal": {
+      "block": "dragonminez_expandedworlds:demon_rock_coal_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_copper": {
+      "block": "dragonminez_expandedworlds:demon_rock_copper_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_diamond": {
+      "block": "dragonminez_expandedworlds:demon_rock_diamond_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_emerald": {
+      "block": "dragonminez_expandedworlds:demon_rock_emerald_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_gold": {
+      "block": "dragonminez_expandedworlds:demon_rock_gold_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_iron_a": {
+      "block": "dragonminez_expandedworlds:demon_rock_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_iron_b": {
+      "block": "dragonminez_expandedworlds:demon_rock_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_lapis": {
+      "block": "dragonminez_expandedworlds:demon_rock_lapis_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/demon_rock_redstone": {
+      "block": "dragonminez_expandedworlds:demon_rock_redstone_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:demon_rock"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_coal": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_coal_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_copper": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_copper_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_diamond": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_diamond_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_emerald": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_emerald_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_gold": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_gold_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_iron_a": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_iron_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_iron_b": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_iron_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_lapis": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_lapis_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_deepstone_redstone": {
+      "block": "dragonminez_expandedworlds:hell_deepstone_redstone_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_deepstone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_coal": {
+      "block": "dragonminez_expandedworlds:hell_stone_coal_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_copper": {
+      "block": "dragonminez_expandedworlds:hell_stone_copper_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_diamond": {
+      "block": "dragonminez_expandedworlds:hell_stone_diamond_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_emerald": {
+      "block": "dragonminez_expandedworlds:hell_stone_emerald_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_gold": {
+      "block": "dragonminez_expandedworlds:hell_stone_gold_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_iron_a": {
+      "block": "dragonminez_expandedworlds:hell_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_iron_b": {
+      "block": "dragonminez_expandedworlds:hell_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_lapis": {
+      "block": "dragonminez_expandedworlds:hell_stone_lapis_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/hell_stone_redstone": {
+      "block": "dragonminez_expandedworlds:hell_stone_redstone_ore",
+      "dimensions": {
+        "dragonminez:otherworld": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:hell_stone"
+          ],
+          "max_y": 384,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_coal": {
+      "block": "dragonminez_expandedworlds:sandstone_coal_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_copper": {
+      "block": "dragonminez_expandedworlds:sandstone_copper_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_diamond": {
+      "block": "dragonminez_expandedworlds:sandstone_diamond_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_emerald": {
+      "block": "dragonminez_expandedworlds:sandstone_emerald_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_gold": {
+      "block": "dragonminez_expandedworlds:sandstone_gold_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_iron_a": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_iron_b": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_lapis": {
+      "block": "dragonminez_expandedworlds:sandstone_lapis_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/imecka_sandstone_redstone": {
+      "block": "dragonminez_expandedworlds:sandstone_redstone_ore",
+      "dimensions": {
+        "dmzsparking:imecka": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_coal": {
+      "block": "dragonminez_expandedworlds:red_sand_coal_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_copper": {
+      "block": "dragonminez_expandedworlds:red_sand_copper_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_diamond": {
+      "block": "dragonminez_expandedworlds:red_sand_diamond_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_emerald": {
+      "block": "dragonminez_expandedworlds:red_sand_emerald_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_gold": {
+      "block": "dragonminez_expandedworlds:red_sand_gold_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_iron_a": {
+      "block": "dragonminez_expandedworlds:red_sand_iron_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_iron_b": {
+      "block": "dragonminez_expandedworlds:red_sand_iron_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_lapis": {
+      "block": "dragonminez_expandedworlds:red_sand_lapis_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_red_sand_redstone": {
+      "block": "dragonminez_expandedworlds:red_sand_redstone_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:red_sand"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_coal": {
+      "block": "dragonminez_expandedworlds:terracotta_coal_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_copper": {
+      "block": "dragonminez_expandedworlds:terracotta_copper_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_diamond": {
+      "block": "dragonminez_expandedworlds:terracotta_diamond_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_emerald": {
+      "block": "dragonminez_expandedworlds:terracotta_emerald_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_gold": {
+      "block": "dragonminez_expandedworlds:terracotta_gold_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_iron_a": {
+      "block": "dragonminez_expandedworlds:terracotta_iron_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_iron_b": {
+      "block": "dragonminez_expandedworlds:terracotta_iron_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_lapis": {
+      "block": "dragonminez_expandedworlds:terracotta_lapis_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/luud_terracotta_redstone": {
+      "block": "dragonminez_expandedworlds:terracotta_redstone_ore",
+      "dimensions": {
+        "dmzsparking:luud": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:terracotta"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_coal": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_copper": {
+      "block": "minecraft:copper_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_diamond": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_emerald": {
+      "block": "minecraft:emerald_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_gold": {
+      "block": "minecraft:gold_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_iron_a": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_iron_b": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_lapis": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/m2_stone_redstone": {
+      "block": "minecraft:redstone_ore",
+      "dimensions": {
+        "dmzsparking:m2": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_coal": {
+      "block": "dragonminez_expandedworlds:makai_stone_coal_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_copper": {
+      "block": "dragonminez_expandedworlds:makai_stone_copper_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_diamond": {
+      "block": "dragonminez_expandedworlds:makai_stone_diamond_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_emerald": {
+      "block": "dragonminez_expandedworlds:makai_stone_emerald_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_gold": {
+      "block": "dragonminez_expandedworlds:makai_stone_gold_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_iron_a": {
+      "block": "dragonminez_expandedworlds:makai_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_iron_b": {
+      "block": "dragonminez_expandedworlds:makai_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_lapis": {
+      "block": "dragonminez_expandedworlds:makai_stone_lapis_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_stone_redstone": {
+      "block": "dragonminez_expandedworlds:makai_stone_redstone_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_stone"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_coal": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_coal_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_copper": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_copper_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_diamond": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_diamond_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_emerald": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_emerald_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_gold": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_gold_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_iron_a": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_iron_b": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_lapis": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_lapis_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/makai_strata_stone_redstone": {
+      "block": "dragonminez_expandedworlds:makai_strata_stone_redstone_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:makai_strata_stone"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_coal": {
+      "block": "dragonminez_expandedworlds:sandstone_coal_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_copper": {
+      "block": "dragonminez_expandedworlds:sandstone_copper_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_diamond": {
+      "block": "dragonminez_expandedworlds:sandstone_diamond_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_emerald": {
+      "block": "dragonminez_expandedworlds:sandstone_emerald_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_gold": {
+      "block": "dragonminez_expandedworlds:sandstone_gold_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_iron_a": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_iron_b": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_lapis": {
+      "block": "dragonminez_expandedworlds:sandstone_lapis_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_sandstone_redstone": {
+      "block": "dragonminez_expandedworlds:sandstone_redstone_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_coal": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_copper": {
+      "block": "minecraft:copper_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_diamond": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_emerald": {
+      "block": "minecraft:emerald_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_gold": {
+      "block": "minecraft:gold_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_iron_a": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_iron_b": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_lapis": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/new_namek_stone_redstone": {
+      "block": "minecraft:redstone_ore",
+      "dimensions": {
+        "dmzsparking:new_namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_coal": {
+      "block": "dragonminez_expandedworlds:rocky_stone_coal_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_copper": {
+      "block": "dragonminez_expandedworlds:rocky_stone_copper_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_diamond": {
+      "block": "dragonminez_expandedworlds:rocky_stone_diamond_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_emerald": {
+      "block": "dragonminez_expandedworlds:rocky_stone_emerald_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_gold": {
+      "block": "dragonminez_expandedworlds:rocky_stone_gold_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_iron_a": {
+      "block": "dragonminez_expandedworlds:rocky_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_iron_b": {
+      "block": "dragonminez_expandedworlds:rocky_stone_iron_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_lapis": {
+      "block": "dragonminez_expandedworlds:rocky_stone_lapis_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/rocky_stone_redstone": {
+      "block": "dragonminez_expandedworlds:rocky_stone_redstone_ore",
+      "dimensions": {
+        "dragonminez:sacredkaiplanet": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:rocky_stone"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_coal": {
+      "block": "dragonminez_expandedworlds:sandstone_coal_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_copper": {
+      "block": "dragonminez_expandedworlds:sandstone_copper_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_diamond": {
+      "block": "dragonminez_expandedworlds:sandstone_diamond_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_emerald": {
+      "block": "dragonminez_expandedworlds:sandstone_emerald_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_gold": {
+      "block": "dragonminez_expandedworlds:sandstone_gold_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_iron_a": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_iron_b": {
+      "block": "dragonminez_expandedworlds:sandstone_iron_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_lapis": {
+      "block": "dragonminez_expandedworlds:sandstone_lapis_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/tuffle_sandstone_redstone": {
+      "block": "dragonminez_expandedworlds:sandstone_redstone_ore",
+      "dimensions": {
+        "dmzsparking:tuffle": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:sandstone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_coal": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_coal_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_copper": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_copper_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_diamond": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_diamond_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_emerald": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_emerald_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_gold": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_gold_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_iron_a": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_iron_b": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_iron_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_lapis": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_lapis_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/turquoise_rock_redstone": {
+      "block": "dragonminez_expandedworlds:turquoise_rock_redstone_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:turquoise_rock"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_coal": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_coal_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_copper": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_copper_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_diamond": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_diamond_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_emerald": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_emerald_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_gold": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_gold_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_iron_a": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_iron_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_iron_b": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_iron_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_lapis": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_lapis_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/vampa_porous_rock_redstone": {
+      "block": "dragonminez_expandedworlds:vampa_porous_rock_redstone_ore",
+      "dimensions": {
+        "dmzsparking:vampa": {
+          "biome_ids": [
+            "dmzsparking:vampa"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dmzsparking:vampa_porous_rock"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_coal": {
+      "block": "minecraft:deepslate_coal_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_copper": {
+      "block": "minecraft:deepslate_copper_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_diamond": {
+      "block": "minecraft:deepslate_diamond_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_emerald": {
+      "block": "minecraft:deepslate_emerald_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_gold": {
+      "block": "minecraft:deepslate_gold_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_iron_a": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_iron_b": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_lapis": {
+      "block": "minecraft:deepslate_lapis_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_deepslate_redstone": {
+      "block": "minecraft:deepslate_redstone_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:deepslate"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_coal": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_copper": {
+      "block": "minecraft:copper_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_diamond": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_emerald": {
+      "block": "minecraft:emerald_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_gold": {
+      "block": "minecraft:gold_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_iron_a": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_iron_b": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_lapis": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
+    "dragonminez_expandedworlds:gap/yardrat_stone_redstone": {
+      "block": "minecraft:redstone_ore",
+      "dimensions": {
+        "dmzsparking:yardrat": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "minecraft:stone"
+          ],
+          "max_y": 64,
+          "min_y": 0,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": true
+    },
     "dragonminez_expandedworlds:stock/demon_realm_majilite": {
       "block": "dragonminez:majilite_ore",
       "dimensions": {
@@ -2311,6 +6100,6 @@
     }
   },
   "provider_modid": "dragonminez_expandedworlds",
-  "provider_revision": 2,
+  "provider_revision": 3,
   "schema_version": 5
 }

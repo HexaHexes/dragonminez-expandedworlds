@@ -211,7 +211,7 @@ public final class ExpandedWorldsDataGen {
             final JsonObject json = new JsonObject();
             json.addProperty("schema_version", 5);
             json.addProperty("provider_modid", DragonMineZExpandedWorlds.MOD_ID);
-            json.addProperty("provider_revision", 2);
+            json.addProperty("provider_revision", 3);
             json.add("ores", ores());
             return json;
         }
@@ -226,6 +226,7 @@ public final class ExpandedWorldsDataGen {
             bandOres(ores);
             vegetaOres(ores);
             fillers(ores);
+            gapRules(ores);
             return ores;
         }
 
@@ -310,18 +311,85 @@ public final class ExpandedWorldsDataGen {
             }
         }
 
+        // Gap rules (issue #5): new content for hosts that had no ore
+        // generation at all. Every rule ships retrogen on; a named Y window
+        // pins the attempts to the host's terrain band where it differs.
+        private static void gapRules(final JsonObject ores) {
+            for (final GapHost target : GAP_CUSTOM) {
+                for (final Feature ore : GAP_ORES) {
+                    final Stock stock = windowed(ore.stock(), target.minY(), target.maxY());
+                    add(ores, "gap/" + target.host() + "_" + ore.name(),
+                            DragonMineZExpandedWorlds.MOD_ID + ":" + OreVariants.pathOf(target.host(), ore.name()),
+                            stock, true,
+                            s -> List.of(placement(target.dimension(), Hosts.ofBlocks(target.blockId()), s,
+                                    target.biomes())));
+                }
+            }
+            for (final GapFar target : GAP_FAR) {
+                for (final Feature ore : GAP_ORES) {
+                    add(ores, "gap/" + target.path() + "_" + ore.name(), target.output(ore),
+                            windowed(ore.stock(), target.minY(), target.maxY()), true,
+                            s -> List.of(placement(target.dimension(), Hosts.ofBlocks(target.host()), s,
+                                    NO_FILTER)));
+                }
+            }
+        }
+
+        // Null bounds keep the vanilla band's window (that host fills the
+        // whole column); named bounds pin the window to the terrain band.
+        private static Stock windowed(final Stock stock, final Integer minY, final Integer maxY) {
+            return minY == null ? stock : stock.withY(minY, maxY);
+        }
+
+        /**
+         * Custom hosts: one block each, one dimension each. A null window
+         * keeps the vanilla band; turquoise is pinned to the band DMZ's own
+         * majilite feature proves it occupies, hell spans the dimension
+         * (its surface rule is noise-gated, not Y-banded), the flat far
+         * worlds sit in y 0..64, and the beerus planet spans its range.
+         */
+        private record GapHost(String host, String dimension, Integer minY, Integer maxY,
+                List<String> biomes) {
+            String blockId() {
+                return OreVariants.hostNamespace(host) + ":" + host;
+            }
+        }
+
+        /**
+         * Far worlds: only the plain host blocks the land features actually
+         * place carry rules - stone and deepslate keep the vanilla ore
+         * blocks (already host-matched), the other three use ours. m2 and
+         * new_namek build no deepslate, and only yardrat carries it.
+         */
+        private record GapFar(String path, String dimension, String host, String family,
+                int minY, int maxY) {
+            String output(final Feature ore) {
+                return switch (family) {
+                    case "stone" -> "minecraft:" + ore.stem();
+                    case "deepslate" -> "minecraft:deepslate_" + ore.stem();
+                    default -> DragonMineZExpandedWorlds.MOD_ID + ":"
+                            + OreVariants.pathOf(host.substring(host.indexOf(':') + 1), ore.name());
+                };
+            }
+        }
+
         // OreSpawn caps a rule's frequency at 64 attempts per chunk, and
         // vanilla's iron_upper counts 90, so that feature ships as two
         // rules summing to 90 - attempts are independent either way.
         private static void add(final JsonObject ores, final String path, final String block, final Stock stock,
                 final Function<Stock, List<Placement>> factory) {
+            add(ores, path, block, stock, false, factory);
+        }
+
+        private static void add(final JsonObject ores, final String path, final String block, final Stock stock,
+                final boolean retrogen, final Function<Stock, List<Placement>> factory) {
             if (stock.frequency() <= MAX_FREQUENCY) {
-                ores.add(id(path), rule(block, factory.apply(stock)));
+                ores.add(id(path), rule(block, factory.apply(stock), retrogen));
                 return;
             }
-            ores.add(id(path + "_a"), rule(block, factory.apply(stock.withFrequency(MAX_FREQUENCY))));
+            ores.add(id(path + "_a"), rule(block, factory.apply(stock.withFrequency(MAX_FREQUENCY)), retrogen));
             ores.add(id(path + "_b"),
-                    rule(block, factory.apply(stock.withFrequency(stock.frequency() - MAX_FREQUENCY))));
+                    rule(block, factory.apply(stock.withFrequency(stock.frequency() - MAX_FREQUENCY)), retrogen));
         }
 
         // One dimension's copy of a rule: the stock feature's numbers over
@@ -351,10 +419,11 @@ public final class ExpandedWorldsDataGen {
             return new Placement(dimension, body);
         }
 
-        // A rule places one block through one or more dimensions. Both
-        // flags stay on: suppression already removed the stock step, so
-        // nothing here can double-generate.
-        private static JsonObject rule(final String block, final List<Placement> placements) {
+        // A rule places one block through one or more dimensions. Stock
+        // rules keep retrogen off - their chunks already hold the ores;
+        // gap rules flip it on - their chunks are empty and get backfilled.
+        private static JsonObject rule(final String block, final List<Placement> placements,
+                final boolean retrogen) {
             final JsonObject dimensions = new JsonObject();
             for (final Placement placement : placements) {
                 dimensions.add(placement.dimension(), placement.body());
@@ -362,7 +431,7 @@ public final class ExpandedWorldsDataGen {
             final JsonObject rule = new JsonObject();
             rule.addProperty("block", block);
             rule.addProperty("enabled", true);
-            rule.addProperty("retrogen", false);
+            rule.addProperty("retrogen", retrogen);
             rule.add("dimensions", dimensions);
             return rule;
         }
@@ -386,6 +455,17 @@ public final class ExpandedWorldsDataGen {
         private static final String DEMON = "dragonminez:demon_realm";
         private static final String VEGETA = "dmzsparking:vegeta";
         private static final String OVERWORLD = "minecraft:overworld";
+        private static final String SACRED = "dragonminez:sacredkaiplanet";
+        private static final String OTHERWORLD = "dragonminez:otherworld";
+        private static final String BEEHAY = "dmzsparking:beehay";
+        private static final String BEERUS = "dmzsparking:beerus_planet";
+        private static final String VAMPA = "dmzsparking:vampa";
+        private static final String YARDRAT = "dmzsparking:yardrat";
+        private static final String M2 = "dmzsparking:m2";
+        private static final String NEW_NAMEK = "dmzsparking:new_namek";
+        private static final String IMECKA = "dmzsparking:imecka";
+        private static final String TUFFLE = "dmzsparking:tuffle";
+        private static final String LUUD = "dmzsparking:luud";
 
         private static final String UNIFORM = "uniform";
         private static final String TRIANGLE = "triangle";
@@ -410,6 +490,49 @@ public final class ExpandedWorldsDataGen {
                 "dmzsparking:vegeta_steppe",
                 "dmzsparking:vegeta_violettwald");
         private static final List<String> ROCKY_BIOMES = List.of("dragonminez:rocky");
+
+        // The vampa dimension's second biome carries no land feature, so
+        // its rules name the one biome whose terrain actually forms.
+        private static final List<String> VAMPA_BIOMES = List.of("dmzsparking:vampa");
+
+        // The gap rules' per-ore numbers: the first-listed vanilla band of
+        // each type, except emerald - vanilla's overworld has no emerald
+        // band, so DMZ's namek emerald numbers stand in.
+        private static final List<Feature> GAP_ORES = List.of(
+                Feature.of("coal", Stock.of(30.0, 17, 136, 320, 0.0, UNIFORM)),
+                Feature.of("copper", Stock.of(16.0, 10, -16, 112, 0.0, TRIANGLE)),
+                Feature.of("iron", Stock.of(90.0, 9, 80, 384, 0.0, TRIANGLE)),
+                Feature.of("gold", Stock.of(4.0, 9, -64, 32, 0.5, TRIANGLE)),
+                Feature.of("redstone", Stock.of(4.0, 8, -64, 15, 0.0, UNIFORM)),
+                Feature.of("lapis", Stock.of(2.0, 7, -32, 32, 0.0, TRIANGLE)),
+                Feature.of("diamond", Stock.of(7.0, 4, -144, 16, 0.5, TRIANGLE)),
+                Feature.of("emerald", Stock.of(4.0, 3, -64, 128, 0.0, UNIFORM)));
+
+        private static final List<GapHost> GAP_CUSTOM = List.of(
+                new GapHost("rocky_stone", SACRED, null, null, NO_FILTER),
+                new GapHost("demon_rock", DEMON, null, null, NO_FILTER),
+                new GapHost("makai_stone", DEMON, null, null, NO_FILTER),
+                new GapHost("makai_strata_stone", DEMON, null, null, NO_FILTER),
+                new GapHost("turquoise_rock", DEMON, 288, 348, NO_FILTER),
+                new GapHost("hell_stone", OTHERWORLD, -64, 384, NO_FILTER),
+                new GapHost("hell_deepstone", OTHERWORLD, -64, 384, NO_FILTER),
+                new GapHost("beehay_rock", BEEHAY, 0, 64, NO_FILTER),
+                new GapHost("beehay_rock_dark", BEEHAY, 0, 64, NO_FILTER),
+                new GapHost("beehay_rock_deep", BEEHAY, 0, 64, NO_FILTER),
+                new GapHost("beerus_stone", BEERUS, -64, 320, NO_FILTER),
+                new GapHost("beerus_stone_trim", BEERUS, -64, 320, NO_FILTER),
+                new GapHost("vampa_porous_rock", VAMPA, 0, 64, VAMPA_BIOMES));
+
+        private static final List<GapFar> GAP_FAR = List.of(
+                new GapFar("yardrat_stone", YARDRAT, "minecraft:stone", "stone", 0, 64),
+                new GapFar("yardrat_deepslate", YARDRAT, "minecraft:deepslate", "deepslate", 0, 64),
+                new GapFar("m2_stone", M2, "minecraft:stone", "stone", 0, 64),
+                new GapFar("new_namek_stone", NEW_NAMEK, "minecraft:stone", "stone", 0, 64),
+                new GapFar("new_namek_sandstone", NEW_NAMEK, "minecraft:sandstone", "ours", 0, 64),
+                new GapFar("imecka_sandstone", IMECKA, "minecraft:sandstone", "ours", 0, 64),
+                new GapFar("tuffle_sandstone", TUFFLE, "minecraft:sandstone", "ours", 0, 64),
+                new GapFar("luud_terracotta", LUUD, "minecraft:terracotta", "ours", 0, 64),
+                new GapFar("luud_red_sand", LUUD, "minecraft:red_sand", "ours", 0, 64));
 
         private static final Hosts STONE_HOSTS = Hosts.ofTags("minecraft:stone_ore_replaceables");
         private static final Hosts DEEPSLATE_HOSTS = Hosts.ofTags("minecraft:deepslate_ore_replaceables");
@@ -485,6 +608,10 @@ public final class ExpandedWorldsDataGen {
             }
 
             Stock withFrequency(final double frequency) {
+                return new Stock(frequency, quantity, minY, maxY, air, height, pattern);
+            }
+
+            Stock withY(final int minY, final int maxY) {
                 return new Stock(frequency, quantity, minY, maxY, air, height, pattern);
             }
         }
