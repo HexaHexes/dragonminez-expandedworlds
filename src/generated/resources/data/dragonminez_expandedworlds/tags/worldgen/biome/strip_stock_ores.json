@@ -1,0 +1,61 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dragonminez:ajissa_plains",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namekian_rivers",
+      "required": false
+    },
+    {
+      "id": "dragonminez:sacred_land",
+      "required": false
+    },
+    {
+      "id": "dragonminez:rocky",
+      "required": false
+    },
+    {
+      "id": "dragonminez:second_demon_world",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_badlands",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_crags",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_green",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_meadow",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ostwald",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_river",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_sea",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_steppe",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_violettwald",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dragonminez:namek_coal_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_copper_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_diamond_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_emerald_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_gold_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_iron_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_lapis_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_redstone_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_kikono_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_gete_debris_large_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namek_gete_debris_small_placed",
+      "required": false
+    },
+    {
+      "id": "dragonminez:demon_realm_majilite_ore_placed",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_coal_upper",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_coal_lower",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_iron_upper",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_iron_middle",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_iron_small",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_lapis_buried",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ore_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_coal_upper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_coal_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_iron_upper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_iron_middle",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_iron_small",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_gold",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_gold_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_redstone",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_redstone_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_diamond",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_diamond_large",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_diamond_buried",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_lapis",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_lapis_buried",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_copper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_granite_upper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_granite_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_diorite_upper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_diorite_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_andesite_upper",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_andesite_lower",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_dirt",
+      "required": false
+    },
+    {
+      "id": "minecraft:ore_gravel",
+      "required": false
+    }
+  ]
+}
