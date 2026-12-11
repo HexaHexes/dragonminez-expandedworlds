@@ -1,0 +1,5 @@
+{
+  "type": "forge:remove_features",
+  "biomes": "#dragonminez_expandedworlds:strip_stock_ores",
+  "features": "#dragonminez_expandedworlds:strip_stock_ores"
+}

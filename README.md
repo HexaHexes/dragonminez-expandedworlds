@@ -40,11 +40,18 @@ its setting is on.
 |---|---|---|
 | Required | Minecraft | - |
 | Required | Forge | - |
-| Required | MMD OreSpawn | The engine that places this mod's ore rules. Without it they do nothing and the worlds keep their stock ores. |
+| Required | MMD OreSpawn | The engine that places this mod's ore rules. Without it they do nothing - and this mod's suppression keeps the stock ore steps stripped while it is loaded, so those dimensions then hold no ores at all. Put OreSpawn back, or remove this mod as well. |
 | Optional | DragonMine Z | Its stones and dimensions are this mod's hosts; without it those features find no host and place nothing. |
 | Optional | DMZ Sparking | Its far-world stones are this mod's hosts; without it those features find no host and place nothing. |
 
 ## Changing what generates
+
+Two things decide what those dimensions contain. While this mod is
+loaded, its `forge:remove_features` biome modifiers strip every stock
+DragonMine Z and DMZ Sparking ore step from the biomes that carry one,
+so the stock ores never double against this mod's rules; removing the
+mod puts those steps back exactly as they were. The vanilla overworld,
+Nether and End are never touched.
 
 Ore rules ship inside the mod, and MMD OreSpawn (the engine that places them)
 merges them into a snapshot saved in each world at
@@ -65,10 +72,11 @@ Three commands cover the rest.
 
 If the packaged rules are ever malformed, OreSpawn marks this mod's rules
 inactive instead of running part of them, so nothing from this mod generates
-until they read cleanly again. Removing the mod restores the worlds' stock
-generation. Pack authors tuning a released pack should edit the world snapshot
-and reload rather than wait for a mod update, because the snapshot is what the
-world actually reads.
+until they read cleanly again - and with the stock steps stripped too, the
+affected dimensions sit empty rather than doubled. Removing the mod restores
+the worlds' stock generation. Pack authors tuning a released pack should edit
+the world snapshot and reload rather than wait for a mod update, because the
+snapshot is what the world actually reads.
 
 ## Credits
 
