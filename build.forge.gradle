@@ -132,8 +132,13 @@ dependencies {
     // Optional host mods: datagen composes the ore textures from their stone
     // textures, so CI's drift run needs the jars on the classpath. Exact pins
     // (DMZ 2.2.1, DMZ Sparking 1.5.1), runtime only - nothing compiles here.
+    // DMZ's mods.toml requires curios, geckolib and terrablender, so their
+    // pins ride along or FML refuses to load the whole set.
     modRuntimeOnly 'maven.modrinth:dragonminez:GTkzwpju'
     modRuntimeOnly 'curse.maven:dmzsparking-1663613:9657085'
+    modRuntimeOnly 'maven.modrinth:curios:IPQlZkz1'
+    modRuntimeOnly 'maven.modrinth:geckolib:l8N3pwg6'
+    modRuntimeOnly 'maven.modrinth:terrablender:IfcgopfA'
 }
 
 test {
