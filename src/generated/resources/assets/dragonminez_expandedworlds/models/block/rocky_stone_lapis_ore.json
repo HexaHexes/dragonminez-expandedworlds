@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/lapis_ore"
+    "all": "dragonminez_expandedworlds:block/rocky_stone_lapis_ore"
   }
 }

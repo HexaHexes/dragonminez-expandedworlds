@@ -67,5 +67,19 @@ public final class SmokeGameTests {
         }
         helper.succeed();
     }
+
+    /** Every ore variant ships its composed host-matched texture. */
+    @GameTest(template = "empty")
+    public static void ore_textures_exist(GameTestHelper helper) {
+        for (final String host : OreVariants.hosts()) {
+            for (final String ore : OreVariants.ores()) {
+                final String path = "/assets/dragonminez_expandedworlds/textures/block/"
+                        + OreVariants.pathOf(host, ore) + ".png";
+                helper.assertTrue(SmokeGameTests.class.getResource(path) != null,
+                        "missing texture " + path);
+            }
+        }
+        helper.succeed();
+    }
 }
 //?}

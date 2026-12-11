@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/copper_ore"
+    "all": "dragonminez_expandedworlds:block/makai_stone_copper_ore"
   }
 }

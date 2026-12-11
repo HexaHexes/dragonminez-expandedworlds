@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/iron_ore"
+    "all": "dragonminez_expandedworlds:block/beehay_rock_deep_iron_ore"
   }
 }

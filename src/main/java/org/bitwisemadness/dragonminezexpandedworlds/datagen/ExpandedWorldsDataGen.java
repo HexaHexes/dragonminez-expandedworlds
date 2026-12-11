@@ -2,9 +2,14 @@ package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
 //? if forge {
 import com.google.common.hash.HashCode;
+import com.google.common.hash.Hashing;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +18,9 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.zip.Adler32;
+import java.util.zip.CRC32;
+import javax.imageio.ImageIO;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -26,6 +34,7 @@ import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
@@ -33,11 +42,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraftforge.client.model.generators.BlockStateProvider;
 import net.minecraftforge.common.data.BlockTagsProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModContainer;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
 import org.bitwisemadness.dragonminezexpandedworlds.OreVariants;
@@ -87,7 +97,7 @@ public final class ExpandedWorldsDataGen {
         event.getGenerator().addProvider(event.includeServer(), dual(new OreSpawnProfile(output)));
         event.getGenerator().addProvider(event.includeServer(), dual(new StockOreSuppression(output)));
         event.getGenerator().addProvider(event.includeClient(),
-                dual(new VariantBlockStates(output, event.getExistingFileHelper())));
+                new VariantAssets(output, event.getExistingFileHelper()));
         event.getGenerator().addProvider(event.includeServer(), dual(new LootTableProvider(output, Set.of(),
                 List.of(new LootTableProvider.SubProviderEntry(VariantBlockLoot::new, LootContextParamSets.BLOCK)))));
         final BlockTagsProvider blockTags =
@@ -631,25 +641,260 @@ public final class ExpandedWorldsDataGen {
                 "minecraft:ore_gravel");
     }
 
-    // Blockstates and models for the ore variants: a cube_all block reusing
-    // the vanilla ore texture, with an item model pointing at that block.
-    private static final class VariantBlockStates extends BlockStateProvider {
+    // Blockstates, models and the composed texture for every ore variant:
+    // each texture is the host stone with the vanilla ore's specks stamped
+    // over it, so the block reads as ore in its own surrounding stone.
+    private static final class VariantAssets implements DataProvider {
 
-        private VariantBlockStates(final PackOutput output, final ExistingFileHelper existingFileHelper) {
-            super(output, DragonMineZExpandedWorlds.MOD_ID, existingFileHelper);
+        private final PackOutput.PathProvider blockstates;
+        private final PackOutput.PathProvider blockModels;
+        private final PackOutput.PathProvider itemModels;
+        private final PackOutput.PathProvider textures;
+        private final ExistingFileHelper existingFiles;
+
+        private VariantAssets(final PackOutput output, final ExistingFileHelper existingFiles) {
+            this.blockstates = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "blockstates");
+            this.blockModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/block");
+            this.itemModels = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "models/item");
+            this.textures = output.createPathProvider(PackOutput.Target.RESOURCE_PACK, "textures/block");
+            this.existingFiles = existingFiles;
         }
 
         @Override
-        protected void registerStatesAndModels() {
+        public CompletableFuture<?> run(final CachedOutput cache) {
+            final List<CompletableFuture<?>> writes = new ArrayList<>();
             for (final String host : OreVariants.hosts()) {
                 for (final String ore : OreVariants.ores()) {
-                    final String path = OreVariants.pathOf(host, ore);
-                    simpleBlock(OreVariants.block(host, ore),
-                            models().cubeAll(path, mcLoc("block/" + ore + "_ore")));
-                    itemModels().withExistingParent(path, modLoc("block/" + path));
+                    final ResourceLocation block = new ResourceLocation(DragonMineZExpandedWorlds.MOD_ID,
+                            OreVariants.pathOf(host, ore));
+                    writes.add(DataProvider.saveStable(cache, blockstate(block), this.blockstates.json(block)));
+                    writes.add(DataProvider.saveStable(cache, blockModel(block), this.blockModels.json(block)));
+                    writes.add(DataProvider.saveStable(cache, itemModel(block), this.itemModels.json(block)));
+                    writes.add(writePng(cache, this.textures.file(block, "png"), compose(host, ore)));
                 }
             }
+            return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
         }
+
+        @Override
+        public String getName() {
+            return "Ore variant assets";
+        }
+
+        private static JsonObject blockstate(final ResourceLocation block) {
+            final JsonObject model = new JsonObject();
+            model.addProperty("model", DragonMineZExpandedWorlds.MOD_ID + ":block/" + block.getPath());
+            final JsonObject variants = new JsonObject();
+            variants.add("", model);
+            final JsonObject json = new JsonObject();
+            json.add("variants", variants);
+            return json;
+        }
+
+        private static JsonObject blockModel(final ResourceLocation block) {
+            final JsonObject textures = new JsonObject();
+            textures.addProperty("all", DragonMineZExpandedWorlds.MOD_ID + ":block/" + block.getPath());
+            final JsonObject json = new JsonObject();
+            json.addProperty("parent", "minecraft:block/cube_all");
+            json.add("textures", textures);
+            return json;
+        }
+
+        private static JsonObject itemModel(final ResourceLocation block) {
+            final JsonObject json = new JsonObject();
+            json.addProperty("parent", DragonMineZExpandedWorlds.MOD_ID + ":block/" + block.getPath());
+            return json;
+        }
+
+        // Host stone base with the vanilla ore's mineral pixels over it; the
+        // speck mask is the pixel diff of the ore against vanilla stone.
+        private byte[] compose(final String host, final String ore) {
+            final BufferedImage base = asset(host, OreVariants.hostNamespace(host));
+            final BufferedImage vanilla = asset(ore + "_ore", "minecraft");
+            final BufferedImage stone = asset("stone", "minecraft");
+            final int[] composed = new int[16 * 16];
+            for (int i = 0; i < composed.length; i++) {
+                final int x = i % 16;
+                final int y = i / 16;
+                final int speck = vanilla.getRGB(x, y);
+                composed[i] = speck == stone.getRGB(x, y) ? base.getRGB(x, y) : speck;
+            }
+            return verifiedPng(composed);
+        }
+
+        // Round-trip check: a texture that does not decode back pixel for
+        // pixel would break clients at load, far from any test here.
+        private static byte[] verifiedPng(final int[] composed) {
+            final byte[] encoded = png(composed);
+            try (InputStream check = new ByteArrayInputStream(encoded)) {
+                final BufferedImage decoded = ImageIO.read(check);
+                if (decoded == null) {
+                    throw new IllegalStateException("composed texture does not decode");
+                }
+                for (int i = 0; i < composed.length; i++) {
+                    if (decoded.getRGB(i % 16, i / 16) != composed[i]) {
+                        throw new IllegalStateException("composed texture round-trip mismatch at pixel " + i);
+                    }
+                }
+            } catch (final IOException e) {
+                throw new IllegalStateException("composed texture does not decode", e);
+            }
+            return encoded;
+        }
+
+        private BufferedImage asset(final String name, final String namespace) {
+            final ResourceLocation id = new ResourceLocation(namespace, name);
+            try (InputStream stream = new ByteArrayInputStream(source(id))) {
+                final BufferedImage image = ImageIO.read(stream);
+                if (image == null || image.getWidth() != 16 || image.getHeight() != 16) {
+                    throw new IllegalStateException("source texture is not 16x16: " + id);
+                }
+                return image;
+            } catch (final IOException e) {
+                throw new IllegalStateException("unreadable source texture: " + id, e);
+            }
+        }
+
+        // Vanilla textures live in the helper's packs, other mods' textures
+        // on the datagen classpath or in the mod file FML already opened.
+        private byte[] source(final ResourceLocation id) {
+            try (InputStream stream = this.existingFiles.getResource(id, PackType.CLIENT_RESOURCES,
+                    ".png", "textures/block").open()) {
+                return stream.readAllBytes();
+            } catch (final IOException fromHelper) {
+                final String path = "assets/" + id.getNamespace() + "/textures/block/" + id.getPath() + ".png";
+                final ClassLoader[] loaders = {VariantAssets.class.getClassLoader(),
+                        Thread.currentThread().getContextClassLoader()};
+                for (final ClassLoader loader : loaders) {
+                    if (loader == null) {
+                        continue;
+                    }
+                    final InputStream stream = loader.getResourceAsStream(path);
+                    if (stream != null) {
+                        try (InputStream in = stream) {
+                            return in.readAllBytes();
+                        } catch (final IOException e) {
+                            throw new IllegalStateException("unreadable source texture: " + id, e);
+                        }
+                    }
+                }
+                final byte[] fromModFile = fromModFile(id, path);
+                if (fromModFile != null) {
+                    return fromModFile;
+                }
+                throw new IllegalStateException("missing source texture: " + id, fromHelper);
+            }
+        }
+
+        private static byte[] fromModFile(final ResourceLocation id, final String path) {
+            final ModContainer container = ModList.get().getModContainerById(id.getNamespace()).orElse(null);
+            if (container == null) {
+                return null;
+            }
+            final Path file = container.getModInfo().getOwningFile().getFile().getSecureJar()
+                    .getPath("assets", id.getNamespace(), "textures", "block", id.getPath() + ".png");
+            if (file == null || !Files.exists(file)) {
+                return null;
+            }
+            try (InputStream stream = Files.newInputStream(file)) {
+                return stream.readAllBytes();
+            } catch (final IOException e) {
+                throw new IllegalStateException("unreadable source texture: " + id, e);
+            }
+        }
+
+        private static CompletableFuture<?> writePng(final CachedOutput cache, final Path path, final byte[] png) {
+            try {
+                cache.writeIfNeeded(path, png, Hashing.sha256().hashBytes(png));
+                return CompletableFuture.completedFuture(null);
+            } catch (final IOException e) {
+                return CompletableFuture.failedFuture(e);
+            }
+        }
+
+        // PNG of filter-0 rows inside zlib stored blocks: byte-identical on
+        // every platform and JDK vendor, which the CI drift gate requires.
+        private static byte[] png(final int[] argb) {
+            final int width = 16;
+            final int height = argb.length / width;
+            final byte[] raw = new byte[height * (1 + width * 4)];
+            int at = 0;
+            for (int y = 0; y < height; y++) {
+                raw[at++] = 0;
+                for (int x = 0; x < width; x++) {
+                    final int pixel = argb[y * width + x];
+                    raw[at++] = (byte) (pixel >>> 16);
+                    raw[at++] = (byte) (pixel >>> 8);
+                    raw[at++] = (byte) pixel;
+                    raw[at++] = (byte) (pixel >>> 24);
+                }
+            }
+            if (raw.length > 0xFFFF) {
+                throw new IllegalStateException("texture too large to encode");
+            }
+            final byte[] idat = new byte[7 + raw.length + 4];
+            idat[0] = 0x78;
+            idat[1] = 0x01;
+            idat[2] = 0x01;
+            idat[3] = (byte) raw.length;
+            idat[4] = (byte) (raw.length >>> 8);
+            idat[5] = (byte) ~raw.length;
+            idat[6] = (byte) (~raw.length >>> 8);
+            System.arraycopy(raw, 0, idat, 7, raw.length);
+            final Adler32 adler = new Adler32();
+            adler.update(raw);
+            final long sum = adler.getValue();
+            final int tail = 7 + raw.length;
+            idat[tail] = (byte) (sum >>> 24);
+            idat[tail + 1] = (byte) (sum >>> 16);
+            idat[tail + 2] = (byte) (sum >>> 8);
+            idat[tail + 3] = (byte) sum;
+            final byte[] ihdr = new byte[13];
+            ihdr[2] = (byte) (width >>> 8);
+            ihdr[3] = (byte) width;
+            ihdr[6] = (byte) (height >>> 8);
+            ihdr[7] = (byte) height;
+            ihdr[8] = 8;
+            ihdr[9] = 6;
+            return concat(PNG_SIGNATURE, chunk("IHDR", ihdr), chunk("IDAT", idat), chunk("IEND", new byte[0]));
+        }
+
+        private static byte[] chunk(final String type, final byte[] data) {
+            final byte[] out = new byte[12 + data.length];
+            out[0] = (byte) (data.length >>> 24);
+            out[1] = (byte) (data.length >>> 16);
+            out[2] = (byte) (data.length >>> 8);
+            out[3] = (byte) data.length;
+            for (int i = 0; i < 4; i++) {
+                out[4 + i] = (byte) type.charAt(i);
+            }
+            System.arraycopy(data, 0, out, 8, data.length);
+            final CRC32 crc = new CRC32();
+            crc.update(out, 4, 4 + data.length);
+            final long sum = crc.getValue();
+            final int tail = 8 + data.length;
+            out[tail] = (byte) (sum >>> 24);
+            out[tail + 1] = (byte) (sum >>> 16);
+            out[tail + 2] = (byte) (sum >>> 8);
+            out[tail + 3] = (byte) sum;
+            return out;
+        }
+
+        private static byte[] concat(final byte[]... parts) {
+            int size = 0;
+            for (final byte[] part : parts) {
+                size += part.length;
+            }
+            final byte[] out = new byte[size];
+            int at = 0;
+            for (final byte[] part : parts) {
+                System.arraycopy(part, 0, out, at, part.length);
+                at += part.length;
+            }
+            return out;
+        }
+
+        private static final byte[] PNG_SIGNATURE = {(byte) 0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A};
     }
 
     // Vanilla ore loot: silk touch yields the block, otherwise the drop with

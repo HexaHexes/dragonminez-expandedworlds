@@ -51,6 +51,18 @@
     "dragonminez_expandedworlds:vampa_porous_rock_gold_ore",
     "dragonminez_expandedworlds:vampa_porous_rock_diamond_ore",
     "dragonminez_expandedworlds:vampa_porous_rock_emerald_ore",
-    "dragonminez_expandedworlds:vampa_porous_rock_redstone_ore"
+    "dragonminez_expandedworlds:vampa_porous_rock_redstone_ore",
+    "dragonminez_expandedworlds:sandstone_gold_ore",
+    "dragonminez_expandedworlds:sandstone_diamond_ore",
+    "dragonminez_expandedworlds:sandstone_emerald_ore",
+    "dragonminez_expandedworlds:sandstone_redstone_ore",
+    "dragonminez_expandedworlds:terracotta_gold_ore",
+    "dragonminez_expandedworlds:terracotta_diamond_ore",
+    "dragonminez_expandedworlds:terracotta_emerald_ore",
+    "dragonminez_expandedworlds:terracotta_redstone_ore",
+    "dragonminez_expandedworlds:red_sand_gold_ore",
+    "dragonminez_expandedworlds:red_sand_diamond_ore",
+    "dragonminez_expandedworlds:red_sand_emerald_ore",
+    "dragonminez_expandedworlds:red_sand_redstone_ore"
   ]
 }

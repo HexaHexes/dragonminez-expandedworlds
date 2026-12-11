@@ -51,7 +51,10 @@ public final class OreVariants {
         "beehay_rock_deep",
         "beerus_stone",
         "beerus_stone_trim",
-        "vampa_porous_rock"
+        "vampa_porous_rock",
+        "sandstone",
+        "terracotta",
+        "red_sand"
     };
 
     private static final String[] ORES = {
@@ -134,6 +137,21 @@ public final class OreVariants {
     /** The Forge interop item tag, e.g. {@code forge:ores/coal}. */
     public static TagKey<Item> forgeItemTag(final String ore) {
         return TagKey.create(Registries.ITEM, id("forge", "ores/" + ore));
+    }
+
+    /**
+     * The namespace whose {@code textures/block/<host>.png} is this host's
+     * stone, so the datagen can compose each ore texture from the real host.
+     */
+    public static String hostNamespace(final String host) {
+        return switch (host) {
+            case "rocky_stone", "demon_rock", "makai_stone", "makai_strata_stone",
+                 "turquoise_rock", "hell_stone", "hell_deepstone" -> "dragonminez";
+            case "beehay_rock", "beehay_rock_dark", "beehay_rock_deep",
+                 "beerus_stone", "beerus_stone_trim", "vampa_porous_rock" -> "dmzsparking";
+            case "sandstone", "terracotta", "red_sand" -> "minecraft";
+            default -> throw new IllegalStateException("unknown host " + host);
+        };
     }
 
     // 1.20.1 has the two-arg constructor only where Forge backported the

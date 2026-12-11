@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/copper_ore"
+    "all": "dragonminez_expandedworlds:block/hell_deepstone_copper_ore"
   }
 }

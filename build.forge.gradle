@@ -106,6 +106,12 @@ repositories {
         url = 'https://cursemaven.com'
         content { includeGroup 'curse.maven' }
     }
+    // Modrinth maven - same guarantee for Modrinth-exclusive mods.
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
 }
 
 dependencies {
@@ -122,6 +128,17 @@ dependencies {
     // Scoped to this node on purpose: OreSpawn does not exist for 1.21.1 or
     // Fabric, so it must never reach the other Stonecutter nodes' classpaths.
     modRuntimeOnly 'curse.maven:mmd-orespawn-245586:9175609'
+
+    // Optional host mods: datagen composes the ore textures from their stone
+    // textures, so CI's drift run needs the jars on the classpath. Exact pins
+    // (DMZ 2.2.1, DMZ Sparking 1.5.1), runtime only - nothing compiles here.
+    // DMZ's mods.toml requires curios, geckolib and terrablender, so their
+    // pins ride along or FML refuses to load the whole set.
+    modRuntimeOnly 'maven.modrinth:dragonminez:GTkzwpju'
+    modRuntimeOnly 'curse.maven:dmzsparking-1663613:9657085'
+    modRuntimeOnly 'maven.modrinth:curios:IPQlZkz1'
+    modRuntimeOnly 'maven.modrinth:geckolib:l8N3pwg6'
+    modRuntimeOnly 'maven.modrinth:terrablender:IfcgopfA'
 }
 
 test {

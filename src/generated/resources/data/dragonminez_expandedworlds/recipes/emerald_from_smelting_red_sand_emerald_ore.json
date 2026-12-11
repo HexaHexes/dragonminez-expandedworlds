@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 1.0,
+  "group": "emerald",
+  "ingredient": {
+    "item": "dragonminez_expandedworlds:red_sand_emerald_ore"
+  },
+  "result": "minecraft:emerald"
+}

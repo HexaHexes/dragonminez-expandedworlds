@@ -51,6 +51,18 @@
     "dragonminez_expandedworlds:vampa_porous_rock_coal_ore",
     "dragonminez_expandedworlds:vampa_porous_rock_copper_ore",
     "dragonminez_expandedworlds:vampa_porous_rock_iron_ore",
-    "dragonminez_expandedworlds:vampa_porous_rock_lapis_ore"
+    "dragonminez_expandedworlds:vampa_porous_rock_lapis_ore",
+    "dragonminez_expandedworlds:sandstone_coal_ore",
+    "dragonminez_expandedworlds:sandstone_copper_ore",
+    "dragonminez_expandedworlds:sandstone_iron_ore",
+    "dragonminez_expandedworlds:sandstone_lapis_ore",
+    "dragonminez_expandedworlds:terracotta_coal_ore",
+    "dragonminez_expandedworlds:terracotta_copper_ore",
+    "dragonminez_expandedworlds:terracotta_iron_ore",
+    "dragonminez_expandedworlds:terracotta_lapis_ore",
+    "dragonminez_expandedworlds:red_sand_coal_ore",
+    "dragonminez_expandedworlds:red_sand_copper_ore",
+    "dragonminez_expandedworlds:red_sand_iron_ore",
+    "dragonminez_expandedworlds:red_sand_lapis_ore"
   ]
 }

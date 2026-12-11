@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "minecraft:block/emerald_ore"
+    "all": "dragonminez_expandedworlds:block/beerus_stone_trim_emerald_ore"
   }
 }
