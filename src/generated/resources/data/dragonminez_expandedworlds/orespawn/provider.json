@@ -1,12 +1,489 @@
 {
   "ores": {
+    "dragonminez_expandedworlds:stock/demon_realm_majilite": {
+      "block": "dragonminez:majilite_ore",
+      "dimensions": {
+        "dragonminez:demon_realm": {
+          "biome_ids": [
+            "dragonminez:second_demon_world"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 9.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:turquoise_rock",
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 348,
+          "min_y": 288,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_andesite_lower": {
+      "block": "minecraft:andesite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 60,
+          "min_y": 0,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_andesite_upper": {
+      "block": "minecraft:andesite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 0.16666666666666666,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 128,
+          "min_y": 64,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_diorite_lower": {
+      "block": "minecraft:diorite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 60,
+          "min_y": 0,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_diorite_upper": {
+      "block": "minecraft:diorite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 0.16666666666666666,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 128,
+          "min_y": 64,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_dirt": {
+      "block": "minecraft:dirt",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 160,
+          "min_y": 0,
+          "quantity": 33
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_granite_lower": {
+      "block": "minecraft:granite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 60,
+          "min_y": 0,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_granite_upper": {
+      "block": "minecraft:granite",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 0.16666666666666666,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 128,
+          "min_y": 64,
+          "quantity": 64
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/filler_gravel": {
+      "block": "minecraft:gravel",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 14.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:base_stone_overworld"
+          ],
+          "max_y": 320,
+          "min_y": -64,
+          "quantity": 33
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_coal": {
+      "block": "dragonminez:namek_deepslate_coal_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 256,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_copper": {
+      "block": "dragonminez:namek_deepslate_copper_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 128,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_diamond": {
+      "block": "dragonminez:namek_deepslate_diamond_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 16,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_emerald": {
+      "block": "dragonminez:namek_deepslate_emerald_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_gold": {
+      "block": "dragonminez:namek_deepslate_gold_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_iron": {
+      "block": "dragonminez:namek_deepslate_iron_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_lapis": {
+      "block": "dragonminez:namek_deepslate_lapis_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_deepslate_redstone": {
+      "block": "dragonminez:namek_deepslate_redstone_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": 16,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_gete_large": {
+      "block": "dragonminez:gete_debris_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 1.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:namek_stone",
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": -16,
+          "min_y": -64,
+          "pattern": "normal_cloud",
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_gete_small": {
+      "block": "dragonminez:gete_debris_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 1.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone",
+            "dragonminez:namek_deepslate"
+          ],
+          "max_y": -16,
+          "min_y": -64,
+          "quantity": 2
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_kikono": {
+      "block": "dragonminez:namek_kikono_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 6.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone",
+            "dragonminez:namek_deepslate",
+            "dragonminez:namek_dirt"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
     "dragonminez_expandedworlds:stock/namek_stone_coal": {
       "block": "dragonminez:namek_coal_ore",
       "dimensions": {
         "dragonminez:namek": {
           "discard_chance_on_air_exposure": 0.0,
-          "enabled": false,
-          "frequency": 30,
+          "enabled": true,
+          "frequency": 30.0,
           "height_distribution": "uniform",
           "host_blocks": [
             "dragonminez:namek_stone"
@@ -16,11 +493,1824 @@
           "quantity": 17
         }
       },
-      "enabled": false,
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_copper": {
+      "block": "dragonminez:namek_copper_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 128,
+          "min_y": 0,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_diamond": {
+      "block": "dragonminez:namek_diamond_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 16,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_emerald": {
+      "block": "dragonminez:namek_emerald_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 3
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_gold": {
+      "block": "dragonminez:namek_gold_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_iron": {
+      "block": "dragonminez:namek_iron_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 128,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_lapis": {
+      "block": "dragonminez:namek_lapis_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/namek_stone_redstone": {
+      "block": "dragonminez:namek_redstone_ore",
+      "dimensions": {
+        "dragonminez:namek": {
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "uniform",
+          "host_blocks": [
+            "dragonminez:namek_stone"
+          ],
+          "max_y": 16,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_coal_lower_deepslate": {
+      "block": "minecraft:deepslate_coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 192,
+          "min_y": 0,
+          "quantity": 17
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 192,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_coal_lower_stone": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 192,
+          "min_y": 0,
+          "quantity": 17
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 192,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_coal_upper_deepslate": {
+      "block": "minecraft:deepslate_coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_coal_upper_stone": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_copper_deepslate": {
+      "block": "minecraft:deepslate_copper_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_copper_stone": {
+      "block": "minecraft:copper_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_buried_deepslate": {
+      "block": "minecraft:deepslate_diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_buried_stone": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_deepslate": {
+      "block": "minecraft:deepslate_diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_large_deepslate": {
+      "block": "minecraft:deepslate_diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.7,
+          "enabled": true,
+          "frequency": 0.1111111111111111,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 12
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.7,
+          "enabled": true,
+          "frequency": 0.1111111111111111,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 12
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_large_stone": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.7,
+          "enabled": true,
+          "frequency": 0.1111111111111111,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 12
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.7,
+          "enabled": true,
+          "frequency": 0.1111111111111111,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 12
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_diamond_stone": {
+      "block": "minecraft:diamond_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 7.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 16,
+          "min_y": -144,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_gold_deepslate": {
+      "block": "minecraft:deepslate_gold_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_gold_lower_deepslate": {
+      "block": "minecraft:deepslate_gold_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 0.5,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": -48,
+          "min_y": -64,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 0.5,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": -48,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_gold_lower_stone": {
+      "block": "minecraft:gold_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 0.5,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": -48,
+          "min_y": -64,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 0.5,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": -48,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_gold_stone": {
+      "block": "minecraft:gold_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.5,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -64,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_middle_deepslate": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 56,
+          "min_y": -24,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 56,
+          "min_y": -24,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_middle_stone": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 56,
+          "min_y": -24,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 56,
+          "min_y": -24,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_small_deepslate": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 72,
+          "min_y": -64,
+          "quantity": 4
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 72,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_small_stone": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 72,
+          "min_y": -64,
+          "quantity": 4
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 72,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_upper_deepslate_a": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_upper_deepslate_b": {
+      "block": "minecraft:deepslate_iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_upper_stone_a": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_iron_upper_stone_b": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_lapis_buried_deepslate": {
+      "block": "minecraft:deepslate_lapis_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_lapis_buried_stone": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_lapis_deepslate": {
+      "block": "minecraft:deepslate_lapis_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_lapis_stone": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 2.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 32,
+          "min_y": -32,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_redstone_deepslate": {
+      "block": "minecraft:deepslate_redstone_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_redstone_lower_deepslate": {
+      "block": "minecraft:deepslate_redstone_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": -32,
+          "min_y": -96,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:deepslate_ore_replaceables"
+          ],
+          "max_y": -32,
+          "min_y": -96,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_redstone_lower_stone": {
+      "block": "minecraft:redstone_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": -32,
+          "min_y": -96,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 8.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": -32,
+          "min_y": -96,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/ore_redstone_stone": {
+      "block": "minecraft:redstone_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        },
+        "minecraft:overworld": {
+          "biome_ids": [
+            "dragonminez:rocky"
+          ],
+          "discard_chance_on_air_exposure": 0.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "minecraft:stone_ore_replaceables"
+          ],
+          "max_y": 15,
+          "min_y": -64,
+          "quantity": 8
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_coal_lower": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 20.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 192,
+          "min_y": 0,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_coal_upper": {
+      "block": "minecraft:coal_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 30.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 320,
+          "min_y": 136,
+          "quantity": 17
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_copper": {
+      "block": "minecraft:copper_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 16.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 112,
+          "min_y": -16,
+          "quantity": 10
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_iron_middle": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 56,
+          "min_y": -24,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_iron_small": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 10.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 72,
+          "min_y": -64,
+          "quantity": 4
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_iron_upper_a": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 64.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_iron_upper_b": {
+      "block": "minecraft:iron_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 26.0,
+          "height_distribution": "triangle",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 384,
+          "min_y": 80,
+          "quantity": 9
+        }
+      },
+      "enabled": true,
+      "retrogen": false
+    },
+    "dragonminez_expandedworlds:stock/vegeta_ore_lapis_buried": {
+      "block": "minecraft:lapis_ore",
+      "dimensions": {
+        "dmzsparking:vegeta": {
+          "biome_ids": [
+            "dmzsparking:vegeta_badlands",
+            "dmzsparking:vegeta_crags",
+            "dmzsparking:vegeta_green",
+            "dmzsparking:vegeta_meadow",
+            "dmzsparking:vegeta_ostwald",
+            "dmzsparking:vegeta_river",
+            "dmzsparking:vegeta_sea",
+            "dmzsparking:vegeta_steppe",
+            "dmzsparking:vegeta_violettwald"
+          ],
+          "discard_chance_on_air_exposure": 1.0,
+          "enabled": true,
+          "frequency": 4.0,
+          "height_distribution": "uniform",
+          "host_tags": [
+            "dmzsparking:vegeta_fels"
+          ],
+          "max_y": 64,
+          "min_y": -64,
+          "quantity": 7
+        }
+      },
+      "enabled": true,
       "retrogen": false
     }
   },
   "provider_modid": "dragonminez_expandedworlds",
-  "provider_revision": 1,
+  "provider_revision": 2,
   "schema_version": 5
 }
