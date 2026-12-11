@@ -99,6 +99,10 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
+// Datagen owns everything under src/generated/resources; the jar and the
+// GameTest run need it on every node, not just the pack line.
+sourceSets.main.resources.srcDir rootProject.file('src/generated/resources')
+
 // The junit CI check refuses to pass an empty suite, so this stays wired in
 // every derived repo.
 repositories {
@@ -120,7 +124,7 @@ test {
 // Grade the run on the log summary: the task's exit code is not a reliable
 // signal. Keep expectedTests in sync with the @GameTest methods.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
-    def expectedTests = 1
+    def expectedTests = 2
     doLast {
         def log = file('run/logs/latest.log')
         if (!log.exists()) {

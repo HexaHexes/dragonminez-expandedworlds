@@ -61,6 +61,10 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 }
 sourceSets.main.resources.srcDir generateModMetadata
 
+// Datagen owns everything under src/generated/resources; the jar needs it
+// on every node, not just the pack line.
+sourceSets.main.resources.srcDir rootProject.file('src/generated/resources')
+
 repositories {
     mavenCentral()
 }

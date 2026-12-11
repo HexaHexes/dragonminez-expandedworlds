@@ -1,19 +1,46 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
 //? if forge {
+import com.google.common.hash.HashCode;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.Consumer;
 import java.util.function.Function;
-import net.minecraftforge.data.event.GatherDataEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.BlockLootSubProvider;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.data.recipes.RecipeCategory;
+import net.minecraft.data.recipes.RecipeProvider;
+import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.common.data.BlockTagsProvider;
+import net.minecraftforge.common.data.ExistingFileHelper;
+import net.minecraftforge.data.event.GatherDataEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
+import org.bitwisemadness.dragonminezexpandedworlds.OreVariants;
 //?} else {
 /*// No data generator outside the 1.20.1 forge node.
  *///?}
@@ -38,6 +65,11 @@ import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
  * Every rule ships with {@code retrogen: false} because the chunks those
  * steps already decorated still hold their ores.</p>
  *
+ * <p>The ore variant blocks from {@link OreVariants} get their content
+ * here too: blockstates and models over the vanilla ore textures, vanilla
+ * ore loot tables, the vanilla and Forge ore tags, and the smelting and
+ * blasting recipes vanilla itself ships for its ores.</p>
+ *
  * <p>The versioned comments above and below carry the loader split: OreSpawn,
  * and with it this data run, exists only on the 1.20.1 forge node, so the
  * other Stonecutter nodes compile an empty shell of this class.</p>
@@ -51,10 +83,95 @@ public final class ExpandedWorldsDataGen {
 
     @SubscribeEvent
     public static void gatherData(final GatherDataEvent event) {
-        event.getGenerator().addProvider(event.includeServer(),
-                new OreSpawnProfile(event.getGenerator().getPackOutput()));
-        event.getGenerator().addProvider(event.includeServer(),
-                new StockOreSuppression(event.getGenerator().getPackOutput()));
+        final PackOutput output = event.getGenerator().getPackOutput();
+        event.getGenerator().addProvider(event.includeServer(), dual(new OreSpawnProfile(output)));
+        event.getGenerator().addProvider(event.includeServer(), dual(new StockOreSuppression(output)));
+        event.getGenerator().addProvider(event.includeClient(),
+                dual(new VariantBlockStates(output, event.getExistingFileHelper())));
+        event.getGenerator().addProvider(event.includeServer(), dual(new LootTableProvider(output, Set.of(),
+                List.of(new LootTableProvider.SubProviderEntry(VariantBlockLoot::new, LootContextParamSets.BLOCK)))));
+        final BlockTagsProvider blockTags =
+                new VariantBlockTags(output, event.getLookupProvider(), event.getExistingFileHelper());
+        event.getGenerator().addProvider(event.includeServer(), dual(blockTags));
+        event.getGenerator().addProvider(event.includeServer(), dual(new VariantItemTags(output,
+                event.getLookupProvider(), blockTags.contentsGetter(), event.getExistingFileHelper())));
+        event.getGenerator().addProvider(event.includeServer(), dual(new VariantRecipes(output)));
+    }
+
+    // 1.21.1 reads singular datapack directories where 1.20.1 reads plural
+    // ones; wrapping every provider writes each file into both layouts so
+    // this one data run serves every Stonecutter node.
+    private static DataProvider dual(final DataProvider delegate) {
+        return new DataProvider() {
+
+            @Override
+            public CompletableFuture<?> run(final CachedOutput cache) {
+                return delegate.run(new DualLayoutCache(cache));
+            }
+
+            @Override
+            public String getName() {
+                return delegate.getName() + " (dual layout)";
+            }
+        };
+    }
+
+    private static final class DualLayoutCache implements CachedOutput {
+
+        private static final Map<String, String> TOP_LEVEL = Map.of(
+                "loot_tables", "loot_table",
+                "recipes", "recipe",
+                "advancements", "advancement");
+
+        private final CachedOutput delegate;
+
+        private DualLayoutCache(final CachedOutput delegate) {
+            this.delegate = delegate;
+        }
+
+        @Override
+        public void writeIfNeeded(final Path path, final byte[] content, final HashCode hash) throws IOException {
+            this.delegate.writeIfNeeded(path, content, hash);
+            final Path twin = singularTwin(path);
+            if (twin != null) {
+                this.delegate.writeIfNeeded(twin, content, hash);
+            }
+        }
+
+        // Rewrites the first directory after data/<namespace>/, plus the
+        // tag kind after data/<namespace>/tags/, where 1.21 renamed it.
+        private static Path singularTwin(final Path path) {
+            String text = path.toString().replace('\\', '/');
+            final int data = text.indexOf("/data/");
+            if (data < 0) {
+                return null;
+            }
+            final int dir = data + "/data/".length();
+            final int nsEnd = text.indexOf('/', dir);
+            if (nsEnd < 0) {
+                return null;
+            }
+            final String top = text.substring(nsEnd + 1, text.indexOf('/', nsEnd + 1) < 0 ? text.length()
+                    : text.indexOf('/', nsEnd + 1));
+            final String singular = TOP_LEVEL.get(top);
+            if (singular != null) {
+                return Path.of(text.substring(0, nsEnd + 1) + singular + text.substring(nsEnd + 1 + top.length()));
+            }
+            if ("tags".equals(top)) {
+                final int kindStart = nsEnd + "tags/".length() + 1;
+                final int kindEnd = text.indexOf('/', kindStart);
+                if (kindEnd > 0) {
+                    final String kind = text.substring(kindStart, kindEnd);
+                    if ("blocks".equals(kind)) {
+                        return Path.of(text.substring(0, kindStart) + "block" + text.substring(kindEnd));
+                    }
+                    if ("items".equals(kind)) {
+                        return Path.of(text.substring(0, kindStart) + "item" + text.substring(kindEnd));
+                    }
+                }
+            }
+            return null;
+        }
     }
 
     // Writes data/<modid>/orespawn/provider.json - the packaged provider
@@ -512,6 +629,156 @@ public final class ExpandedWorldsDataGen {
                 "minecraft:ore_andesite_lower",
                 "minecraft:ore_dirt",
                 "minecraft:ore_gravel");
+    }
+
+    // Blockstates and models for the ore variants: a cube_all block reusing
+    // the vanilla ore texture, with an item model pointing at that block.
+    private static final class VariantBlockStates extends BlockStateProvider {
+
+        private VariantBlockStates(final PackOutput output, final ExistingFileHelper existingFileHelper) {
+            super(output, DragonMineZExpandedWorlds.MOD_ID, existingFileHelper);
+        }
+
+        @Override
+        protected void registerStatesAndModels() {
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    final String path = OreVariants.pathOf(host, ore);
+                    simpleBlock(OreVariants.block(host, ore),
+                            models().cubeAll(path, mcLoc("block/" + ore + "_ore")));
+                    itemModels().withExistingParent(path, modLoc("block/" + path));
+                }
+            }
+        }
+    }
+
+    // Vanilla ore loot: silk touch yields the block, otherwise the drop with
+    // fortune and explosion decay - the helpers are vanilla's own tables.
+    private static final class VariantBlockLoot extends BlockLootSubProvider {
+
+        private VariantBlockLoot() {
+            super(Set.of(), FeatureFlags.REGISTRY.allFlags());
+        }
+
+        @Override
+        protected void generate() {
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    final Block block = OreVariants.block(host, ore);
+                    switch (ore) {
+                        case "coal" -> add(block, b -> createOreDrop(b, Items.COAL));
+                        case "copper" -> add(block, this::createCopperOreDrops);
+                        case "iron" -> add(block, b -> createOreDrop(b, Items.RAW_IRON));
+                        case "gold" -> add(block, b -> createOreDrop(b, Items.RAW_GOLD));
+                        case "diamond" -> add(block, b -> createOreDrop(b, Items.DIAMOND));
+                        case "emerald" -> add(block, b -> createOreDrop(b, Items.EMERALD));
+                        case "lapis" -> add(block, this::createLapisOreDrops);
+                        case "redstone" -> add(block, this::createRedstoneOreDrops);
+                        default -> throw new IllegalStateException("unknown ore " + ore);
+                    }
+                }
+            }
+        }
+
+        @Override
+        protected Iterable<Block> getKnownBlocks() {
+            final List<Block> blocks = new ArrayList<>();
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    blocks.add(OreVariants.block(host, ore));
+                }
+            }
+            return blocks;
+        }
+    }
+
+    // Block tags: the vanilla ore tag and tool tier tags, plus the Forge
+    // per-ore interop tags other mods' processing reads.
+    private static final class VariantBlockTags extends BlockTagsProvider {
+
+        private VariantBlockTags(final PackOutput output, final CompletableFuture<HolderLookup.Provider> lookup,
+                final ExistingFileHelper existingFileHelper) {
+            super(output, lookup, DragonMineZExpandedWorlds.MOD_ID, existingFileHelper);
+        }
+
+        @Override
+        protected void addTags(final HolderLookup.Provider provider) {
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    final Block block = OreVariants.block(host, ore);
+                    tag(OreVariants.blockTag(ore)).add(block);
+                    tag(OreVariants.forgeBlockTag(ore)).add(block);
+                    tag(BlockTags.MINEABLE_WITH_PICKAXE).add(block);
+                    tag(OreVariants.stoneToolTier(ore)
+                            ? BlockTags.NEEDS_STONE_TOOL : BlockTags.NEEDS_IRON_TOOL).add(block);
+                }
+            }
+        }
+    }
+
+    // Item tags: the vanilla ore tag and the Forge interop tag per ore type.
+    private static final class VariantItemTags extends ItemTagsProvider {
+
+        private VariantItemTags(final PackOutput output, final CompletableFuture<HolderLookup.Provider> lookup,
+                final CompletableFuture<TagsProvider.TagLookup<Block>> blockTags,
+                final ExistingFileHelper existingFileHelper) {
+            super(output, lookup, blockTags, DragonMineZExpandedWorlds.MOD_ID, existingFileHelper);
+        }
+
+        @Override
+        protected void addTags(final HolderLookup.Provider provider) {
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    tag(OreVariants.itemTag(ore)).add(OreVariants.block(host, ore).asItem());
+                    tag(OreVariants.forgeItemTag(ore)).add(OreVariants.block(host, ore).asItem());
+                }
+            }
+        }
+    }
+
+    // Smelting and blasting for the ore blocks vanilla itself can smelt;
+    // copper, iron and gold smelt from their raw drops instead.
+    private static final class VariantRecipes extends RecipeProvider {
+
+        private static final Map<String, Smelt> SMELTABLE = Map.of(
+                "coal", new Smelt(Items.COAL, 0.1F),
+                "lapis", new Smelt(Items.LAPIS_LAZULI, 0.2F),
+                "diamond", new Smelt(Items.DIAMOND, 1.0F),
+                "emerald", new Smelt(Items.EMERALD, 1.0F),
+                "redstone", new Smelt(Items.REDSTONE, 0.7F));
+
+        private VariantRecipes(final PackOutput output) {
+            super(output);
+        }
+
+        @Override
+        protected void buildRecipes(final Consumer<FinishedRecipe> consumer) {
+            for (final String host : OreVariants.hosts()) {
+                for (final String ore : OreVariants.ores()) {
+                    final Smelt smelt = SMELTABLE.get(ore);
+                    if (smelt == null) {
+                        continue;
+                    }
+                    final String path = OreVariants.pathOf(host, ore);
+                    final Block block = OreVariants.block(host, ore);
+                    SimpleCookingRecipeBuilder.smelting(Ingredient.of(block), RecipeCategory.MISC,
+                                    smelt.result(), smelt.experience(), 200)
+                            .group(ore)
+                            .unlockedBy("has_" + path, has(block))
+                            .save(consumer, new ResourceLocation(DragonMineZExpandedWorlds.MOD_ID,
+                                    ore + "_from_smelting_" + path));
+                    SimpleCookingRecipeBuilder.blasting(Ingredient.of(block), RecipeCategory.MISC,
+                                    smelt.result(), smelt.experience(), 100)
+                            .group(ore)
+                            .unlockedBy("has_" + path, has(block))
+                            .save(consumer, new ResourceLocation(DragonMineZExpandedWorlds.MOD_ID,
+                                    ore + "_from_blasting_" + path));
+                }
+            }
+        }
+
+        private record Smelt(Item result, float experience) {
+        }
     }
 }
 //?} else {
