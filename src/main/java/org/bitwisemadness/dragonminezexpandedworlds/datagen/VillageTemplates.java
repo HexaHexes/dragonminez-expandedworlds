@@ -52,9 +52,9 @@ public final class VillageTemplates implements DataProvider {
 
     private static final String JOINT_POOL_PREFIX =
             DragonMineZExpandedWorlds.MOD_ID + ":";
-    private static final String JOINT_TARGET =
+    static final String JOINT_TARGET =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street";
-    private static final String JOINT_NAME =
+    static final String JOINT_NAME =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_landmark";
     private static final String JOINT_JOINT = "rollable";
 
@@ -64,7 +64,7 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_STREET = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street";
     private static final String ID_STREET_SIDE =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street_side";
-    private static final String ID_HOUSE = "minecraft:building_entrance";
+    static final String ID_HOUSE = "minecraft:building_entrance";
     private static final String ID_HOUSE_DMZ = "dragonminez:building_entrance";
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
@@ -74,8 +74,8 @@ public final class VillageTemplates implements DataProvider {
 
     /** Per-biome materials for the rustic archetype: floor, wall, roof,
      * path, verge, plaza and window. */
-    private record Rustic(String floor, String wall, String roof, String path,
-                          String verge, String plaza, String window) {
+    record Rustic(String floor, String wall, String roof, String path,
+                  String verge, String plaza, String window) {
     }
 
     /** Per-biome materials for the modern archetype: road, sidewalk, wall,
@@ -164,7 +164,7 @@ public final class VillageTemplates implements DataProvider {
                 try (InputStream in = Files.newInputStream(source)) {
                     final CompoundTag root = NbtIo.readCompressed(in);
                     final int joints = injectDoorJoints(root,
-                            JOINT_POOL_PREFIX + town.getValue());
+                            JOINT_POOL_PREFIX + town.getValue(), JOINT_NAME, false);
                     if (joints < 1) {
                         throw new IllegalStateException(
                                 town.getKey() + " has no door with a facing - nothing to joint");
@@ -176,26 +176,26 @@ public final class VillageTemplates implements DataProvider {
             // joints pool into it); every other overworld village biome
             // gets its own palette variant under sprawl/<biome>/.
             writeTemplate(cache, "sprawl/street_straight.nbt",
-                    rusticStreet(PLAINS_RUSTIC).toTag());
+                    rusticStreet(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES).toTag());
             writeTemplate(cache, "sprawl/street_corner.nbt",
-                    rusticCorner(PLAINS_RUSTIC).toTag());
+                    rusticCorner(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES).toTag());
             writeTemplate(cache, "sprawl/house_oak.nbt",
                     rusticHouse(PLAINS_RUSTIC, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/shop.nbt",
                     rusticShop(PLAINS_RUSTIC).toTag());
             writeTemplate(cache, "sprawl/center.nbt",
-                    rusticCenter(PLAINS_RUSTIC).toTag());
+                    rusticCenter(PLAINS_RUSTIC, POOL_STREETS).toTag());
             writeModernFamily(cache, "sprawl/", PLAINS_MODERN);
             for (final Map.Entry<String, Palette> biome : BIOMES.entrySet()) {
                 final String path = "sprawl/" + biome.getKey() + "/";
                 final Rustic rustic = biome.getValue().rustic();
                 writeTemplate(cache, path + "street_straight.nbt",
-                        rusticStreet(rustic).toTag());
+                        rusticStreet(rustic, POOL_STREETS, POOL_HOUSES).toTag());
                 writeTemplate(cache, path + "street_corner.nbt",
-                        rusticCorner(rustic).toTag());
+                        rusticCorner(rustic, POOL_STREETS, POOL_HOUSES).toTag());
                 writeTemplate(cache, path + "house.nbt", rusticHouse(rustic, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "shop.nbt", rusticShop(rustic).toTag());
-                writeTemplate(cache, path + "center.nbt", rusticCenter(rustic).toTag());
+                writeTemplate(cache, path + "center.nbt", rusticCenter(rustic, POOL_STREETS).toTag());
                 writeModernFamily(cache, path, biome.getValue().modern());
             }
             // Namek additions: houses in DMZ's own door identity, so the
@@ -293,18 +293,19 @@ public final class VillageTemplates implements DataProvider {
      * A straight street: three road blocks wide with verges, joints at both
      * ends for more street and on the verges for houses.
      */
-    private static VillageScene rusticStreet(final Rustic palette) {
+    static VillageScene rusticStreet(final Rustic palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 3, 0, 8, palette.path());
         scene.box(0, 0, 0, 0, 0, 8, palette.verge());
         scene.box(4, 0, 0, 4, 0, 8, palette.verge());
-        scene.joint(2, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, POOL_STREETS,
+        scene.joint(2, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
+        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
-        scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
         return scene;
     }
@@ -313,7 +314,8 @@ public final class VillageTemplates implements DataProvider {
      * An L corner joining the two street directions, with house joints on
      * the open verges.
      */
-    private static VillageScene rusticCorner(final Rustic palette) {
+    static VillageScene rusticCorner(final Rustic palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 1, 8, 0, 3, palette.path());
         scene.box(1, 0, 4, 3, 0, 8, palette.path());
@@ -322,17 +324,17 @@ public final class VillageTemplates implements DataProvider {
         scene.box(4, 0, 4, 8, 0, 4, palette.verge());
         scene.box(0, 0, 5, 0, 0, 8, palette.verge());
         scene.box(4, 0, 5, 4, 0, 8, palette.verge());
-        scene.joint(8, 2, VillageScene.Front.EAST, ID_STREET, ID_STREET, POOL_STREETS,
+        scene.joint(8, 2, VillageScene.Front.EAST, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
+        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
-        scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
-        scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
-        scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+        scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.verge());
         return scene;
     }
@@ -365,7 +367,8 @@ public final class VillageTemplates implements DataProvider {
     }
 
     /** A rustic shop: an open shopfront with a counter under the roof. */
-    private static VillageScene rusticShop(final Rustic palette) {        final VillageScene scene = new VillageScene();
+    private static VillageScene rusticShop(final Rustic palette) {
+        final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
         scene.box(0, 1, 1, 0, 3, 4, palette.wall());
@@ -386,17 +389,17 @@ public final class VillageTemplates implements DataProvider {
      * The rustic plaza: a paved square with a water pool, street joints on
      * all four sides so the village grows outward from here.
      */
-    private static VillageScene rusticCenter(final Rustic palette) {
+    static VillageScene rusticCenter(final Rustic palette, final String streetPool) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 12, 0, 12, palette.plaza());
         scene.box(5, 0, 5, 7, 0, 7, "minecraft:water");
-        scene.joint(6, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, POOL_STREETS,
+        scene.joint(6, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, streetPool,
                 palette.plaza());
-        scene.joint(6, 12, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, POOL_STREETS,
+        scene.joint(6, 12, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, streetPool,
                 palette.plaza());
-        scene.joint(0, 6, VillageScene.Front.WEST, ID_CENTER, ID_STREET, POOL_STREETS,
+        scene.joint(0, 6, VillageScene.Front.WEST, ID_CENTER, ID_STREET, streetPool,
                 palette.plaza());
-        scene.joint(12, 6, VillageScene.Front.EAST, ID_CENTER, ID_STREET, POOL_STREETS,
+        scene.joint(12, 6, VillageScene.Front.EAST, ID_CENTER, ID_STREET, streetPool,
                 palette.plaza());
         return scene;
     }
@@ -667,7 +670,8 @@ public final class VillageTemplates implements DataProvider {
      * Swaps every door block for a jigsaw block carrying the door as its
      * final state. Returns how many joints were written.
      */
-    private static int injectDoorJoints(final CompoundTag root, final String pool) {
+    static int injectDoorJoints(final CompoundTag root, final String pool,
+            final String name, final boolean edgeFallback) {
         final ListTag palette = root.getList("palette", Tag.TAG_COMPOUND);
         final ListTag blocks = root.getList("blocks", Tag.TAG_COMPOUND);
 
@@ -683,8 +687,8 @@ public final class VillageTemplates implements DataProvider {
                 continue;
             }
             final CompoundTag entry = palette.getCompound(state);
-            final String name = entry.getString("Name");
-            if (!name.endsWith("_door")) {
+            final String blockName = entry.getString("Name");
+            if (!blockName.endsWith("_door")) {
                 continue;
             }
             final CompoundTag properties = entry.contains("Properties")
@@ -696,7 +700,7 @@ public final class VillageTemplates implements DataProvider {
             final int jigsawState = jigsawStates.computeIfAbsent(facing,
                     key -> appendJigsawPalette(palette, key));
             final CompoundTag joint = new CompoundTag();
-            joint.putString("name", JOINT_NAME);
+            joint.putString("name", name);
             joint.putString("target", JOINT_TARGET);
             joint.putString("pool", pool);
             joint.putString("joint", JOINT_JOINT);
@@ -706,7 +710,61 @@ public final class VillageTemplates implements DataProvider {
             blocks.set(i, block);
             joints++;
         }
+        if (joints == 0 && edgeFallback) {
+            joints = injectEdgeJoint(root, pool, name, palette, blocks);
+        }
         return joints;
+    }
+
+    /**
+     * The two-tier fallback (#24): a template with no door gets one joint
+     * on its west edge at ground level - whatever block sits there becomes
+     * the joint's final state, so the road meets the building's edge and
+     * the block comes back after placement.
+     */
+    private static int injectEdgeJoint(final CompoundTag root, final String pool,
+            final String name, final ListTag palette, final ListTag blocks) {
+        final ListTag size = root.getList("size", Tag.TAG_INT);
+        if (size.size() < 3) {
+            return 0;
+        }
+        final int edgeZ = size.getInt(2) / 2;
+        final CompoundTag joint = new CompoundTag();
+        joint.putString("name", name);
+        joint.putString("target", JOINT_TARGET);
+        joint.putString("pool", pool);
+        joint.putString("joint", JOINT_JOINT);
+        int existing = -1;
+        for (int i = 0; i < blocks.size(); i++) {
+            final CompoundTag block = blocks.getCompound(i);
+            final ListTag pos = block.getList("pos", Tag.TAG_INT);
+            if (pos.size() == 3 && pos.getInt(0) == 0 && pos.getInt(1) == 0
+                    && pos.getInt(2) == edgeZ) {
+                existing = i;
+                break;
+            }
+        }
+        final int state = appendJigsawPalette(palette, "west");
+        if (existing >= 0) {
+            final CompoundTag block = blocks.getCompound(existing);
+            final CompoundTag old = palette.getCompound(block.getInt("state"));
+            joint.putString("final_state", blockStateString(old));
+            block.putInt("state", state);
+            block.put("nbt", joint);
+            blocks.set(existing, block);
+        } else {
+            joint.putString("final_state", "minecraft:air");
+            final CompoundTag block = new CompoundTag();
+            final ListTag pos = new ListTag();
+            pos.add(net.minecraft.nbt.IntTag.valueOf(0));
+            pos.add(net.minecraft.nbt.IntTag.valueOf(0));
+            pos.add(net.minecraft.nbt.IntTag.valueOf(edgeZ));
+            block.put("pos", pos);
+            block.put("state", net.minecraft.nbt.IntTag.valueOf(state));
+            block.put("nbt", joint);
+            blocks.add(block);
+        }
+        return 1;
     }
 
     /**
@@ -751,7 +809,7 @@ public final class VillageTemplates implements DataProvider {
      * start in the root, a node directory or a run directory - walk up until
      * the committed inputs show up.
      */
-    private static Path locateVendorRoot() {
+    static Path locateVendorRoot() {
         Path probe = Path.of("").toAbsolutePath();
         for (int depth = 0; depth < 8; depth++) {
             final Path candidate = probe.resolve(Path.of("src", "datagen", "vendor", "structures"));

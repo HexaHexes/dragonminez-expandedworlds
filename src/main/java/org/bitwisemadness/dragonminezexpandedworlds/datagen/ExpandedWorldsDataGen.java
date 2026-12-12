@@ -120,6 +120,8 @@ public final class ExpandedWorldsDataGen {
         }
         event.getGenerator().addProvider(event.includeServer(),
                 dual(new NewNamekIslands(output)));
+        event.getGenerator().addProvider(event.includeServer(),
+                dual(new WorldVillages(output)));
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural
