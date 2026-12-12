@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dragonminez:ajissa_plains",
+      "required": false
+    },
+    {
+      "id": "dragonminez:sacred_land",
+      "required": false
+    },
+    {
+      "id": "dragonminez:namekian_rivers",
+      "required": false
+    }
+  ]
+}

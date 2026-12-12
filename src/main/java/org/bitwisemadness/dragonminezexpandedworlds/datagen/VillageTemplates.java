@@ -64,6 +64,7 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_STREET_SIDE =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street_side";
     private static final String ID_HOUSE = "minecraft:building_entrance";
+    private static final String ID_HOUSE_DMZ = "dragonminez:building_entrance";
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
     private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
@@ -88,6 +89,19 @@ public final class VillageTemplates implements DataProvider {
     private static final Rustic PLAINS_RUSTIC = new Rustic(
             "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_slab",
             "minecraft:dirt_path", "minecraft:grass_block", "minecraft:cobblestone",
+            "minecraft:glass_pane");
+
+    // Namek styles, in DMZ's own blocks: the ajissa residence language and
+    // the sacred-land mushroom-and-quartz language.
+    private static final Rustic NAMEK_AJISSA = new Rustic(
+            "dragonminez:namek_grass_block", "dragonminez:namek_block",
+            "dragonminez:namek_ajissa_slab", "dragonminez:namek_block",
+            "dragonminez:namek_grass_block", "dragonminez:namek_block",
+            "minecraft:glass_pane");
+    private static final Rustic NAMEK_SACRED = new Rustic(
+            "dragonminez:namek_sacred_grass_block", "minecraft:mushroom_stem",
+            "dragonminez:namek_sacred_slab", "dragonminez:namek_sacred_grass_block",
+            "dragonminez:namek_sacred_grass_block", "dragonminez:namek_sacred_grass_block",
             "minecraft:glass_pane");
     private static final Modern PLAINS_MODERN = new Modern(
             "minecraft:gray_concrete", "minecraft:smooth_stone", "minecraft:white_concrete",
@@ -165,7 +179,7 @@ public final class VillageTemplates implements DataProvider {
             writeTemplate(cache, "sprawl/street_corner.nbt",
                     rusticCorner(PLAINS_RUSTIC).toTag());
             writeTemplate(cache, "sprawl/house_oak.nbt",
-                    rusticHouse(PLAINS_RUSTIC).toTag());
+                    rusticHouse(PLAINS_RUSTIC, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/shop.nbt",
                     rusticShop(PLAINS_RUSTIC).toTag());
             writeTemplate(cache, "sprawl/center.nbt",
@@ -178,11 +192,18 @@ public final class VillageTemplates implements DataProvider {
                         rusticStreet(rustic).toTag());
                 writeTemplate(cache, path + "street_corner.nbt",
                         rusticCorner(rustic).toTag());
-                writeTemplate(cache, path + "house.nbt", rusticHouse(rustic).toTag());
+                writeTemplate(cache, path + "house.nbt", rusticHouse(rustic, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "shop.nbt", rusticShop(rustic).toTag());
                 writeTemplate(cache, path + "center.nbt", rusticCenter(rustic).toTag());
                 writeModernFamily(cache, path, biome.getValue().modern());
             }
+            // Namek additions: houses in DMZ's own door identity, so the
+            // ajissa and sacred village pools can draw them from their
+            // streets once the pool overrides land.
+            writeTemplate(cache, "namek/ajissa_house_2.nbt",
+                    rusticHouse(NAMEK_AJISSA, ID_HOUSE_DMZ).toTag());
+            writeTemplate(cache, "namek/sacred_house_2.nbt",
+                    rusticHouse(NAMEK_SACRED, ID_HOUSE_DMZ).toTag());
         } catch (final IOException failure) {
             throw new IllegalStateException("cannot write sprawl templates", failure);
         }
@@ -292,8 +313,10 @@ public final class VillageTemplates implements DataProvider {
     /**
      * A rustic house on the ground plane: floor, three wall courses with
      * window bands, a slab roof and a north door on the threshold joint.
+     * The door identity decides whose streets can draw it - vanilla's for
+     * the overworld, DMZ's for the namek villages.
      */
-    private static VillageScene rusticHouse(final Rustic palette) {
+    private static VillageScene rusticHouse(final Rustic palette, final String identity) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
@@ -309,7 +332,7 @@ public final class VillageTemplates implements DataProvider {
                 "hinge=left", "open=false");
         scene.block(3, 2, 0, "minecraft:oak_door", "facing=north", "half=upper",
                 "hinge=left", "open=false");
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+        scene.joint(3, 0, VillageScene.Front.NORTH, identity, identity, "minecraft:empty",
                 palette.floor());
         return scene;
     }

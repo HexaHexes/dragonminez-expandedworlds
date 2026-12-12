@@ -110,6 +110,8 @@ public final class ExpandedWorldsDataGen {
         // twins them across the datapack layouts like everything else.
         event.getGenerator().addProvider(event.includeServer(), dual(new VillageTemplates(output)));
         event.getGenerator().addProvider(event.includeServer(), dual(new SprawlWorldgen(output)));
+        event.getGenerator().addProvider(event.includeServer(),
+                dual(new VillageOverrides(output, event.getExistingFileHelper())));
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural
