@@ -1,7 +1,7 @@
-//? if neoforge {
 package org.bitwisemadness.dragonminezexpandedworlds.gametest;
 
-import java.util.Optional;
+//? if neoforge {
+/*import java.util.Optional;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -14,6 +14,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
 import org.bitwisemadness.dragonminezexpandedworlds.OreVariants;
+ *///?}
 
 /**
  * Smoke tests: the mod loads, and every ore variant block exists in the
@@ -23,20 +24,21 @@ import org.bitwisemadness.dragonminezexpandedworlds.OreVariants;
  * with the number of {@code @GameTest} methods here, or the harness fails
  * the run.</p>
  */
-@GameTestHolder(DragonMineZExpandedWorlds.MOD_ID)
+//? if neoforge {
+/*@GameTestHolder(DragonMineZExpandedWorlds.MOD_ID)
 @PrefixGameTestTemplate(false)
 public final class SmokeGameTests {
 
     private SmokeGameTests() {
     }
 
-    /** The mod is loaded and the empty structure template resolves. */
+    // The mod is loaded and the empty structure template resolves.
     @GameTest(template = "empty")
     public static void mod_loads(GameTestHelper helper) {
         helper.succeed();
     }
 
-    /** Every host x ore variant registers its block and item with the expected tags. */
+    // Every host x ore variant registers its block and item with its tags.
     @GameTest(template = "empty")
     public static void ore_variants_registered(GameTestHelper helper) {
         for (final String host : OreVariants.hosts()) {
@@ -68,7 +70,7 @@ public final class SmokeGameTests {
         helper.succeed();
     }
 
-    /** Every ore variant ships its composed host-matched texture. */
+    // Every ore variant ships its composed host-matched texture.
     @GameTest(template = "empty")
     public static void ore_textures_exist(GameTestHelper helper) {
         for (final String host : OreVariants.hosts()) {
@@ -82,4 +84,4 @@ public final class SmokeGameTests {
         helper.succeed();
     }
 }
-//?}
+*///?}
