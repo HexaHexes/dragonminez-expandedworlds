@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 734015,
+    "separation": 9,
+    "spacing": 30
+  },
+  "structures": [
+    {
+      "structure": "dmzsparking:vegeta_trainingslager",
+      "weight": 1
+    }
+  ]
+}

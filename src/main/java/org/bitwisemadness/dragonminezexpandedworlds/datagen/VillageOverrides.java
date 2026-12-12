@@ -39,6 +39,7 @@ public final class VillageOverrides implements DataProvider {
             List.of("plains", "desert", "savanna", "snowy", "taiga");
 
     private final PackOutput.PathProvider structures;
+    private final PackOutput.PathProvider sets;
     private final PackOutput.PathProvider pools;
     private final PackOutput.PathProvider biomeTags;
     private final ExistingFileHelper files;
@@ -47,6 +48,8 @@ public final class VillageOverrides implements DataProvider {
     public VillageOverrides(final PackOutput output, final ExistingFileHelper files) {
         this.structures = output.createPathProvider(PackOutput.Target.DATA_PACK,
                 "worldgen/structure");
+        this.sets = output.createPathProvider(PackOutput.Target.DATA_PACK,
+                "worldgen/structure_set");
         this.pools = output.createPathProvider(PackOutput.Target.DATA_PACK,
                 "worldgen/template_pool");
         this.biomeTags = output.createPathProvider(PackOutput.Target.DATA_PACK,
@@ -60,6 +63,9 @@ public final class VillageOverrides implements DataProvider {
         namekPools(cache);
         namekWorldsTag(cache);
         vanillaHousePools(cache);
+        vegetaSiteSets(cache);
+        vegetaSiteTag(cache);
+        demonVillageSet(cache);
         return CompletableFuture.allOf(this.pending.toArray(new CompletableFuture<?>[0]));
     }
 
@@ -142,8 +148,7 @@ public final class VillageOverrides implements DataProvider {
      * The five vanilla house pools with our biome-matched house and shop
      * appended - the vanilla entries are read from the classpath, never
      * transcribed.
-     */
-    private void vanillaHousePools(final CachedOutput cache) {
+     */    private void vanillaHousePools(final CachedOutput cache) {
         for (final String family : VANILLA_FAMILIES) {
             final JsonObject pool = readVanillaPool(family);
             final JsonArray elements = pool.getAsJsonArray("elements");
@@ -180,5 +185,77 @@ public final class VillageOverrides implements DataProvider {
         body.addProperty("element_type", "minecraft:single_pool_element");
         row.add("element", body);
         return row;
+    }
+
+    /**
+     * The six random-spread vegeta sites at three-quarters of their stock
+     * spacing (44/14 -> 33/10 and the rest in the same ratio), so the
+     * planet's settlements read denser. The three fixed-position sites
+     * ({@code feste_lage}) have no spacing to change - fixed is already
+     * exactly where they spawn - and stay untouched.
+     */
+    private void vegetaSiteSets(final CachedOutput cache) {
+        final Site[] sites = {
+                new Site("vegeta_dorf", 734011, 33, 10),
+                new Site("vegeta_weiler", 734012, 19, 6),
+                new Site("vegeta_aussenposten", 734013, 22, 7),
+                new Site("vegeta_landeplatz", 734014, 27, 9),
+                new Site("vegeta_trainingslager", 734015, 30, 9),
+                new Site("vegeta_technikweiler", 734020, 42, 15),
+        };
+        for (final Site site : sites) {
+            randomSet(cache, "dmzsparking", site.name(), site.salt(),
+                    site.spacing(), site.separation());
+        }
+    }
+
+    /**
+     * The vegeta_orte tag widened by habitability (#18): meadow and river
+     * join the six stock biomes, all optional so 1.21.1 loads it empty.
+     */
+    private void vegetaSiteTag(final CachedOutput cache) {
+        final JsonObject tag = new JsonObject();
+        tag.addProperty("replace", false);
+        final JsonArray values = new JsonArray();
+        for (final String biome : List.of("vegeta_steppe", "vegeta_green",
+                "vegeta_crags", "vegeta_badlands", "vegeta_ostwald",
+                "vegeta_violettwald", "vegeta_meadow", "vegeta_river")) {
+            final JsonObject entry = new JsonObject();
+            entry.addProperty("id", "dmzsparking:" + biome);
+            entry.addProperty("required", false);
+            values.add(entry);
+        }
+        tag.add("values", values);
+        this.pending.add(DataProvider.saveStable(cache, tag,
+                this.biomeTags.json(new ResourceLocation("dmzsparking", "vegeta_orte"))));
+    }
+
+    /** The demon village set, a quarter tighter than stock 24/8. */
+    private void demonVillageSet(final CachedOutput cache) {
+        randomSet(cache, "dragonminez", "demon_village", 73019284, 18, 6);
+    }
+
+    /** A random_spread structure set override keeping the stock salt. */
+    private void randomSet(final CachedOutput cache, final String namespace,
+                           final String name, final int salt, final int spacing,
+                           final int separation) {
+        final JsonObject set = new JsonObject();
+        final JsonObject placement = new JsonObject();
+        placement.addProperty("type", "minecraft:random_spread");
+        placement.addProperty("salt", salt);
+        placement.addProperty("separation", separation);
+        placement.addProperty("spacing", spacing);
+        set.add("placement", placement);
+        final JsonArray entries = new JsonArray();
+        final JsonObject entry = new JsonObject();
+        entry.addProperty("structure", namespace + ":" + name);
+        entry.addProperty("weight", 1);
+        entries.add(entry);
+        set.add("structures", entries);
+        this.pending.add(DataProvider.saveStable(cache, set,
+                this.sets.json(new ResourceLocation(namespace, name))));
+    }
+
+    private record Site(String name, int salt, int spacing, int separation) {
     }
 }

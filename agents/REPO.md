@@ -35,6 +35,10 @@ vanilla hosts). Inventory and gap matrix:
   untouched when our mod is absent. Keep the `required: false` tag discipline so
   our files load with DMZ present or absent, and use forge-only conditional
   datagen for overrides whose foreign `type` fields would fail the 1.21.1 node.
+- **FTB Chunks features belong to `dragonminez-ftb`** (its scope policy says
+  the same): that mod owns every claim, map, marker and team behaviour. This
+  repo ships only the *data* side - structure tags, datapacks - and references
+  it; never implement FTB Chunks behaviour here.
 
 **Test:** `./gradlew runGameTestServer` - `SmokeGameTests` (3 tests) and, on the
 forge node, `ForgeSmokeGameTests` (5 tests). `expectedTests` in

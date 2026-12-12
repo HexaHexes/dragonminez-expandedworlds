@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 734011,
+    "separation": 10,
+    "spacing": 33
+  },
+  "structures": [
+    {
+      "structure": "dmzsparking:vegeta_dorf",
+      "weight": 1
+    }
+  ]
+}
