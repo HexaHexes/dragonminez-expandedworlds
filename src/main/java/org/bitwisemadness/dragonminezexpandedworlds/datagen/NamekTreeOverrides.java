@@ -1,5 +1,7 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
+
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
 import java.util.List;
@@ -124,3 +126,4 @@ public final class NamekTreeOverrides implements DataProvider {
         return properties;
     }
 }
+//?}

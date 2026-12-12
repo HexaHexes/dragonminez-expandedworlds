@@ -52,6 +52,9 @@ final class VillageScene {
     // band through a wall) and a joint clears its ground cell - the joint's
     // final_state puts that block back in the world after placement.
     private final Map<Pos, Integer> blocks = new LinkedHashMap<>();
+    // Block-entity payloads keyed like the blocks they ride on: a trader's
+    // saved data attaches to its cell and is emitted with it below.
+    private final Map<Pos, CompoundTag> data = new LinkedHashMap<>();
     private final List<Joint> joints = new ArrayList<>();
     private int sizeX;
     private int sizeY;
@@ -63,6 +66,21 @@ final class VillageScene {
     /** A plain block with optional {@code key=value} properties. */
     void block(final int x, final int y, final int z, final String name, final String... properties) {
         this.blocks.put(new Pos(x, y, z), state(name, properties));
+        grow(x, y, z);
+    }
+
+    /**
+     * A block carrying block-entity data - a pre-configured Lightman's
+     * Currency trader (issue #18): the state goes in the palette like any
+     * other block and the NBT rides on the block entry, exactly as jigsaw
+     * joints do. When Lightman's is absent the palette name resolves to air
+     * at template load and the data is dropped with it, which is the lazy
+     * degradation the issue asks for.
+     */
+    void blockEntity(final int x, final int y, final int z, final String name,
+                     final CompoundTag nbt, final String... properties) {
+        this.blocks.put(new Pos(x, y, z), state(name, properties));
+        this.data.put(new Pos(x, y, z), nbt);
         grow(x, y, z);
     }
 
@@ -100,6 +118,10 @@ final class VillageScene {
             final CompoundTag block = new CompoundTag();
             block.put("pos", pos(entry.getKey().x(), entry.getKey().y(), entry.getKey().z()));
             block.put("state", IntTag.valueOf(entry.getValue()));
+            final CompoundTag nbt = this.data.get(entry.getKey());
+            if (nbt != null) {
+                block.put("nbt", nbt);
+            }
             blockList.add(block);
         }
         // Joints join the block list with their block-entity data attached.

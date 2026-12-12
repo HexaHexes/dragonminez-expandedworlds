@@ -1,5 +1,7 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -260,3 +262,4 @@ public final class VillageOverrides implements DataProvider {
     private record Site(String name, int salt, int spacing, int separation) {
     }
 }
+//?}

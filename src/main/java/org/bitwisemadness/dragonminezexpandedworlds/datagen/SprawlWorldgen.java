@@ -1,5 +1,7 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.io.IOException;
@@ -205,3 +207,4 @@ public final class SprawlWorldgen implements DataProvider {
                 this.pools.json(new ResourceLocation(MOD, path))));
     }
 }
+//?}

@@ -1,5 +1,7 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
+
 import com.google.common.hash.Hashing;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -410,3 +412,4 @@ public final class WorldVillages implements DataProvider {
         }
     }
 }
+//?}

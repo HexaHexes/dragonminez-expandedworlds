@@ -1,5 +1,7 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
+
 import com.google.common.hash.Hashing;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -831,3 +833,4 @@ public final class VillageTemplates implements DataProvider {
                 "vendored structures not found walking up from " + Path.of("").toAbsolutePath());
     }
 }
+//?}
