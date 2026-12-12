@@ -43,23 +43,26 @@ final class VillageScene {
         }
     }
 
-    private record Placement(int x, int y, int z, int state) {
-    }
-
     private record Joint(int x, int y, int z, int state, String name, String target,
                          String pool, String joint, String finalState) {
     }
 
     private final Map<String, Integer> palette = new LinkedHashMap<>();
-    private final List<Placement> blocks = new ArrayList<>();
+    // Position-keyed so later placements overwrite earlier ones (a window
+    // band through a wall) and a joint clears its ground cell - the joint's
+    // final_state puts that block back in the world after placement.
+    private final Map<Pos, Integer> blocks = new LinkedHashMap<>();
     private final List<Joint> joints = new ArrayList<>();
     private int sizeX;
     private int sizeY;
     private int sizeZ;
 
+    private record Pos(int x, int y, int z) {
+    }
+
     /** A plain block with optional {@code key=value} properties. */
     void block(final int x, final int y, final int z, final String name, final String... properties) {
-        add(x, y, z, state(name, properties));
+        this.blocks.put(new Pos(x, y, z), state(name, properties));
         grow(x, y, z);
     }
 
@@ -71,6 +74,7 @@ final class VillageScene {
     void joint(final int x, final int z, final Front front, final String name,
                final String target, final String pool, final String finalState) {
         final int state = state("minecraft:jigsaw", "orientation=" + front.orientation());
+        this.blocks.remove(new Pos(x, 0, z));
         this.joints.add(new Joint(x, 0, z, state, name, target, pool, "rollable", finalState));
         grow(x, 0, z);
     }
@@ -82,7 +86,7 @@ final class VillageScene {
         for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
             for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) {
                 for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) {
-                    add(x, y, z, state);
+                    this.blocks.put(new Pos(x, y, z), state);
                     grow(x, y, z);
                 }
             }
@@ -92,10 +96,10 @@ final class VillageScene {
     /** The structure template tag: size, no entities, blocks and palette. */
     CompoundTag toTag() {
         final ListTag blockList = new ListTag();
-        for (final Placement placement : this.blocks) {
+        for (final Map.Entry<Pos, Integer> entry : this.blocks.entrySet()) {
             final CompoundTag block = new CompoundTag();
-            block.put("pos", pos(placement.x(), placement.y(), placement.z()));
-            block.put("state", IntTag.valueOf(placement.state()));
+            block.put("pos", pos(entry.getKey().x(), entry.getKey().y(), entry.getKey().z()));
+            block.put("state", IntTag.valueOf(entry.getValue()));
             blockList.add(block);
         }
         // Joints join the block list with their block-entity data attached.
@@ -123,10 +127,6 @@ final class VillageScene {
         }
         root.put("palette", paletteTag);
         return root;
-    }
-
-    private void add(final int x, final int y, final int z, final int state) {
-        this.blocks.add(new Placement(x, y, z, state));
     }
 
     private void grow(final int x, final int y, final int z) {

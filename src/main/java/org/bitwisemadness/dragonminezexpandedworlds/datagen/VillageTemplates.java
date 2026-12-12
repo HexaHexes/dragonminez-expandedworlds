@@ -8,7 +8,6 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
@@ -40,21 +39,27 @@ import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
  */
 public final class VillageTemplates implements DataProvider {
 
-    /** Vendored towns, by template name - west_city is a tile system, not copied. */
-    private static final List<String> TOWNS = List.of(
-            "ginger_town", "aru_village", "central_city", "east_city", "satan_city");
+    /** Vendored towns by template name, each rooted in its style's street
+     * pool: the village-shaped towns are rustic, the city templates modern.
+     * west_city is a tile system and stays out. */
+    private static final Map<String, String> TOWNS = Map.of(
+            "ginger_town", "sprawl/streets",
+            "aru_village", "sprawl/streets",
+            "central_city", "sprawl/modern/streets",
+            "east_city", "sprawl/modern/streets",
+            "satan_city", "sprawl/modern/streets");
 
-    private static final String JOINT_POOL =
-            DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
+    private static final String JOINT_POOL_PREFIX =
+            DragonMineZExpandedWorlds.MOD_ID + ":";
     private static final String JOINT_TARGET =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street";
     private static final String JOINT_NAME =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_landmark";
     private static final String JOINT_JOINT = "rollable";
 
-    // The sprawl's own pieces. House identity is vanilla's, so one street
-    // draws our houses and vanilla houses alike, and vanilla streets can
-    // draw ours once their pools gain the entries.
+    // House identity is vanilla's, so our streets draw vanilla houses and
+    // vanilla streets draw ours; both styles share the identities while
+    // their pools keep rustic and modern apart.
     private static final String ID_STREET = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street";
     private static final String ID_STREET_SIDE =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street_side";
@@ -62,6 +67,10 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
     private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
+    private static final String POOL_MODERN_STREETS =
+            DragonMineZExpandedWorlds.MOD_ID + ":sprawl/modern/streets";
+    private static final String POOL_MODERN_HOUSES =
+            DragonMineZExpandedWorlds.MOD_ID + ":sprawl/modern/houses";
 
     private final PackOutput output;
     private final Path vendorRoot;
@@ -74,25 +83,34 @@ public final class VillageTemplates implements DataProvider {
     @Override
     public CompletableFuture<?> run(final CachedOutput cache) {
         try {
-            for (final String town : TOWNS) {
-                final Path source = this.vendorRoot.resolve(town + ".nbt");
+            for (final Map.Entry<String, String> town : TOWNS.entrySet()) {
+                final Path source = this.vendorRoot.resolve(town.getKey() + ".nbt");
                 if (!Files.isRegularFile(source)) {
                     throw new IllegalStateException("vendored town missing: " + source);
                 }
                 try (InputStream in = Files.newInputStream(source)) {
                     final CompoundTag root = NbtIo.readCompressed(in);
-                    final int joints = injectDoorJoints(root);
+                    final int joints = injectDoorJoints(root,
+                            JOINT_POOL_PREFIX + town.getValue());
                     if (joints < 1) {
                         throw new IllegalStateException(
-                                town + " has no door with a facing - nothing to joint");
+                                town.getKey() + " has no door with a facing - nothing to joint");
                     }
-                    writeTemplate(cache, "sprawl/" + town + ".nbt", root);
+                    writeTemplate(cache, "sprawl/" + town.getKey() + ".nbt", root);
                 }
             }
+            // Rustic set: small, oak and cobble, dirt paths.
             writeTemplate(cache, "sprawl/street_straight.nbt", streetStraight().toTag());
             writeTemplate(cache, "sprawl/street_corner.nbt", streetCorner().toTag());
             writeTemplate(cache, "sprawl/house_oak.nbt", houseOak().toTag());
             writeTemplate(cache, "sprawl/center.nbt", centerPlaza().toTag());
+            // Modern set: larger, concrete and glass, stone sidewalks.
+            writeTemplate(cache, "sprawl/modern/street_straight.nbt",
+                    modernStreetStraight().toTag());
+            writeTemplate(cache, "sprawl/modern/street_corner.nbt",
+                    modernStreetCorner().toTag());
+            writeTemplate(cache, "sprawl/modern/house.nbt", modernHouse().toTag());
+            writeTemplate(cache, "sprawl/modern/center.nbt", modernCenter().toTag());
         } catch (final IOException failure) {
             throw new IllegalStateException("cannot write sprawl templates", failure);
         }
@@ -207,11 +225,110 @@ public final class VillageTemplates implements DataProvider {
         return scene;
     }
 
+    // ---- Modern set: large and modern - concrete, glass, stone ----------
+
+    /**
+     * A modern straight street: five lanes of grey concrete between smooth
+     * stone sidewalks, joints at both ends and on both sidewalks.
+     */
+    private static VillageScene modernStreetStraight() {
+        final VillageScene scene = new VillageScene();
+        scene.box(1, 0, 0, 5, 0, 8, "minecraft:gray_concrete");
+        scene.box(0, 0, 0, 0, 0, 8, "minecraft:smooth_stone");
+        scene.box(6, 0, 0, 6, 0, 8, "minecraft:smooth_stone");
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
+                "minecraft:gray_concrete");
+        scene.joint(3, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
+                "minecraft:gray_concrete");
+        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
+                "minecraft:smooth_stone");
+        scene.joint(6, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
+                "minecraft:smooth_stone");
+        return scene;
+    }
+
+    /** A modern L corner matching {@link #modernStreetStraight()}: the
+     * horizontal leg turns south at its east end. */
+    private static VillageScene modernStreetCorner() {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 1, 10, 0, 5, "minecraft:gray_concrete");
+        scene.box(6, 0, 6, 10, 0, 14, "minecraft:gray_concrete");
+        scene.box(0, 0, 0, 10, 0, 0, "minecraft:smooth_stone");
+        scene.box(0, 0, 6, 5, 0, 6, "minecraft:smooth_stone");
+        scene.box(5, 0, 7, 5, 0, 14, "minecraft:smooth_stone");
+        scene.box(11, 0, 6, 11, 0, 14, "minecraft:smooth_stone");
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
+                "minecraft:gray_concrete");
+        scene.joint(8, 14, VillageScene.Front.SOUTH, ID_STREET, ID_STREET,
+                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+        scene.joint(2, 6, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+        scene.joint(5, 10, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+        scene.joint(11, 10, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+        return scene;
+    }
+
+    /**
+     * A modern house: nine wide, two storeys of white concrete with a glass
+     * band, flat quartz roof and an iron door on the threshold joint.
+     */
+    private static VillageScene modernHouse() {
+        final VillageScene scene = new VillageScene();
+        // Floors and roof first: the walls overwrite their perimeter, the
+        // glass bands overwrite the walls.
+        scene.box(0, 0, 0, 8, 0, 8, "minecraft:smooth_stone");
+        scene.box(0, 4, 0, 8, 4, 8, "minecraft:smooth_stone");
+        scene.box(0, 7, 0, 8, 7, 8, "minecraft:quartz_slab");
+        scene.box(0, 1, 1, 8, 6, 1, "minecraft:white_concrete");
+        scene.box(0, 1, 7, 8, 6, 7, "minecraft:white_concrete");
+        scene.box(0, 1, 2, 0, 6, 6, "minecraft:white_concrete");
+        scene.box(8, 1, 2, 8, 6, 6, "minecraft:white_concrete");
+        scene.box(0, 1, 0, 3, 6, 0, "minecraft:white_concrete");
+        scene.box(5, 1, 0, 8, 6, 0, "minecraft:white_concrete");
+        // Window bands through both storeys.
+        scene.box(1, 2, 1, 7, 2, 1, "minecraft:glass_pane");
+        scene.box(1, 2, 7, 7, 2, 7, "minecraft:glass_pane");
+        scene.box(0, 5, 2, 0, 5, 6, "minecraft:glass_pane");
+        scene.box(8, 5, 2, 8, 5, 6, "minecraft:glass_pane");
+        scene.block(4, 1, 0, "minecraft:iron_door", "facing=north", "half=lower",
+                "hinge=left", "open=false", "powered=false");
+        scene.block(4, 2, 0, "minecraft:iron_door", "facing=north", "half=upper",
+                "hinge=left", "open=false", "powered=false");
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+                "minecraft:smooth_stone");
+        return scene;
+    }
+
+    /**
+     * The modern plaza: a broad concrete square with a quartz-rimmed
+     * fountain and street joints on all four sides.
+     */
+    private static VillageScene modernCenter() {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 0, 20, 0, 20, "minecraft:gray_concrete");
+        scene.box(2, 0, 2, 18, 0, 18, "minecraft:smooth_stone");
+        scene.box(8, 0, 8, 12, 0, 12, "minecraft:quartz_block");
+        scene.box(9, 0, 9, 11, 0, 11, "minecraft:water");
+        scene.joint(10, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET,
+                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.joint(10, 20, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET,
+                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.joint(0, 10, VillageScene.Front.WEST, ID_CENTER, ID_STREET,
+                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.joint(20, 10, VillageScene.Front.EAST, ID_CENTER, ID_STREET,
+                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        return scene;
+    }
+
     /**
      * Swaps every door block for a jigsaw block carrying the door as its
      * final state. Returns how many joints were written.
      */
-    private static int injectDoorJoints(final CompoundTag root) {
+    private static int injectDoorJoints(final CompoundTag root, final String pool) {
         final ListTag palette = root.getList("palette", Tag.TAG_COMPOUND);
         final ListTag blocks = root.getList("blocks", Tag.TAG_COMPOUND);
 
@@ -242,7 +359,7 @@ public final class VillageTemplates implements DataProvider {
             final CompoundTag joint = new CompoundTag();
             joint.putString("name", JOINT_NAME);
             joint.putString("target", JOINT_TARGET);
-            joint.putString("pool", JOINT_POOL);
+            joint.putString("pool", pool);
             joint.putString("joint", JOINT_JOINT);
             joint.putString("final_state", blockStateString(entry));
             block.putInt("state", jigsawState);
