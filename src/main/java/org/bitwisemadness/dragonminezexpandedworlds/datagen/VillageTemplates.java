@@ -67,10 +67,68 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
     private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
-    private static final String POOL_MODERN_STREETS =
-            DragonMineZExpandedWorlds.MOD_ID + ":sprawl/modern/streets";
     private static final String POOL_MODERN_HOUSES =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl/modern/houses";
+
+    /** Per-biome materials for the rustic archetype: floor, wall, roof,
+     * path, verge, plaza and window. */
+    private record Rustic(String floor, String wall, String roof, String path,
+                          String verge, String plaza, String window) {
+    }
+
+    /** Per-biome materials for the modern archetype: road, sidewalk, wall,
+     * window and fountain ring. */
+    private record Modern(String road, String walk, String wall, String window,
+                          String ring) {
+    }
+
+    private record Palette(Rustic rustic, Modern modern) {
+    }
+
+    private static final Rustic PLAINS_RUSTIC = new Rustic(
+            "minecraft:oak_planks", "minecraft:oak_planks", "minecraft:oak_slab",
+            "minecraft:dirt_path", "minecraft:grass_block", "minecraft:cobblestone",
+            "minecraft:glass_pane");
+    private static final Modern PLAINS_MODERN = new Modern(
+            "minecraft:gray_concrete", "minecraft:smooth_stone", "minecraft:white_concrete",
+            "minecraft:glass_pane", "minecraft:quartz_block");
+
+    /**
+     * The four remaining overworld village biomes, paired rustic and modern.
+     * The plains pair lives at the root above, so it is not in this map.
+     */
+    private static final Map<String, Palette> BIOMES = Map.of(
+            "desert", new Palette(
+                    new Rustic("minecraft:sandstone", "minecraft:sandstone",
+                            "minecraft:sandstone_slab", "minecraft:gravel", "minecraft:sand",
+                            "minecraft:sandstone", "minecraft:glass_pane"),
+                    new Modern("minecraft:smooth_sandstone", "minecraft:cut_sandstone",
+                            "minecraft:sandstone", "minecraft:glass_pane",
+                            "minecraft:cut_sandstone")),
+            "savanna", new Palette(
+                    new Rustic("minecraft:acacia_planks", "minecraft:acacia_planks",
+                            "minecraft:acacia_slab", "minecraft:dirt_path",
+                            "minecraft:grass_block", "minecraft:coarse_dirt",
+                            "minecraft:glass_pane"),
+                    new Modern("minecraft:gray_concrete", "minecraft:smooth_stone",
+                            "minecraft:yellow_terracotta", "minecraft:glass_pane",
+                            "minecraft:smooth_sandstone")),
+            "snowy", new Palette(
+                    new Rustic("minecraft:spruce_planks", "minecraft:spruce_planks",
+                            "minecraft:spruce_slab", "minecraft:dirt_path",
+                            "minecraft:snow_block", "minecraft:snow_block",
+                            "minecraft:glass_pane"),
+                    new Modern("minecraft:gray_concrete", "minecraft:packed_ice",
+                            "minecraft:white_concrete", "minecraft:light_blue_stained_glass",
+                            "minecraft:packed_ice")),
+            "taiga", new Palette(
+                    new Rustic("minecraft:spruce_planks", "minecraft:spruce_planks",
+                            "minecraft:spruce_slab", "minecraft:coarse_dirt",
+                            "minecraft:podzol", "minecraft:mossy_cobblestone",
+                            "minecraft:glass_pane"),
+                    new Modern("minecraft:gray_concrete", "minecraft:stone_bricks",
+                            "minecraft:dark_oak_planks", "minecraft:glass_pane",
+                            "minecraft:mossy_stone_bricks")));
 
     private final PackOutput output;
     private final Path vendorRoot;
@@ -99,22 +157,70 @@ public final class VillageTemplates implements DataProvider {
                     writeTemplate(cache, "sprawl/" + town.getKey() + ".nbt", root);
                 }
             }
-            // Rustic set: small, oak and cobble, dirt paths.
-            writeTemplate(cache, "sprawl/street_straight.nbt", streetStraight().toTag());
-            writeTemplate(cache, "sprawl/street_corner.nbt", streetCorner().toTag());
-            writeTemplate(cache, "sprawl/house_oak.nbt", houseOak().toTag());
-            writeTemplate(cache, "sprawl/center.nbt", centerPlaza().toTag());
-            // Modern set: larger, concrete and glass, stone sidewalks.
-            writeTemplate(cache, "sprawl/modern/street_straight.nbt",
-                    modernStreetStraight().toTag());
-            writeTemplate(cache, "sprawl/modern/street_corner.nbt",
-                    modernStreetCorner().toTag());
-            writeTemplate(cache, "sprawl/modern/house.nbt", modernHouse().toTag());
-            writeTemplate(cache, "sprawl/modern/center.nbt", modernCenter().toTag());
+            // Plains lives at the root as the neutral default (the town
+            // joints pool into it); every other overworld village biome
+            // gets its own palette variant under sprawl/<biome>/.
+            writeTemplate(cache, "sprawl/street_straight.nbt",
+                    rusticStreet(PLAINS_RUSTIC).toTag());
+            writeTemplate(cache, "sprawl/street_corner.nbt",
+                    rusticCorner(PLAINS_RUSTIC).toTag());
+            writeTemplate(cache, "sprawl/house_oak.nbt",
+                    rusticHouse(PLAINS_RUSTIC).toTag());
+            writeTemplate(cache, "sprawl/shop.nbt",
+                    rusticShop(PLAINS_RUSTIC).toTag());
+            writeTemplate(cache, "sprawl/center.nbt",
+                    rusticCenter(PLAINS_RUSTIC).toTag());
+            writeModernFamily(cache, "sprawl/", PLAINS_MODERN);
+            for (final Map.Entry<String, Palette> biome : BIOMES.entrySet()) {
+                final String path = "sprawl/" + biome.getKey() + "/";
+                final Rustic rustic = biome.getValue().rustic();
+                writeTemplate(cache, path + "street_straight.nbt",
+                        rusticStreet(rustic).toTag());
+                writeTemplate(cache, path + "street_corner.nbt",
+                        rusticCorner(rustic).toTag());
+                writeTemplate(cache, path + "house.nbt", rusticHouse(rustic).toTag());
+                writeTemplate(cache, path + "shop.nbt", rusticShop(rustic).toTag());
+                writeTemplate(cache, path + "center.nbt", rusticCenter(rustic).toTag());
+                writeModernFamily(cache, path, biome.getValue().modern());
+            }
         } catch (final IOException failure) {
             throw new IllegalStateException("cannot write sprawl templates", failure);
         }
         return CompletableFuture.completedFuture(null);
+    }
+
+    /**
+     * The modern family for one biome root: the grid network (straight,
+     * corner, cross) and the organic one (straight, corner, dogleg, T),
+     * each with its own centre pulling its street pool, plus the shared
+     * house and store.
+     */
+    private void writeModernFamily(final CachedOutput cache, final String root,
+                                   final Modern palette) throws IOException {
+        final String modern = root + "modern/";
+        final String grid = DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "grid/streets";
+        final String organic =
+                DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "organic/streets";
+        writeTemplate(cache, modern + "grid/street_straight.nbt",
+                modernStreet(palette, grid).toTag());
+        writeTemplate(cache, modern + "grid/street_corner.nbt",
+                modernCorner(palette, grid).toTag());
+        writeTemplate(cache, modern + "grid/cross.nbt",
+                modernCross(palette, grid).toTag());
+        writeTemplate(cache, modern + "grid/center.nbt",
+                modernCenter(palette, grid).toTag());
+        writeTemplate(cache, modern + "organic/street_straight.nbt",
+                modernStreet(palette, organic).toTag());
+        writeTemplate(cache, modern + "organic/street_corner.nbt",
+                modernCorner(palette, organic).toTag());
+        writeTemplate(cache, modern + "organic/dogleg.nbt",
+                modernDogleg(palette, organic).toTag());
+        writeTemplate(cache, modern + "organic/t_junction.nbt",
+                modernT(palette, organic).toTag());
+        writeTemplate(cache, modern + "organic/center.nbt",
+                modernCenter(palette, organic).toTag());
+        writeTemplate(cache, modern + "house.nbt", modernHouse(palette).toTag());
+        writeTemplate(cache, modern + "store.nbt", modernStore(palette).toTag());
     }
 
     @Override
@@ -136,22 +242,22 @@ public final class VillageTemplates implements DataProvider {
     }
 
     /**
-     * A straight street: three path blocks wide with grass verges, joints
-     * at both ends for more street and on the verges for houses.
+     * A straight street: three road blocks wide with verges, joints at both
+     * ends for more street and on the verges for houses.
      */
-    private static VillageScene streetStraight() {
+    private static VillageScene rusticStreet(final Rustic palette) {
         final VillageScene scene = new VillageScene();
-        scene.box(1, 0, 0, 3, 0, 8, "minecraft:dirt_path");
-        scene.box(0, 0, 0, 0, 0, 8, "minecraft:grass_block");
-        scene.box(4, 0, 0, 4, 0, 8, "minecraft:grass_block");
+        scene.box(1, 0, 0, 3, 0, 8, palette.path());
+        scene.box(0, 0, 0, 0, 0, 8, palette.verge());
+        scene.box(4, 0, 0, 4, 0, 8, palette.verge());
         scene.joint(2, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, POOL_STREETS,
-                "minecraft:dirt_path");
+                palette.path());
         scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
-                "minecraft:dirt_path");
+                palette.path());
         scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         return scene;
     }
 
@@ -159,168 +265,284 @@ public final class VillageTemplates implements DataProvider {
      * An L corner joining the two street directions, with house joints on
      * the open verges.
      */
-    private static VillageScene streetCorner() {
+    private static VillageScene rusticCorner(final Rustic palette) {
         final VillageScene scene = new VillageScene();
-        scene.box(0, 0, 1, 8, 0, 3, "minecraft:dirt_path");
-        scene.box(1, 0, 4, 3, 0, 8, "minecraft:dirt_path");
-        scene.box(0, 0, 0, 8, 0, 0, "minecraft:grass_block");
-        scene.box(0, 0, 4, 0, 0, 4, "minecraft:grass_block");
-        scene.box(4, 0, 4, 8, 0, 4, "minecraft:grass_block");
-        scene.box(0, 0, 5, 0, 0, 8, "minecraft:grass_block");
-        scene.box(4, 0, 5, 4, 0, 8, "minecraft:grass_block");
+        scene.box(0, 0, 1, 8, 0, 3, palette.path());
+        scene.box(1, 0, 4, 3, 0, 8, palette.path());
+        scene.box(0, 0, 0, 8, 0, 0, palette.verge());
+        scene.box(0, 0, 4, 0, 0, 4, palette.verge());
+        scene.box(4, 0, 4, 8, 0, 4, palette.verge());
+        scene.box(0, 0, 5, 0, 0, 8, palette.verge());
+        scene.box(4, 0, 5, 4, 0, 8, palette.verge());
         scene.joint(8, 2, VillageScene.Front.EAST, ID_STREET, ID_STREET, POOL_STREETS,
-                "minecraft:dirt_path");
+                palette.path());
         scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
-                "minecraft:dirt_path");
+                palette.path());
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
-                "minecraft:grass_block");
+                palette.verge());
         return scene;
     }
 
     /**
-     * An oak house on the ground plane: plank floor, three wall courses, a
-     * flat slab roof and a north door whose threshold carries the joint.
+     * A rustic house on the ground plane: floor, three wall courses with
+     * window bands, a slab roof and a north door on the threshold joint.
      */
-    private static VillageScene houseOak() {
+    private static VillageScene rusticHouse(final Rustic palette) {
         final VillageScene scene = new VillageScene();
-        scene.box(0, 0, 0, 6, 0, 6, "minecraft:oak_planks");
-        scene.box(0, 1, 1, 6, 3, 1, "minecraft:oak_planks");
-        scene.box(0, 1, 5, 6, 3, 5, "minecraft:oak_planks");
-        scene.box(0, 1, 2, 0, 3, 4, "minecraft:oak_planks");
-        scene.box(6, 1, 2, 6, 3, 4, "minecraft:oak_planks");
-        scene.box(0, 1, 0, 2, 3, 0, "minecraft:oak_planks");
-        scene.box(4, 1, 0, 6, 3, 0, "minecraft:oak_planks");
-        scene.box(0, 4, 0, 6, 4, 6, "minecraft:oak_slab");
+        scene.box(0, 0, 0, 6, 0, 6, palette.floor());
+        scene.box(0, 1, 5, 6, 3, 5, palette.wall());
+        scene.box(0, 1, 1, 0, 3, 4, palette.wall());
+        scene.box(6, 1, 1, 6, 3, 4, palette.wall());
+        scene.box(0, 1, 0, 2, 3, 0, palette.wall());
+        scene.box(4, 1, 0, 6, 3, 0, palette.wall());
+        scene.box(0, 4, 0, 6, 4, 6, palette.roof());
+        scene.box(2, 2, 5, 4, 2, 5, palette.window());
+        scene.box(0, 2, 2, 0, 2, 4, palette.window());
+        scene.box(6, 2, 2, 6, 2, 4, palette.window());
         scene.block(3, 1, 0, "minecraft:oak_door", "facing=north", "half=lower",
                 "hinge=left", "open=false");
         scene.block(3, 2, 0, "minecraft:oak_door", "facing=north", "half=upper",
                 "hinge=left", "open=false");
         scene.joint(3, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
-                "minecraft:oak_planks");
+                palette.floor());
+        return scene;
+    }
+
+    /** A rustic shop: an open shopfront with a counter under the roof. */
+    private static VillageScene rusticShop(final Rustic palette) {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 0, 6, 0, 6, palette.floor());
+        scene.box(0, 1, 5, 6, 3, 5, palette.wall());
+        scene.box(0, 1, 1, 0, 3, 4, palette.wall());
+        scene.box(6, 1, 1, 6, 3, 4, palette.wall());
+        scene.box(0, 1, 0, 1, 3, 0, palette.wall());
+        scene.box(5, 1, 0, 6, 3, 0, palette.wall());
+        scene.box(0, 4, 0, 6, 4, 6, palette.roof());
+        scene.box(2, 1, 1, 4, 1, 1, palette.roof());
+        scene.box(2, 2, 5, 4, 2, 5, palette.window());
+        scene.box(0, 2, 2, 0, 2, 4, palette.window());
+        scene.box(6, 2, 2, 6, 2, 4, palette.window());
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+                palette.floor());
         return scene;
     }
 
     /**
-     * The sprawl's plaza: cobble square with a water pool, street joints on
+     * The rustic plaza: a paved square with a water pool, street joints on
      * all four sides so the village grows outward from here.
      */
-    private static VillageScene centerPlaza() {
+    private static VillageScene rusticCenter(final Rustic palette) {
         final VillageScene scene = new VillageScene();
-        scene.box(0, 0, 0, 12, 0, 12, "minecraft:cobblestone");
+        scene.box(0, 0, 0, 12, 0, 12, palette.plaza());
         scene.box(5, 0, 5, 7, 0, 7, "minecraft:water");
         scene.joint(6, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, POOL_STREETS,
-                "minecraft:cobblestone");
+                palette.plaza());
         scene.joint(6, 12, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, POOL_STREETS,
-                "minecraft:cobblestone");
+                palette.plaza());
         scene.joint(0, 6, VillageScene.Front.WEST, ID_CENTER, ID_STREET, POOL_STREETS,
-                "minecraft:cobblestone");
+                palette.plaza());
         scene.joint(12, 6, VillageScene.Front.EAST, ID_CENTER, ID_STREET, POOL_STREETS,
-                "minecraft:cobblestone");
+                palette.plaza());
         return scene;
     }
 
     // ---- Modern set: large and modern - concrete, glass, stone ----------
 
     /**
-     * A modern straight street: five lanes of grey concrete between smooth
-     * stone sidewalks, joints at both ends and on both sidewalks.
+     * A modern straight street: five lanes between sidewalks, joints at
+     * both ends and on both sidewalks. The pool carries the layout family,
+     * so grid and organic copies differ only there.
      */
-    private static VillageScene modernStreetStraight() {
+    private static VillageScene modernStreet(final Modern palette, final String pool) {
         final VillageScene scene = new VillageScene();
-        scene.box(1, 0, 0, 5, 0, 8, "minecraft:gray_concrete");
-        scene.box(0, 0, 0, 0, 0, 8, "minecraft:smooth_stone");
-        scene.box(6, 0, 0, 6, 0, 8, "minecraft:smooth_stone");
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
-                "minecraft:gray_concrete");
-        scene.joint(3, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
-                "minecraft:gray_concrete");
+        scene.box(1, 0, 0, 5, 0, 8, palette.road());
+        scene.box(0, 0, 0, 0, 0, 8, palette.walk());
+        scene.box(6, 0, 0, 6, 0, 8, palette.walk());
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(3, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+                palette.road());
         scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
-                "minecraft:smooth_stone");
+                palette.walk());
         scene.joint(6, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
-                "minecraft:smooth_stone");
+                palette.walk());
         return scene;
     }
 
-    /** A modern L corner matching {@link #modernStreetStraight()}: the
-     * horizontal leg turns south at its east end. */
-    private static VillageScene modernStreetCorner() {
+    /** A modern L corner: the horizontal leg turns south at its east end. */
+    private static VillageScene modernCorner(final Modern palette, final String pool) {
         final VillageScene scene = new VillageScene();
-        scene.box(0, 0, 1, 10, 0, 5, "minecraft:gray_concrete");
-        scene.box(6, 0, 6, 10, 0, 14, "minecraft:gray_concrete");
-        scene.box(0, 0, 0, 10, 0, 0, "minecraft:smooth_stone");
-        scene.box(0, 0, 6, 5, 0, 6, "minecraft:smooth_stone");
-        scene.box(5, 0, 7, 5, 0, 14, "minecraft:smooth_stone");
-        scene.box(11, 0, 6, 11, 0, 14, "minecraft:smooth_stone");
-        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, POOL_MODERN_STREETS,
-                "minecraft:gray_concrete");
-        scene.joint(8, 14, VillageScene.Front.SOUTH, ID_STREET, ID_STREET,
-                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.box(0, 0, 1, 10, 0, 5, palette.road());
+        scene.box(6, 0, 6, 10, 0, 14, palette.road());
+        scene.box(0, 0, 0, 10, 0, 0, palette.walk());
+        scene.box(0, 0, 6, 5, 0, 6, palette.walk());
+        scene.box(5, 0, 7, 5, 0, 14, palette.walk());
+        scene.box(11, 0, 6, 11, 0, 14, palette.walk());
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(8, 14, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+                palette.road());
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+                POOL_MODERN_HOUSES, palette.walk());
         scene.joint(2, 6, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+                POOL_MODERN_HOUSES, palette.walk());
         scene.joint(5, 10, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+                POOL_MODERN_HOUSES, palette.walk());
         scene.joint(11, 10, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, "minecraft:smooth_stone");
+                POOL_MODERN_HOUSES, palette.walk());
+        return scene;
+    }
+
+    /** The grid family's four-way crossing. */
+    private static VillageScene modernCross(final Modern palette, final String pool) {
+        final VillageScene scene = new VillageScene();
+        scene.box(1, 0, 0, 5, 0, 10, palette.road());
+        scene.box(0, 0, 1, 10, 0, 5, palette.road());
+        scene.box(0, 0, 0, 0, 0, 0, palette.walk());
+        scene.box(6, 0, 0, 10, 0, 0, palette.walk());
+        scene.box(0, 0, 6, 0, 0, 10, palette.walk());
+        scene.box(6, 0, 6, 10, 0, 10, palette.walk());
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(3, 10, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(0, 0, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(10, 0, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(0, 10, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(10, 10, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        return scene;
+    }
+
+    /** The organic family's axis step: the street shifts two blocks sideways. */
+    private static VillageScene modernDogleg(final Modern palette, final String pool) {
+        final VillageScene scene = new VillageScene();
+        scene.box(1, 0, 0, 5, 0, 4, palette.road());
+        scene.box(3, 0, 4, 7, 0, 8, palette.road());
+        scene.box(0, 0, 0, 0, 0, 4, palette.walk());
+        scene.box(6, 0, 0, 6, 0, 4, palette.walk());
+        scene.box(2, 0, 5, 2, 0, 8, palette.walk());
+        scene.box(8, 0, 5, 8, 0, 8, palette.walk());
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(5, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(0, 2, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(6, 2, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(2, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(8, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        return scene;
+    }
+
+    /** The organic family's T: one street ends against a through road. */
+    private static VillageScene modernT(final Modern palette, final String pool) {
+        final VillageScene scene = new VillageScene();
+        scene.box(1, 0, 0, 5, 0, 8, palette.road());
+        scene.box(6, 0, 1, 10, 0, 5, palette.road());
+        scene.box(0, 0, 0, 0, 0, 8, palette.walk());
+        scene.box(6, 0, 0, 6, 0, 0, palette.walk());
+        scene.box(0, 0, 6, 5, 0, 6, palette.walk());
+        scene.box(11, 0, 1, 11, 0, 5, palette.walk());
+        scene.box(6, 0, 6, 10, 0, 6, palette.walk());
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, pool,
+                palette.road());
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
+        scene.joint(6, 6, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE,
+                POOL_MODERN_HOUSES, palette.walk());
         return scene;
     }
 
     /**
-     * A modern house: nine wide, two storeys of white concrete with a glass
-     * band, flat quartz roof and an iron door on the threshold joint.
+     * A modern house: nine wide, two storeys with a glass band, flat slab
+     * roof and an iron door on the threshold joint.
      */
-    private static VillageScene modernHouse() {
+    private static VillageScene modernHouse(final Modern palette) {
         final VillageScene scene = new VillageScene();
         // Floors and roof first: the walls overwrite their perimeter, the
         // glass bands overwrite the walls.
-        scene.box(0, 0, 0, 8, 0, 8, "minecraft:smooth_stone");
-        scene.box(0, 4, 0, 8, 4, 8, "minecraft:smooth_stone");
+        scene.box(0, 0, 0, 8, 0, 8, palette.walk());
+        scene.box(0, 4, 0, 8, 4, 8, palette.walk());
         scene.box(0, 7, 0, 8, 7, 8, "minecraft:quartz_slab");
-        scene.box(0, 1, 1, 8, 6, 1, "minecraft:white_concrete");
-        scene.box(0, 1, 7, 8, 6, 7, "minecraft:white_concrete");
-        scene.box(0, 1, 2, 0, 6, 6, "minecraft:white_concrete");
-        scene.box(8, 1, 2, 8, 6, 6, "minecraft:white_concrete");
-        scene.box(0, 1, 0, 3, 6, 0, "minecraft:white_concrete");
-        scene.box(5, 1, 0, 8, 6, 0, "minecraft:white_concrete");
-        // Window bands through both storeys.
-        scene.box(1, 2, 1, 7, 2, 1, "minecraft:glass_pane");
-        scene.box(1, 2, 7, 7, 2, 7, "minecraft:glass_pane");
-        scene.box(0, 5, 2, 0, 5, 6, "minecraft:glass_pane");
-        scene.box(8, 5, 2, 8, 5, 6, "minecraft:glass_pane");
+        scene.box(0, 1, 7, 8, 6, 7, palette.wall());
+        scene.box(0, 1, 1, 0, 6, 6, palette.wall());
+        scene.box(8, 1, 1, 8, 6, 6, palette.wall());
+        scene.box(0, 1, 0, 3, 6, 0, palette.wall());
+        scene.box(5, 1, 0, 8, 6, 0, palette.wall());
+        scene.box(1, 2, 0, 3, 2, 0, palette.window());
+        scene.box(5, 2, 0, 7, 2, 0, palette.window());
+        scene.box(2, 2, 7, 6, 2, 7, palette.window());
+        scene.box(0, 5, 2, 0, 5, 6, palette.window());
+        scene.box(8, 5, 2, 8, 5, 6, palette.window());
         scene.block(4, 1, 0, "minecraft:iron_door", "facing=north", "half=lower",
                 "hinge=left", "open=false", "powered=false");
         scene.block(4, 2, 0, "minecraft:iron_door", "facing=north", "half=upper",
                 "hinge=left", "open=false", "powered=false");
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
-                "minecraft:smooth_stone");
+                palette.walk());
+        return scene;
+    }
+
+    /** A modern store: the front is a glass storefront with the door in it. */
+    private static VillageScene modernStore(final Modern palette) {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 0, 8, 0, 8, palette.walk());
+        scene.box(0, 4, 0, 8, 4, 8, palette.walk());
+        scene.box(0, 7, 0, 8, 7, 8, "minecraft:quartz_slab");
+        scene.box(0, 1, 7, 8, 6, 7, palette.wall());
+        scene.box(0, 1, 1, 0, 6, 6, palette.wall());
+        scene.box(8, 1, 1, 8, 6, 6, palette.wall());
+        scene.box(0, 1, 0, 8, 6, 0, palette.wall());
+        scene.box(1, 1, 0, 7, 3, 0, palette.window());
+        scene.box(1, 4, 0, 7, 5, 0, palette.window());
+        scene.block(4, 1, 0, "minecraft:iron_door", "facing=north", "half=lower",
+                "hinge=left", "open=false", "powered=false");
+        scene.block(4, 2, 0, "minecraft:iron_door", "facing=north", "half=upper",
+                "hinge=left", "open=false", "powered=false");
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+                palette.walk());
         return scene;
     }
 
     /**
-     * The modern plaza: a broad concrete square with a quartz-rimmed
-     * fountain and street joints on all four sides.
+     * The modern plaza: a broad square with a rimmed fountain and street
+     * joints on all four sides; the pool carries the layout family.
      */
-    private static VillageScene modernCenter() {
+    private static VillageScene modernCenter(final Modern palette, final String pool) {
         final VillageScene scene = new VillageScene();
-        scene.box(0, 0, 0, 20, 0, 20, "minecraft:gray_concrete");
-        scene.box(2, 0, 2, 18, 0, 18, "minecraft:smooth_stone");
-        scene.box(8, 0, 8, 12, 0, 12, "minecraft:quartz_block");
+        scene.box(0, 0, 0, 20, 0, 20, palette.road());
+        scene.box(2, 0, 2, 18, 0, 18, palette.walk());
+        scene.box(8, 0, 8, 12, 0, 12, palette.ring());
         scene.box(9, 0, 9, 11, 0, 11, "minecraft:water");
-        scene.joint(10, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET,
-                POOL_MODERN_STREETS, "minecraft:gray_concrete");
-        scene.joint(10, 20, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET,
-                POOL_MODERN_STREETS, "minecraft:gray_concrete");
-        scene.joint(0, 10, VillageScene.Front.WEST, ID_CENTER, ID_STREET,
-                POOL_MODERN_STREETS, "minecraft:gray_concrete");
-        scene.joint(20, 10, VillageScene.Front.EAST, ID_CENTER, ID_STREET,
-                POOL_MODERN_STREETS, "minecraft:gray_concrete");
+        scene.joint(10, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, pool,
+                palette.road());
+        scene.joint(10, 20, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, pool,
+                palette.road());
+        scene.joint(0, 10, VillageScene.Front.WEST, ID_CENTER, ID_STREET, pool,
+                palette.road());
+        scene.joint(20, 10, VillageScene.Front.EAST, ID_CENTER, ID_STREET, pool,
+                palette.road());
         return scene;
     }
 
