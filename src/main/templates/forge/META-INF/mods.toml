@@ -29,3 +29,23 @@ mandatory = true
 versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
+
+# Load order (issue #18): the addon loads after the mods it extends, the
+# same AFTER declaration DMZ and Sparking use among themselves. Note that
+# Forge does not order datapacks by these constraints (the pack order is
+# discovery order), so same-path file priority is handled separately by
+# DatapackPriority's required bottom pack on the forge node. Optional:
+# without these mods the files parse but nothing spawns.
+[[dependencies.${mod_id}]]
+modId = "dragonminez"
+mandatory = false
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "dmzsparking"
+mandatory = false
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"

@@ -76,9 +76,9 @@ public final class SprawlWorldgen implements DataProvider {
         final JsonObject structure = new JsonObject();
         structure.addProperty("type", "minecraft:jigsaw");
         structure.addProperty("biomes", "#minecraft:has_structure/village_" + biome);
-        structure.addProperty("max_distance_from_center", 128);
+        structure.addProperty("max_distance_from_center", 100);
         structure.addProperty("project_start_to_heightmap", "WORLD_SURFACE_WG");
-        structure.addProperty("size", 9);
+        structure.addProperty("size", 7);
         structure.add("spawn_overrides", new JsonObject());
         final JsonObject startHeight = new JsonObject();
         startHeight.addProperty("absolute", 0);

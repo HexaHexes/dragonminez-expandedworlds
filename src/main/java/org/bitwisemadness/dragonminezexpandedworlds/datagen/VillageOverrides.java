@@ -74,15 +74,15 @@ public final class VillageOverrides implements DataProvider {
         return "Village overrides";
     }
 
-    /** Both namek villages: size 9, reach 128, our tag, no ambient spawns. */
+    /** Both namek villages: size 7 (the codec max), reach 116, our tag. */
     private void namekStructures(final CachedOutput cache) {
         for (final String village : List.of("village_ajissa", "village_sacred")) {
             final JsonObject structure = new JsonObject();
             structure.addProperty("type", "minecraft:jigsaw");
             structure.addProperty("biomes", "#" + MOD + ":namek_worlds");
-            structure.addProperty("max_distance_from_center", 128);
+            structure.addProperty("max_distance_from_center", 116);
             structure.addProperty("project_start_to_heightmap", "WORLD_SURFACE_WG");
-            structure.addProperty("size", 9);
+            structure.addProperty("size", 7);
             structure.add("spawn_overrides", new JsonObject());
             final JsonObject startHeight = new JsonObject();
             startHeight.addProperty("absolute", 0);
@@ -113,8 +113,9 @@ public final class VillageOverrides implements DataProvider {
         pool.addProperty("name", "dragonminez:" + village + "/buildings");
         pool.addProperty("fallback", "minecraft:empty");
         final JsonArray elements = new JsonArray();
-        elements.add(poolElement("dragonminez:" + village
-                + "/houses/cc_namekian_house", 1));
+        // DMZ keeps the cc house under the ajissa path and reuses it from
+        // the sacred pool too - the template exists only there.
+        elements.add(poolElement("dragonminez:village_ajissa/houses/cc_namekian_house", 1));
         final String residence = "village_ajissa".equals(village) ? "ajissa" : "sacred";
         elements.add(poolElement("dragonminez:" + village + "/houses/residence/"
                 + residence + "_house_small", 5));

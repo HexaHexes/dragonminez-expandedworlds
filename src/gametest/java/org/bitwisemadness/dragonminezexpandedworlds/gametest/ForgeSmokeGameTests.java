@@ -2,23 +2,44 @@ package org.bitwisemadness.dragonminezexpandedworlds.gametest;
 
 //? if forge {
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackResources;
+import net.minecraft.server.packs.resources.Resource;
+import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.dimension.LevelStem;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
@@ -129,6 +150,299 @@ public final class ForgeSmokeGameTests {
         helper.assertTrue(ores.has("dragonminez_expandedworlds:gap/rocky_stone_coal"),
                 "gap rule family missing from the provider");
         helper.succeed();
+    }
+
+    // ---- Issue #18: the seven-world village expansion --------------------
+
+    // Our same-path datapack files are the ones the server actually reads:
+    // vanilla sits at the bottom of the pack list, and the AFTER-dependency
+    // declarations in mods.toml put our copies above DMZ's and Sparking's
+    // (Forge's documented rule: a mod can override the resources of the mods
+    // it depends on). Without that ordering the dimension allowlists, the
+    // densified sets and the extended vanilla pools would silently never
+    // apply, so this probe pins the precedence the whole issue builds on.
+    @GameTest(template = "empty")
+    public static void village_overrides_take_priority(GameTestHelper helper) {
+        final ResourceManager resources =
+                helper.getLevel().getServer().getResourceManager();
+        final List<String> probes = List.of(
+                "minecraft:worldgen/template_pool/village/plains/houses.json",
+                "dmzsparking:dimension/new_namek.json",
+                "dmzsparking:dimension/new_planet_vegeta.json",
+                "dmzsparking:dimension/yardrat.json",
+                "dragonminez:worldgen/structure_set/demon_village.json",
+                "dmzsparking:worldgen/structure_set/vegeta_dorf.json");
+        final List<String> problems = new ArrayList<>();
+        for (final String probe : probes) {
+            final Optional<Resource> resource =
+                    resources.getResource(ResourceLocation.parse(probe));
+            if (resource.isEmpty()) {
+                problems.add(probe + " MISSING");
+                continue;
+            }
+            final String pack = resource.get().sourcePackId();
+            // Our files load from the base mod pack (its id is the mod file
+            // name, "main" in dev) or from the priority pack; anything else
+            // means a foreign pack won the same-path contest.
+            if (!pack.contains(DragonMineZExpandedWorlds.MOD_ID)
+                    && !"main".equals(pack)) {
+                problems.add(probe + " loaded from " + pack + ", expected our pack");
+            }
+        }
+        if (!problems.isEmpty()) {
+            final List<String> packs = new ArrayList<>();
+            resources.listPacks().forEach(pack -> packs.add(pack.packId()));
+            problems.add("pack order (first = checked last): " + packs);
+        }
+        helper.assertTrue(problems.isEmpty(), String.join(" ;; ", problems));
+        helper.succeed();
+    }
+
+    // Every structure and set this issue ships is registered: the ten sprawl
+    // structures, the four reuse/new worlds and the islands. A set or pool
+    // that failed to parse would have stopped the boot, so registration here
+    // is the parse gate for the whole village program.
+    @GameTest(template = "empty")
+    public static void village_structures_registered(GameTestHelper helper) {
+        final RegistryAccess access = helper.getLevel().registryAccess();
+        final Registry<StructureSet> sets =
+                access.registryOrThrow(Registries.STRUCTURE_SET);
+        for (final String set : List.of("sprawl", "new_namek_islands",
+                "vegeta_village", "new_vegeta_village", "yardrat_village",
+                "demon_realm_village")) {
+            helper.assertTrue(sets.getHolder(structureKey(Registries.STRUCTURE_SET, set))
+                    .isPresent(), "structure set not registered: " + set);
+        }
+        final Registry<Structure> structures =
+                access.registryOrThrow(Registries.STRUCTURE);
+        for (final String structure : List.of("new_namek_islands", "vegeta_village",
+                "new_vegeta_village", "yardrat_village", "demon_realm_village")) {
+            helper.assertTrue(structures.getHolder(structureKey(Registries.STRUCTURE, structure))
+                    .isPresent(), "structure not registered: " + structure);
+        }
+        for (final String biome : List.of("plains", "desert", "savanna", "snowy", "taiga")) {
+            for (final String style : List.of("rustic", "modern")) {
+                final String id = "sprawl_" + biome + "_" + style;
+                helper.assertTrue(structures.getHolder(structureKey(Registries.STRUCTURE, id))
+                        .isPresent(), "sprawl structure not registered: " + id);
+            }
+        }
+        helper.succeed();
+    }
+
+    // Every template pool in every pack resolves every single-pool element
+    // to a loadable NBT - our generated pieces, the vendored vegeta
+    // buildings, DMZ's demon houses referenced in place, and the vanilla
+    // village pieces the extended pools still carry. Enumerated through the
+    // server's resource manager because dev runs expose the classpath as a
+    // union filesystem that cannot be walked.
+    @GameTest(template = "empty")
+    public static void village_pools_resolve_templates(GameTestHelper helper) {
+        final StructureTemplateManager templates =
+                helper.getLevel().getServer().getStructureManager();
+        final ResourceManager resources =
+                helper.getLevel().getServer().getResourceManager();
+        final Map<ResourceLocation, Resource> pools = resources.listResources(
+                "worldgen/template_pool", id -> id.getPath().endsWith(".json"));
+        // The pools this issue owns must be among them (presence is asserted
+        // by stripped id; the map keys carry the file extension).
+        final List<String> required = List.of(
+                "dragonminez_expandedworlds:worldgen/template_pool/sprawl/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/vegeta/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/new_vegeta/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/yardrat/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/demon/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/new_namek/start",
+                "dragonminez:worldgen/template_pool/village_ajissa/buildings",
+                "minecraft:worldgen/template_pool/village/plains/houses");
+        final List<String> present = new ArrayList<>();
+        pools.keySet().forEach(id -> present.add(
+                id.getPath().endsWith(".json")
+                        ? id.withPath(id.getPath().substring(0,
+                                id.getPath().length() - ".json".length())).toString()
+                        : id.toString()));
+        for (final String pool : required) {
+            helper.assertTrue(present.contains(pool),
+                    "pool not loaded: " + pool);
+        }
+        int resolved = 0;
+        for (final Map.Entry<ResourceLocation, Resource> entry : pools.entrySet()) {
+            try {
+                final JsonObject pool = JsonParser.parseReader(entry.getValue().openAsReader())
+                        .getAsJsonObject();
+                // Element resolution is asserted for the pools this issue
+                // owns: ours, DMZ's (the namek pools we extended), and the
+                // village family. Vanilla's untouched pools are out of scope
+                // - 1.20.1 itself ships a dangling ancient-city element
+                // (walls/no_corners -> intact_horizontal_wall_stairs_5), which
+                // jigsaw tolerates by skipping at generation.
+                final ResourceLocation poolId = entry.getKey();
+                final boolean ours = poolId.getNamespace().equals(VillageIdentity.MOD)
+                        || poolId.getNamespace().equals("dragonminez")
+                        || poolId.getNamespace().equals("dmzsparking")
+                        || poolId.getPath().startsWith("worldgen/template_pool/village/");
+                if (ours) {
+                    for (final JsonElement row : pool.getAsJsonArray("elements")) {
+                        final JsonObject element =
+                                row.getAsJsonObject().getAsJsonObject("element");
+                        if (!"minecraft:single_pool_element".equals(
+                                element.get("element_type").getAsString())) {
+                            continue;
+                        }
+                        final ResourceLocation location =
+                                ResourceLocation.parse(element.get("location").getAsString());
+                        helper.assertTrue(templates.get(location).isPresent(),
+                                poolId + " references missing template " + location);
+                    }
+                }
+                resolved++;
+            } catch (final IOException e) {
+                throw new IllegalStateException("unreadable pool " + entry.getKey(), e);
+            }
+        }
+        helper.assertTrue(resolved >= 50, "expected the full pool set, found " + resolved);
+        helper.succeed();
+    }
+
+    // The content contracts: each world's buildings carry that world's
+    // palette, the demon streets speak DMZ's door identity so their houses
+    // attach, every biome tag binds optional-only entries, and the three
+    // flat dimensions' allowlists hold our sets at runtime - which is also
+    // the proof that our dimension copies won the pack-order contest.
+    @GameTest(template = "empty")
+    public static void village_worlds_content(GameTestHelper helper) {
+        assertPalette(helper, "demon/house.nbt",
+                "dragonminez:adobe_bricks", "minecraft:orange_stained_glass_pane");
+        assertPalette(helper, "yardrat/house.nbt",
+                "minecraft:quartz_block", "minecraft:purpur_block");
+        assertPalette(helper, "new_vegeta/street_straight.nbt",
+                "minecraft:smooth_quartz_block");
+        assertPalette(helper, "vegeta/street_straight.nbt", "minecraft:sandstone");
+        assertPalette(helper, "new_namek/ajissa_island.nbt",
+                "dragonminez:namek_grass_block");
+        helper.assertTrue(hasJigsawTarget(helper, "demon/street_straight.nbt",
+                        VillageIdentity.DMZ_DOOR),
+                "demon streets no longer target " + VillageIdentity.DMZ_DOOR);
+        assertOptionalTag(helper, "demon_worlds", 3);
+        assertOptionalTag(helper, "new_vegeta_worlds", 1);
+        assertOptionalTag(helper, "yardrat_worlds", 1);
+        final Registry<LevelStem> stems =
+                helper.getLevel().registryAccess().registryOrThrow(Registries.LEVEL_STEM);
+        final List<String> allowlists = new ArrayList<>();
+        collectAllowlist(helper, stems, allowlists, "dmzsparking:yardrat",
+                VillageIdentity.MOD + ":yardrat_village");
+        collectAllowlist(helper, stems, allowlists, "dmzsparking:new_planet_vegeta",
+                VillageIdentity.MOD + ":new_vegeta_village");
+        collectAllowlist(helper, stems, allowlists, "dmzsparking:new_namek",
+                "dmzsparking:new_namek_dorf", VillageIdentity.MOD + ":new_namek_islands");
+        helper.assertTrue(allowlists.isEmpty(), String.join(" ;; ", allowlists));
+        helper.succeed();
+    }
+
+    /** Identities and ids the village content is contracted by. */
+    private static final class VillageIdentity {
+        private static final String MOD = DragonMineZExpandedWorlds.MOD_ID;
+        private static final String DMZ_DOOR = "dragonminez:building_entrance";
+
+        private VillageIdentity() {
+        }
+    }
+
+    private static <T> ResourceKey<T> structureKey(final ResourceKey<Registry<T>> registry,
+                                                   final String path) {
+        return ResourceKey.create(registry,
+                ResourceLocation.fromNamespaceAndPath(VillageIdentity.MOD, path));
+    }
+
+    /** Asserts the template's palette carries the given block ids. */
+    private static void assertPalette(final GameTestHelper helper, final String template,
+                                      final String... blocks) {
+        final CompoundTag root = readTemplate(helper, template);
+        final ListTag palette = root.getList("palette", Tag.TAG_COMPOUND);
+        final Set<String> names = new HashSet<>();
+        for (int i = 0; i < palette.size(); i++) {
+            names.add(palette.getCompound(i).getString("Name"));
+        }
+        for (final String block : blocks) {
+            helper.assertTrue(names.contains(block),
+                    template + " palette is missing " + block);
+        }
+    }
+
+    /** Whether any jigsaw block in the template targets the given identity. */
+    private static boolean hasJigsawTarget(final GameTestHelper helper,
+                                           final String template, final String target) {
+        final CompoundTag root = readTemplate(helper, template);
+        final ListTag blocks = root.getList("blocks", Tag.TAG_COMPOUND);
+        for (int i = 0; i < blocks.size(); i++) {
+            final CompoundTag nbt = blocks.getCompound(i).getCompound("nbt");
+            if (nbt.contains("target") && target.equals(nbt.getString("target"))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static CompoundTag readTemplate(final GameTestHelper helper,
+                                            final String template) {
+        final String path = "/data/" + VillageIdentity.MOD + "/structures/" + template;
+        try (InputStream stream = ForgeSmokeGameTests.class.getResourceAsStream(path)) {
+            helper.assertTrue(stream != null, "missing template " + path);
+            return NbtIo.readCompressed(stream);
+        } catch (final IOException e) {
+            throw new IllegalStateException("unreadable template " + path, e);
+        }
+    }
+
+    /** A shipped biome tag binds the given count of optional-only entries. */
+    private static void assertOptionalTag(final GameTestHelper helper, final String tag,
+                                          final int expected) {
+        final JsonObject json = readJson(helper,
+                "/data/" + VillageIdentity.MOD + "/tags/worldgen/biome/" + tag + ".json");
+        final JsonArray values = json.getAsJsonArray("values");
+        helper.assertTrue(values.size() == expected,
+                tag + " tag carries " + values.size() + " entries, expected " + expected);
+        for (final JsonElement value : values) {
+            helper.assertTrue(value.getAsJsonObject().has("required")
+                            && !value.getAsJsonObject().get("required").getAsBoolean(),
+                    tag + " tag entry is not optional: " + value);
+        }
+    }
+
+    /** The flat dimension's runtime allowlist holds the given structure sets. */
+    private static void collectAllowlist(final GameTestHelper helper,
+                                         final Registry<LevelStem> stems,
+                                         final List<String> problems,
+                                         final String dimension,
+                                         final String... expected) {
+        final Optional<Holder.Reference<LevelStem>> stem =
+                stems.getHolder(ResourceKey.create(Registries.LEVEL_STEM,
+                        ResourceLocation.parse(dimension)));
+        if (stem.isEmpty()) {
+            problems.add(dimension + " not registered");
+            return;
+        }
+        if (!(stem.get().value().generator() instanceof FlatLevelSource flat)) {
+            problems.add(dimension + " is no longer a flat world");
+            return;
+        }
+        final Optional<HolderSet<StructureSet>> overrides =
+                flat.settings().structureOverrides();
+        if (overrides.isEmpty()) {
+            problems.add(dimension + " has no structure allowlist - is our override missing?");
+            return;
+        }
+        for (final String set : expected) {
+            final ResourceKey<StructureSet> key = ResourceKey.create(
+                    Registries.STRUCTURE_SET, ResourceLocation.parse(set));
+            if (overrides.get().stream().noneMatch(holder -> holder.is(key))) {
+                final List<String> actual = new ArrayList<>();
+                overrides.get().stream().forEach(holder -> actual.add(
+                        holder.value().toString()));
+                problems.add(dimension + " allowlist is missing " + set
+                        + " (holds: " + actual + ")");
+            }
+        }
     }
 
     private static JsonObject readJson(final GameTestHelper helper, final String path) {

@@ -3,7 +3,7 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "dragonminez:village_sacred/houses/cc_namekian_house",
+        "location": "dragonminez:village_ajissa/houses/cc_namekian_house",
         "processors": "minecraft:empty",
         "projection": "rigid"
       },
