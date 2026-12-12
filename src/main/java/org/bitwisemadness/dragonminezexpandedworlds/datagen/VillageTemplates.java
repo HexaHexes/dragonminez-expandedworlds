@@ -8,6 +8,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
@@ -204,6 +205,32 @@ public final class VillageTemplates implements DataProvider {
                     rusticHouse(NAMEK_AJISSA, ID_HOUSE_DMZ).toTag());
             writeTemplate(cache, "namek/sacred_house_2.nbt",
                     rusticHouse(NAMEK_SACRED, ID_HOUSE_DMZ).toTag());
+            // New Namek islands: self-contained land that grows straight
+            // into DMZ's village system - our centre joint speaks their
+            // street identity and pools.
+            writeTemplate(cache, "new_namek/ajissa_island.nbt",
+                    namekIsland("dragonminez:namek_grass_block",
+                            "dragonminez:namek_block", "dragonminez:village_ajissa/streets",
+                            List.of(new Tree(8, 8, "dragonminez:namek_ajissa_log",
+                                            "dragonminez:namek_ajissa_leaves", 12, 4),
+                                    new Tree(31, 9, "dragonminez:namek_ajissa_log",
+                                            "dragonminez:namek_ajissa_leaves", 13, 4),
+                                    new Tree(9, 31, "dragonminez:namek_ajissa_log",
+                                            "dragonminez:namek_ajissa_leaves", 11, 4),
+                                    new Tree(31, 31, "dragonminez:namek_ajissa_log",
+                                            "dragonminez:namek_ajissa_leaves", 12, 4)))
+                    .toTag());
+            writeTemplate(cache, "new_namek/sacred_island.nbt",
+                    namekIsland("dragonminez:namek_sacred_grass_block",
+                            "dragonminez:namek_sacred_planks",
+                            "dragonminez:village_sacred/streets",
+                            List.of(new Tree(9, 9, "dragonminez:namek_sacred_log",
+                                            "dragonminez:namek_sacred_leaves", 14, 5),
+                                    new Tree(31, 30, "dragonminez:namek_sacred_log",
+                                            "dragonminez:namek_sacred_leaves", 13, 5),
+                                    new Tree(30, 31, "dragonminez:namek_sacred_log",
+                                            "dragonminez:namek_sacred_leaves", 15, 5)))
+                    .toTag());
         } catch (final IOException failure) {
             throw new IllegalStateException("cannot write sprawl templates", failure);
         }
@@ -338,8 +365,7 @@ public final class VillageTemplates implements DataProvider {
     }
 
     /** A rustic shop: an open shopfront with a counter under the roof. */
-    private static VillageScene rusticShop(final Rustic palette) {
-        final VillageScene scene = new VillageScene();
+    private static VillageScene rusticShop(final Rustic palette) {        final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
         scene.box(0, 1, 1, 0, 3, 4, palette.wall());
@@ -373,6 +399,74 @@ public final class VillageTemplates implements DataProvider {
         scene.joint(12, 6, VillageScene.Front.EAST, ID_CENTER, ID_STREET, POOL_STREETS,
                 palette.plaza());
         return scene;
+    }
+
+    // ---- New Namek islands (issue #18, track 2) --------------------------
+
+    /** One baked tree: a two-by-two trunk under a spherical leaf mass. */
+    private record Tree(int x, int z, String trunk, String leaves,
+                        int height, int radius) {
+    }
+
+    /**
+     * An island start piece: sand rim, grass interior and a paved centre on
+     * the waterline plane, whose joints speak DMZ's street identity and
+     * pool - so the village that grows off it is DMZ's own street,
+     * building and entity system, with our house additions already in those
+     * pools. Trees are baked in the #18 style: thick, tall, near-spherical
+     * canopy.
+     */
+    private static VillageScene namekIsland(final String grass, final String plaza,
+                                            final String streetsPool,
+                                            final List<Tree> trees) {
+        final VillageScene scene = new VillageScene();
+        circle(scene, 20, "minecraft:sand");
+        circle(scene, 17, grass);
+        circle(scene, 5, plaza);
+        scene.joint(20, 15, VillageScene.Front.NORTH, ID_CENTER, "dragonminez:street",
+                streetsPool, plaza);
+        scene.joint(20, 25, VillageScene.Front.SOUTH, ID_CENTER, "dragonminez:street",
+                streetsPool, plaza);
+        scene.joint(15, 20, VillageScene.Front.WEST, ID_CENTER, "dragonminez:street",
+                streetsPool, plaza);
+        scene.joint(25, 20, VillageScene.Front.EAST, ID_CENTER, "dragonminez:street",
+                streetsPool, plaza);
+        for (final Tree spec : trees) {
+            tree(scene, spec);
+        }
+        return scene;
+    }
+
+    /** A filled disc centred on (20, 20) of the island's 41x41 footprint. */
+    private static void circle(final VillageScene scene, final int radius,
+                               final String block) {
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                if (dx * dx + dz * dz <= radius * radius) {
+                    scene.block(20 + dx, 0, 20 + dz, block);
+                }
+            }
+        }
+    }
+
+    /**
+     * Bakes one tree: the canopy goes down first so the trunk pokes through
+     * its centre, and each leaf layer is a circle whose radius follows the
+     * sphere equation - the near-sphere the issue asks for.
+     */
+    private static void tree(final VillageScene scene, final Tree spec) {
+        for (int dy = -spec.radius() + 1; dy <= spec.radius(); dy++) {
+            final int layer = (int) Math.round(
+                    Math.sqrt((double) (spec.radius() * spec.radius() - dy * dy)));
+            if (layer < 1) {
+                continue;
+            }
+            scene.box(spec.x() - (layer - 1), spec.height() + dy,
+                    spec.z() - (layer - 1), spec.x() + layer,
+                    spec.height() + dy, spec.z() + layer, spec.leaves());
+        }
+        scene.box(spec.x(), 1, spec.z(), spec.x() + 1, spec.height(),
+                spec.z() + 1, spec.trunk());
     }
 
     // ---- Modern set: large and modern - concrete, glass, stone ----------

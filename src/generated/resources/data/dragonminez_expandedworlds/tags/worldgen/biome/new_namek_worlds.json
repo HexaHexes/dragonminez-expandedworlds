@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dmzsparking:new_namek",
+      "required": false
+    }
+  ]
+}
