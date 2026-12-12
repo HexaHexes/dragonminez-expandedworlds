@@ -1,0 +1,198 @@
+package org.bitwisemadness.dragonminezexpandedworlds.datagen;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.IntTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+
+/**
+ * A tiny scene builder that turns block placements into the structure
+ * template NBT format (issue #18): a deduplicated palette, a block list and
+ * jigsaw joints carried as ordinary blocks with block-entity data.
+ *
+ * <p>Joint house style, matching the 1.20.1 contract decoded from
+ * {@code JigsawPlacement}: every attachment joint sits on the ground plane
+ * (y = 0 of the template), its {@code final_state} is the ground block that
+ * belongs there, and the front faces out through the opening. The builders
+ * in {@link VillageTemplates} keep every piece of one village system on the
+ * same ground plane so the jigsaw alignment maths lines up.</p>
+ */
+final class VillageScene {
+
+    /** Front directions, mapped to the jigsaw {@code orientation} property. */
+    enum Front {
+        NORTH("north_up"),
+        SOUTH("south_up"),
+        WEST("west_up"),
+        EAST("east_up");
+
+        private final String orientation;
+
+        Front(final String orientation) {
+            this.orientation = orientation;
+        }
+
+        String orientation() {
+            return this.orientation;
+        }
+    }
+
+    private record Placement(int x, int y, int z, int state) {
+    }
+
+    private record Joint(int x, int y, int z, int state, String name, String target,
+                         String pool, String joint, String finalState) {
+    }
+
+    private final Map<String, Integer> palette = new LinkedHashMap<>();
+    private final List<Placement> blocks = new ArrayList<>();
+    private final List<Joint> joints = new ArrayList<>();
+    private int sizeX;
+    private int sizeY;
+    private int sizeZ;
+
+    /** A plain block with optional {@code key=value} properties. */
+    void block(final int x, final int y, final int z, final String name, final String... properties) {
+        add(x, y, z, state(name, properties));
+        grow(x, y, z);
+    }
+
+    /**
+     * A jigsaw joint on the ground plane: the front points out of the piece,
+     * and the joint's final state keeps the ground block in place after the
+     * template is placed.
+     */
+    void joint(final int x, final int z, final Front front, final String name,
+               final String target, final String pool, final String finalState) {
+        final int state = state("minecraft:jigsaw", "orientation=" + front.orientation());
+        this.joints.add(new Joint(x, 0, z, state, name, target, pool, "rollable", finalState));
+        grow(x, 0, z);
+    }
+
+    /** A filled box, inclusive on all corners. */
+    void box(final int x0, final int y0, final int z0, final int x1, final int y1, final int z1,
+             final String name, final String... properties) {
+        final int state = state(name, properties);
+        for (int x = Math.min(x0, x1); x <= Math.max(x0, x1); x++) {
+            for (int y = Math.min(y0, y1); y <= Math.max(y0, y1); y++) {
+                for (int z = Math.min(z0, z1); z <= Math.max(z0, z1); z++) {
+                    add(x, y, z, state);
+                    grow(x, y, z);
+                }
+            }
+        }
+    }
+
+    /** The structure template tag: size, no entities, blocks and palette. */
+    CompoundTag toTag() {
+        final ListTag blockList = new ListTag();
+        for (final Placement placement : this.blocks) {
+            final CompoundTag block = new CompoundTag();
+            block.put("pos", pos(placement.x(), placement.y(), placement.z()));
+            block.put("state", IntTag.valueOf(placement.state()));
+            blockList.add(block);
+        }
+        // Joints join the block list with their block-entity data attached.
+        for (final Joint joint : this.joints) {
+            final CompoundTag data = new CompoundTag();
+            data.put("name", StringTag.valueOf(joint.name()));
+            data.put("target", StringTag.valueOf(joint.target()));
+            data.put("pool", StringTag.valueOf(joint.pool()));
+            data.put("joint", StringTag.valueOf(joint.joint()));
+            data.put("final_state", StringTag.valueOf(joint.finalState()));
+            final CompoundTag block = new CompoundTag();
+            block.put("pos", pos(joint.x(), joint.y(), joint.z()));
+            block.put("state", IntTag.valueOf(joint.state()));
+            block.put("nbt", data);
+            blockList.add(block);
+        }
+
+        final CompoundTag root = new CompoundTag();
+        root.put("size", pos(this.sizeX, this.sizeY, this.sizeZ));
+        root.put("entities", new ListTag());
+        root.put("blocks", blockList);
+        final ListTag paletteTag = new ListTag();
+        for (final String key : this.palette.keySet()) {
+            paletteTag.add(paletteEntry(key));
+        }
+        root.put("palette", paletteTag);
+        return root;
+    }
+
+    private void add(final int x, final int y, final int z, final int state) {
+        this.blocks.add(new Placement(x, y, z, state));
+    }
+
+    private void grow(final int x, final int y, final int z) {
+        this.sizeX = Math.max(this.sizeX, x + 1);
+        this.sizeY = Math.max(this.sizeY, y + 1);
+        this.sizeZ = Math.max(this.sizeZ, z + 1);
+    }
+
+    /**
+     * The palette key doubles as the palette identity: {@code name} alone, or
+     * {@code name[prop=value,...]} with sorted properties.
+     */
+    private int state(final String name, final String... properties) {
+        final String key;
+        if (properties.length == 0) {
+            key = name;
+        } else {
+            final Map<String, String> sorted = new TreeMap<>();
+            for (final String property : properties) {
+                final int split = property.indexOf('=');
+                sorted.put(property.substring(0, split), property.substring(split + 1));
+            }
+            final StringBuilder text = new StringBuilder(name).append('[');
+            boolean first = true;
+            for (final Map.Entry<String, String> entry : sorted.entrySet()) {
+                if (!first) {
+                    text.append(',');
+                }
+                first = false;
+                text.append(entry.getKey()).append('=').append(entry.getValue());
+            }
+            key = text.append(']').toString();
+        }
+        final Integer existing = this.palette.get(key);
+        if (existing != null) {
+            return existing;
+        }
+        final int index = this.palette.size();
+        this.palette.put(key, index);
+        return index;
+    }
+
+    private static Tag pos(final int x, final int y, final int z) {
+        final ListTag pos = new ListTag();
+        pos.add(IntTag.valueOf(x));
+        pos.add(IntTag.valueOf(y));
+        pos.add(IntTag.valueOf(z));
+        return pos;
+    }
+
+    /** {@code minecraft:stone[foo=bar]} back into palette Name + Properties. */
+    private static CompoundTag paletteEntry(final String key) {
+        final CompoundTag entry = new CompoundTag();
+        final int open = key.indexOf('[');
+        if (open < 0) {
+            entry.putString("Name", key);
+            return entry;
+        }
+        entry.putString("Name", key.substring(0, open));
+        final CompoundTag properties = new CompoundTag();
+        final String body = key.substring(open + 1, key.length() - 1);
+        for (final String property : body.split(",")) {
+            final int split = property.indexOf('=');
+            properties.putString(property.substring(0, split), property.substring(split + 1));
+        }
+        entry.put("Properties", properties);
+        return entry;
+    }
+}

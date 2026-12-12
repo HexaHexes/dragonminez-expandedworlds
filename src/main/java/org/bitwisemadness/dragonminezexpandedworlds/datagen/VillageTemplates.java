@@ -52,6 +52,17 @@ public final class VillageTemplates implements DataProvider {
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_landmark";
     private static final String JOINT_JOINT = "rollable";
 
+    // The sprawl's own pieces. House identity is vanilla's, so one street
+    // draws our houses and vanilla houses alike, and vanilla streets can
+    // draw ours once their pools gain the entries.
+    private static final String ID_STREET = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street";
+    private static final String ID_STREET_SIDE =
+            DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street_side";
+    private static final String ID_HOUSE = "minecraft:building_entrance";
+    private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
+    private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
+    private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
+
     private final PackOutput output;
     private final Path vendorRoot;
 
@@ -62,30 +73,28 @@ public final class VillageTemplates implements DataProvider {
 
     @Override
     public CompletableFuture<?> run(final CachedOutput cache) {
-        for (final String town : TOWNS) {
-            final Path source = this.vendorRoot.resolve(town + ".nbt");
-            if (!Files.isRegularFile(source)) {
-                throw new IllegalStateException("vendored town missing: " + source);
-            }
-            try (InputStream in = Files.newInputStream(source)) {
-                final CompoundTag root = NbtIo.readCompressed(in);
-                final int joints = injectDoorJoints(root);
-                if (joints < 1) {
-                    throw new IllegalStateException(
-                            town + " has no door with a facing - nothing to joint");
+        try {
+            for (final String town : TOWNS) {
+                final Path source = this.vendorRoot.resolve(town + ".nbt");
+                if (!Files.isRegularFile(source)) {
+                    throw new IllegalStateException("vendored town missing: " + source);
                 }
-                final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-                try (OutputStream out = bytes) {
-                    NbtIo.writeCompressed(root, out);
+                try (InputStream in = Files.newInputStream(source)) {
+                    final CompoundTag root = NbtIo.readCompressed(in);
+                    final int joints = injectDoorJoints(root);
+                    if (joints < 1) {
+                        throw new IllegalStateException(
+                                town + " has no door with a facing - nothing to joint");
+                    }
+                    writeTemplate(cache, "sprawl/" + town + ".nbt", root);
                 }
-                final byte[] content = bytes.toByteArray();
-                final Path target = this.output.getOutputFolder().resolve(
-                        "data/" + DragonMineZExpandedWorlds.MOD_ID + "/structures/sprawl/"
-                                + town + ".nbt");
-                cache.writeIfNeeded(target, content, Hashing.sha1().hashBytes(content));
-            } catch (final IOException failure) {
-                throw new IllegalStateException("cannot joint " + town, failure);
             }
+            writeTemplate(cache, "sprawl/street_straight.nbt", streetStraight().toTag());
+            writeTemplate(cache, "sprawl/street_corner.nbt", streetCorner().toTag());
+            writeTemplate(cache, "sprawl/house_oak.nbt", houseOak().toTag());
+            writeTemplate(cache, "sprawl/center.nbt", centerPlaza().toTag());
+        } catch (final IOException failure) {
+            throw new IllegalStateException("cannot write sprawl templates", failure);
         }
         return CompletableFuture.completedFuture(null);
     }
@@ -93,6 +102,109 @@ public final class VillageTemplates implements DataProvider {
     @Override
     public String getName() {
         return "Sprawl town joints";
+    }
+
+    /** Serializes one template into both datapack layouts via the cache. */
+    private void writeTemplate(final CachedOutput cache, final String relative,
+                               final CompoundTag tag) throws IOException {
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (OutputStream out = bytes) {
+            NbtIo.writeCompressed(tag, out);
+        }
+        final byte[] content = bytes.toByteArray();
+        final Path target = this.output.getOutputFolder().resolve(
+                "data/" + DragonMineZExpandedWorlds.MOD_ID + "/structures/" + relative);
+        cache.writeIfNeeded(target, content, Hashing.sha1().hashBytes(content));
+    }
+
+    /**
+     * A straight street: three path blocks wide with grass verges, joints
+     * at both ends for more street and on the verges for houses.
+     */
+    private static VillageScene streetStraight() {
+        final VillageScene scene = new VillageScene();
+        scene.box(1, 0, 0, 3, 0, 8, "minecraft:dirt_path");
+        scene.box(0, 0, 0, 0, 0, 8, "minecraft:grass_block");
+        scene.box(4, 0, 0, 4, 0, 8, "minecraft:grass_block");
+        scene.joint(2, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, POOL_STREETS,
+                "minecraft:dirt_path");
+        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
+                "minecraft:dirt_path");
+        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        return scene;
+    }
+
+    /**
+     * An L corner joining the two street directions, with house joints on
+     * the open verges.
+     */
+    private static VillageScene streetCorner() {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 1, 8, 0, 3, "minecraft:dirt_path");
+        scene.box(1, 0, 4, 3, 0, 8, "minecraft:dirt_path");
+        scene.box(0, 0, 0, 8, 0, 0, "minecraft:grass_block");
+        scene.box(0, 0, 4, 0, 0, 4, "minecraft:grass_block");
+        scene.box(4, 0, 4, 8, 0, 4, "minecraft:grass_block");
+        scene.box(0, 0, 5, 0, 0, 8, "minecraft:grass_block");
+        scene.box(4, 0, 5, 4, 0, 8, "minecraft:grass_block");
+        scene.joint(8, 2, VillageScene.Front.EAST, ID_STREET, ID_STREET, POOL_STREETS,
+                "minecraft:dirt_path");
+        scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, POOL_STREETS,
+                "minecraft:dirt_path");
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_HOUSES,
+                "minecraft:grass_block");
+        return scene;
+    }
+
+    /**
+     * An oak house on the ground plane: plank floor, three wall courses, a
+     * flat slab roof and a north door whose threshold carries the joint.
+     */
+    private static VillageScene houseOak() {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 0, 6, 0, 6, "minecraft:oak_planks");
+        scene.box(0, 1, 1, 6, 3, 1, "minecraft:oak_planks");
+        scene.box(0, 1, 5, 6, 3, 5, "minecraft:oak_planks");
+        scene.box(0, 1, 2, 0, 3, 4, "minecraft:oak_planks");
+        scene.box(6, 1, 2, 6, 3, 4, "minecraft:oak_planks");
+        scene.box(0, 1, 0, 2, 3, 0, "minecraft:oak_planks");
+        scene.box(4, 1, 0, 6, 3, 0, "minecraft:oak_planks");
+        scene.box(0, 4, 0, 6, 4, 6, "minecraft:oak_slab");
+        scene.block(3, 1, 0, "minecraft:oak_door", "facing=north", "half=lower",
+                "hinge=left", "open=false");
+        scene.block(3, 2, 0, "minecraft:oak_door", "facing=north", "half=upper",
+                "hinge=left", "open=false");
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+                "minecraft:oak_planks");
+        return scene;
+    }
+
+    /**
+     * The sprawl's plaza: cobble square with a water pool, street joints on
+     * all four sides so the village grows outward from here.
+     */
+    private static VillageScene centerPlaza() {
+        final VillageScene scene = new VillageScene();
+        scene.box(0, 0, 0, 12, 0, 12, "minecraft:cobblestone");
+        scene.box(5, 0, 5, 7, 0, 7, "minecraft:water");
+        scene.joint(6, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, POOL_STREETS,
+                "minecraft:cobblestone");
+        scene.joint(6, 12, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, POOL_STREETS,
+                "minecraft:cobblestone");
+        scene.joint(0, 6, VillageScene.Front.WEST, ID_CENTER, ID_STREET, POOL_STREETS,
+                "minecraft:cobblestone");
+        scene.joint(12, 6, VillageScene.Front.EAST, ID_CENTER, ID_STREET, POOL_STREETS,
+                "minecraft:cobblestone");
+        return scene;
     }
 
     /**
