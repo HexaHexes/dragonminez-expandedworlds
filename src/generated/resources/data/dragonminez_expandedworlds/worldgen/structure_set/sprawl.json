@@ -1,0 +1,50 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 991771,
+    "separation": 16,
+    "spacing": 48
+  },
+  "structures": [
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_plains_rustic",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_plains_modern",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_desert_rustic",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_desert_modern",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_savanna_rustic",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_savanna_modern",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_snowy_rustic",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_snowy_modern",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_taiga_rustic",
+      "weight": 1
+    },
+    {
+      "structure": "dragonminez_expandedworlds:sprawl_taiga_modern",
+      "weight": 1
+    }
+  ]
+}
