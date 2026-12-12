@@ -112,6 +112,12 @@ public final class ExpandedWorldsDataGen {
         event.getGenerator().addProvider(event.includeServer(), dual(new SprawlWorldgen(output)));
         event.getGenerator().addProvider(event.includeServer(),
                 dual(new VillageOverrides(output, event.getExistingFileHelper())));
+        // Forge-only: the tree configs carry DMZ block states, which resolve
+        // eagerly - the neoforge node's datagen must not write them.
+        if (DatagenSupport.dmzPresent()) {
+            event.getGenerator().addProvider(event.includeServer(),
+                    dual(new NamekTreeOverrides(output)));
+        }
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural
