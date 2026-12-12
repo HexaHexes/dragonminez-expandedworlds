@@ -122,6 +122,13 @@ public final class ExpandedWorldsDataGen {
                 dual(new NewNamekIslands(output)));
         event.getGenerator().addProvider(event.includeServer(),
                 dual(new WorldVillages(output)));
+        // Forge-only: the flat dimension copies carry Sparking's biome ids,
+        // which resolve eagerly - the neoforge node's datagen must not
+        // write them (same rule as the tree configs above).
+        if (DatagenSupport.sparkingPresent()) {
+            event.getGenerator().addProvider(event.includeServer(),
+                    dual(new FlatDimensionOverrides(output)));
+        }
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural

@@ -1,0 +1,20 @@
+{
+  "type": "dmzsparking:yardrat",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "dmzsparking:yardrat",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        }
+      ],
+      "structure_overrides": [
+        "dragonminez_expandedworlds:yardrat_village"
+      ]
+    }
+  }
+}

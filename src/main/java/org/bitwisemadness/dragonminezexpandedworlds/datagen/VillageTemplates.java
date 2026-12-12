@@ -65,7 +65,7 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_STREET_SIDE =
             DragonMineZExpandedWorlds.MOD_ID + ":sprawl_street_side";
     static final String ID_HOUSE = "minecraft:building_entrance";
-    private static final String ID_HOUSE_DMZ = "dragonminez:building_entrance";
+    static final String ID_HOUSE_DMZ = "dragonminez:building_entrance";
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
     private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
@@ -80,7 +80,7 @@ public final class VillageTemplates implements DataProvider {
 
     /** Per-biome materials for the modern archetype: road, sidewalk, wall,
      * window and fountain ring. */
-    private record Modern(String road, String walk, String wall, String window,
+    record Modern(String road, String walk, String wall, String window,
                           String ring) {
     }
 
@@ -176,13 +176,13 @@ public final class VillageTemplates implements DataProvider {
             // joints pool into it); every other overworld village biome
             // gets its own palette variant under sprawl/<biome>/.
             writeTemplate(cache, "sprawl/street_straight.nbt",
-                    rusticStreet(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES).toTag());
+                    rusticStreet(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/street_corner.nbt",
-                    rusticCorner(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES).toTag());
+                    rusticCorner(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/house_oak.nbt",
                     rusticHouse(PLAINS_RUSTIC, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/shop.nbt",
-                    rusticShop(PLAINS_RUSTIC).toTag());
+                    rusticShop(PLAINS_RUSTIC, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/center.nbt",
                     rusticCenter(PLAINS_RUSTIC, POOL_STREETS).toTag());
             writeModernFamily(cache, "sprawl/", PLAINS_MODERN);
@@ -190,11 +190,11 @@ public final class VillageTemplates implements DataProvider {
                 final String path = "sprawl/" + biome.getKey() + "/";
                 final Rustic rustic = biome.getValue().rustic();
                 writeTemplate(cache, path + "street_straight.nbt",
-                        rusticStreet(rustic, POOL_STREETS, POOL_HOUSES).toTag());
+                        rusticStreet(rustic, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "street_corner.nbt",
-                        rusticCorner(rustic, POOL_STREETS, POOL_HOUSES).toTag());
+                        rusticCorner(rustic, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "house.nbt", rusticHouse(rustic, ID_HOUSE).toTag());
-                writeTemplate(cache, path + "shop.nbt", rusticShop(rustic).toTag());
+                writeTemplate(cache, path + "shop.nbt", rusticShop(rustic, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "center.nbt", rusticCenter(rustic, POOL_STREETS).toTag());
                 writeModernFamily(cache, path, biome.getValue().modern());
             }
@@ -250,21 +250,21 @@ public final class VillageTemplates implements DataProvider {
         final String organic =
                 DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "organic/streets";
         writeTemplate(cache, modern + "grid/street_straight.nbt",
-                modernStreet(palette, grid).toTag());
+                modernStreet(palette, grid, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "grid/street_corner.nbt",
-                modernCorner(palette, grid).toTag());
+                modernCorner(palette, grid, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "grid/cross.nbt",
-                modernCross(palette, grid).toTag());
+                modernCross(palette, grid, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "grid/center.nbt",
                 modernCenter(palette, grid).toTag());
         writeTemplate(cache, modern + "organic/street_straight.nbt",
-                modernStreet(palette, organic).toTag());
+                modernStreet(palette, organic, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "organic/street_corner.nbt",
-                modernCorner(palette, organic).toTag());
+                modernCorner(palette, organic, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "organic/dogleg.nbt",
-                modernDogleg(palette, organic).toTag());
+                modernDogleg(palette, organic, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "organic/t_junction.nbt",
-                modernT(palette, organic).toTag());
+                modernT(palette, organic, POOL_MODERN_HOUSES).toTag());
         writeTemplate(cache, modern + "organic/center.nbt",
                 modernCenter(palette, organic).toTag());
         writeTemplate(cache, modern + "house.nbt", modernHouse(palette).toTag());
@@ -294,7 +294,7 @@ public final class VillageTemplates implements DataProvider {
      * ends for more street and on the verges for houses.
      */
     static VillageScene rusticStreet(final Rustic palette, final String streetPool,
-            final String housePool) {
+            final String housePool, final String houseIdentity) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 3, 0, 8, palette.path());
         scene.box(0, 0, 0, 0, 0, 8, palette.verge());
@@ -303,9 +303,9 @@ public final class VillageTemplates implements DataProvider {
                 palette.path());
         scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
-        scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(4, 4, VillageScene.Front.EAST, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
         return scene;
     }
@@ -315,7 +315,7 @@ public final class VillageTemplates implements DataProvider {
      * the open verges.
      */
     static VillageScene rusticCorner(final Rustic palette, final String streetPool,
-            final String housePool) {
+            final String housePool, final String houseIdentity) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 1, 8, 0, 3, palette.path());
         scene.box(1, 0, 4, 3, 0, 8, palette.path());
@@ -328,13 +328,13 @@ public final class VillageTemplates implements DataProvider {
                 palette.path());
         scene.joint(2, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.path());
-        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
-        scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(6, 4, VillageScene.Front.SOUTH, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
-        scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(0, 6, VillageScene.Front.WEST, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
-        scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, housePool,
+        scene.joint(4, 6, VillageScene.Front.EAST, ID_STREET_SIDE, houseIdentity, housePool,
                 palette.verge());
         return scene;
     }
@@ -345,7 +345,7 @@ public final class VillageTemplates implements DataProvider {
      * The door identity decides whose streets can draw it - vanilla's for
      * the overworld, DMZ's for the namek villages.
      */
-    private static VillageScene rusticHouse(final Rustic palette, final String identity) {
+    static VillageScene rusticHouse(final Rustic palette, final String identity) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
@@ -367,7 +367,7 @@ public final class VillageTemplates implements DataProvider {
     }
 
     /** A rustic shop: an open shopfront with a counter under the roof. */
-    private static VillageScene rusticShop(final Rustic palette) {
+    static VillageScene rusticShop(final Rustic palette, final String identity) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
@@ -479,24 +479,26 @@ public final class VillageTemplates implements DataProvider {
      * both ends and on both sidewalks. The pool carries the layout family,
      * so grid and organic copies differ only there.
      */
-    private static VillageScene modernStreet(final Modern palette, final String pool) {
+    static VillageScene modernStreet(final Modern palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 5, 0, 8, palette.road());
         scene.box(0, 0, 0, 0, 0, 8, palette.walk());
         scene.box(6, 0, 0, 6, 0, 8, palette.walk());
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(3, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
+        scene.joint(0, 4, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.walk());
-        scene.joint(6, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, POOL_MODERN_HOUSES,
+        scene.joint(6, 4, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE, housePool,
                 palette.walk());
         return scene;
     }
 
     /** A modern L corner: the horizontal leg turns south at its east end. */
-    private static VillageScene modernCorner(final Modern palette, final String pool) {
+    static VillageScene modernCorner(final Modern palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 1, 10, 0, 5, palette.road());
         scene.box(6, 0, 6, 10, 0, 14, palette.road());
@@ -504,23 +506,24 @@ public final class VillageTemplates implements DataProvider {
         scene.box(0, 0, 6, 5, 0, 6, palette.walk());
         scene.box(5, 0, 7, 5, 0, 14, palette.walk());
         scene.box(11, 0, 6, 11, 0, 14, palette.walk());
-        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(8, 14, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+        scene.joint(8, 14, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(2, 6, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(5, 10, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(11, 10, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         return scene;
     }
 
     /** The grid family's four-way crossing. */
-    private static VillageScene modernCross(final Modern palette, final String pool) {
+    static VillageScene modernCross(final Modern palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 5, 0, 10, palette.road());
         scene.box(0, 0, 1, 10, 0, 5, palette.road());
@@ -528,27 +531,28 @@ public final class VillageTemplates implements DataProvider {
         scene.box(6, 0, 0, 10, 0, 0, palette.walk());
         scene.box(0, 0, 6, 0, 0, 10, palette.walk());
         scene.box(6, 0, 6, 10, 0, 10, palette.walk());
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(3, 10, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 10, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, pool,
+        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, streetPool,
                 palette.road());
         scene.joint(0, 0, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(10, 0, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(0, 10, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(10, 10, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         return scene;
     }
 
     /** The organic family's axis step: the street shifts two blocks sideways. */
-    private static VillageScene modernDogleg(final Modern palette, final String pool) {
+    static VillageScene modernDogleg(final Modern palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 5, 0, 4, palette.road());
         scene.box(3, 0, 4, 7, 0, 8, palette.road());
@@ -556,23 +560,24 @@ public final class VillageTemplates implements DataProvider {
         scene.box(6, 0, 0, 6, 0, 4, palette.walk());
         scene.box(2, 0, 5, 2, 0, 8, palette.walk());
         scene.box(8, 0, 5, 8, 0, 8, palette.walk());
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(5, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, pool,
+        scene.joint(5, 8, VillageScene.Front.SOUTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
         scene.joint(0, 2, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(6, 2, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(2, 6, VillageScene.Front.WEST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(8, 6, VillageScene.Front.EAST, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         return scene;
     }
 
     /** The organic family's T: one street ends against a through road. */
-    private static VillageScene modernT(final Modern palette, final String pool) {
+    static VillageScene modernT(final Modern palette, final String streetPool,
+            final String housePool) {
         final VillageScene scene = new VillageScene();
         scene.box(1, 0, 0, 5, 0, 8, palette.road());
         scene.box(6, 0, 1, 10, 0, 5, palette.road());
@@ -581,16 +586,16 @@ public final class VillageTemplates implements DataProvider {
         scene.box(0, 0, 6, 5, 0, 6, palette.walk());
         scene.box(11, 0, 1, 11, 0, 5, palette.walk());
         scene.box(6, 0, 6, 10, 0, 6, palette.walk());
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, pool,
+        scene.joint(3, 0, VillageScene.Front.NORTH, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, pool,
+        scene.joint(0, 3, VillageScene.Front.WEST, ID_STREET, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, pool,
+        scene.joint(10, 3, VillageScene.Front.EAST, ID_STREET, ID_STREET, streetPool,
                 palette.road());
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         scene.joint(6, 6, VillageScene.Front.SOUTH, ID_STREET_SIDE, ID_HOUSE,
-                POOL_MODERN_HOUSES, palette.walk());
+                housePool, palette.walk());
         return scene;
     }
 
@@ -598,7 +603,7 @@ public final class VillageTemplates implements DataProvider {
      * A modern house: nine wide, two storeys with a glass band, flat slab
      * roof and an iron door on the threshold joint.
      */
-    private static VillageScene modernHouse(final Modern palette) {
+    static VillageScene modernHouse(final Modern palette) {
         final VillageScene scene = new VillageScene();
         // Floors and roof first: the walls overwrite their perimeter, the
         // glass bands overwrite the walls.
@@ -625,7 +630,7 @@ public final class VillageTemplates implements DataProvider {
     }
 
     /** A modern store: the front is a glass storefront with the door in it. */
-    private static VillageScene modernStore(final Modern palette) {
+    static VillageScene modernStore(final Modern palette) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 8, 0, 8, palette.walk());
         scene.box(0, 4, 0, 8, 4, 8, palette.walk());
@@ -649,19 +654,19 @@ public final class VillageTemplates implements DataProvider {
      * The modern plaza: a broad square with a rimmed fountain and street
      * joints on all four sides; the pool carries the layout family.
      */
-    private static VillageScene modernCenter(final Modern palette, final String pool) {
+    static VillageScene modernCenter(final Modern palette, final String streetPool) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 20, 0, 20, palette.road());
         scene.box(2, 0, 2, 18, 0, 18, palette.walk());
         scene.box(8, 0, 8, 12, 0, 12, palette.ring());
         scene.box(9, 0, 9, 11, 0, 11, "minecraft:water");
-        scene.joint(10, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, pool,
+        scene.joint(10, 0, VillageScene.Front.NORTH, ID_CENTER, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(10, 20, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, pool,
+        scene.joint(10, 20, VillageScene.Front.SOUTH, ID_CENTER, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(0, 10, VillageScene.Front.WEST, ID_CENTER, ID_STREET, pool,
+        scene.joint(0, 10, VillageScene.Front.WEST, ID_CENTER, ID_STREET, streetPool,
                 palette.road());
-        scene.joint(20, 10, VillageScene.Front.EAST, ID_CENTER, ID_STREET, pool,
+        scene.joint(20, 10, VillageScene.Front.EAST, ID_CENTER, ID_STREET, streetPool,
                 palette.road());
         return scene;
     }

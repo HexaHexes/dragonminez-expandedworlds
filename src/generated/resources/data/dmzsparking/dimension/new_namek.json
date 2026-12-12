@@ -1,0 +1,21 @@
+{
+  "type": "dmzsparking:new_namek",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "dmzsparking:new_namek",
+      "features": true,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        }
+      ],
+      "structure_overrides": [
+        "dmzsparking:new_namek_dorf",
+        "dragonminez_expandedworlds:new_namek_islands"
+      ]
+    }
+  }
+}
