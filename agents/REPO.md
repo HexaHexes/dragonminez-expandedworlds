@@ -24,8 +24,26 @@ vanilla hosts). Inventory and gap matrix:
   place nothing - no gating code needed, but never assume the host exists
   when writing a feature.
 
-**Test:** `./gradlew runGameTestServer` - `SmokeGameTests` (1 test). `expectedTests = 1`
-in `build.gradle` must match the `@GameTest` count. The harness grades the run on the
+**Compatibility policy**
+- Our mods target the **official** DragonMine Z / DMZ Sparking releases - deps
+  pin official Modrinth/CurseMaven artifacts, and shipped content may only rely
+  on ids and behaviours the official line carries. **Changes to DMZ's default
+  behaviour ship from our addons** (datapack overrides, biome modifiers, mixins
+  per `docs/mixin-rules.md`) - never from the `HexaHexes/dragonminez` fork,
+  which stays a port/fix line pending upstream 3.0. Behaviour changes then apply
+  uniformly to every player running our mod, fork or not, and stock DMZ stays
+  untouched when our mod is absent. Keep the `required: false` tag discipline so
+  our files load with DMZ present or absent, and use forge-only conditional
+  datagen for overrides whose foreign `type` fields would fail the 1.21.1 node.
+- **FTB Chunks features belong to `dragonminez-ftb`** (its scope policy says
+  the same): that mod owns every claim, map, marker and team behaviour. This
+  repo ships only the *data* side - structure tags, datapacks - and references
+  it; never implement FTB Chunks behaviour here.
+
+**Test:** `./gradlew runGameTestServer` - `SmokeGameTests` (3 tests) and, on the
+forge node, `ForgeSmokeGameTests` (5 tests). `expectedTests` in
+`build.gradle` / `build.neoforge.gradle` (3) and `build.forge.gradle` (5) must match
+the `@GameTest` counts. The harness grades the run on the
 `All N required tests passed` line in `run/logs/latest.log` (exit code is unreliable).
 
 **Gotchas**

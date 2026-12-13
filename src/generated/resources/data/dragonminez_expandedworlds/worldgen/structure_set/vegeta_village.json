@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 610331,
+    "separation": 14,
+    "spacing": 40
+  },
+  "structures": [
+    {
+      "structure": "dragonminez_expandedworlds:vegeta_village",
+      "weight": 1
+    }
+  ]
+}

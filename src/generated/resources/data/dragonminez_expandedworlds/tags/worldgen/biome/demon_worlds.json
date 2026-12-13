@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dragonminez:first_demon_world",
+      "required": false
+    },
+    {
+      "id": "dragonminez:second_demon_world",
+      "required": false
+    },
+    {
+      "id": "dragonminez:third_demon_world",
+      "required": false
+    }
+  ]
+}

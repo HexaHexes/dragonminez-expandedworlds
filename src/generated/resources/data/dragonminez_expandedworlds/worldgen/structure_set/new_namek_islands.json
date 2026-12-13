@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 553091,
+    "separation": 16,
+    "spacing": 48
+  },
+  "structures": [
+    {
+      "structure": "dragonminez_expandedworlds:new_namek_islands",
+      "weight": 1
+    }
+  ]
+}

@@ -64,6 +64,22 @@ sourceSets.main.resources.srcDir generateModMetadata
 // Datagen owns everything under src/generated/resources; the jar needs it
 // on every node, not just the pack line.
 sourceSets.main.resources.srcDir rootProject.file('src/generated/resources')
+// Forge-only generated files (issue #18): these either resolve DragonMine Z
+// block ids eagerly (the tree overrides) or reference foreign registry
+// entries (DMZ's and Sparking's structures, pools and dimension biomes),
+// so they fail datapack load on nodes where those mods are absent. The
+// forge datagen is the only node that writes them and the only node that
+// ships them; everything else must leave them out of the jar and the
+// gametest's datapack.
+processResources {
+    exclude 'data/dragonminez/worldgen/configured_feature/namek_ajissa_tree.json'
+    exclude 'data/dragonminez/worldgen/configured_feature/namek_sacred_tree.json'
+    exclude 'data/dragonminez/worldgen/structure/village_ajissa.json'
+    exclude 'data/dragonminez/worldgen/structure/village_sacred.json'
+    exclude 'data/dragonminez/worldgen/structure_set/demon_village.json'
+    exclude 'data/dmzsparking/worldgen/structure_set/vegeta_*.json'
+    exclude 'data/dmzsparking/dimension/*.json'
+}
 
 repositories {
     mavenCentral()

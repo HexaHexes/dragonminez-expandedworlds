@@ -32,6 +32,37 @@ Each approved host now carries its ore set:
 Chunks that already exist are filled in with `/orespawn retrogen`; fresh
 chunks generate the ores as they form.
 
+## Villages
+
+The seven worlds' settlements grow (in newly generated chunks):
+
+- **Overworld sprawl** - village structures anchored on Sparking's own
+  town and city templates with streets growing out of them: two layout
+  families (grid and organic), a palette per village biome, and the five
+  vanilla village pools extended to grow this mod's houses and shops too.
+- **Namek** - DMZ's ajissa and sacred villages grow bigger and reachable
+  further (`size` 7, the codec maximum; reach 116), eligible across all
+  three namek biomes, with our houses and trader stalls joining their
+  pools on DMZ's own door identity.
+- **Vegeta** - Sparking's thirty `vegeta_orte` building templates are
+  vendored and joint-injected into saiyan-palette streets.
+- **New namek** - two island styles carrying their own land and trees,
+  growing straight into DMZ's village system.
+- **New vegeta, yardrat, the demon realm** - original jigsaw villages in
+  each world's palette, the demon one drawing DMZ's own demon houses in
+  place.
+
+Every settlement's house pool also grows **shops**: nine Lightman's
+Currency archetypes (merchant, food hall, tools, clothes, records,
+library, luxury, bank, apotheosis) with the traders baked into the
+templates - creative-mode stock, prices in the dimension's own coin
+ladder (Dokuro, Pol or Zeni via `dragonminez-lightmans`' currency
+matrix), goods chosen per world, and the quest-exclusive goods (senzu
+family, kaioshin fruit, might tree fruit, sacred water) excluded by a
+gametest assertion. Banks and luxury cases stay inside the three cities.
+Without Lightman's Currency the trader blocks resolve to air and the
+buildings still stand.
+
 ## Status
 
 In development - the verification pass is tracked in this repository's

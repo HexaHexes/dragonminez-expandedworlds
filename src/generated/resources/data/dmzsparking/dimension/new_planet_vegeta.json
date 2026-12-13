@@ -1,0 +1,32 @@
+{
+  "type": "dmzsparking:new_planet_vegeta",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "dmzsparking:new_planet_vegeta",
+      "features": false,
+      "lakes": false,
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:stone",
+          "height": 39
+        },
+        {
+          "block": "minecraft:dirt",
+          "height": 2
+        },
+        {
+          "block": "minecraft:grass_block",
+          "height": 1
+        }
+      ],
+      "structure_overrides": [
+        "dragonminez_expandedworlds:new_vegeta_village"
+      ]
+    }
+  }
+}

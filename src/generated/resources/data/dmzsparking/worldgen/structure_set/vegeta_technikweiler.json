@@ -1,0 +1,14 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 734020,
+    "separation": 15,
+    "spacing": 42
+  },
+  "structures": [
+    {
+      "structure": "dmzsparking:vegeta_technikweiler",
+      "weight": 1
+    }
+  ]
+}

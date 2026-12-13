@@ -106,6 +106,29 @@ public final class ExpandedWorldsDataGen {
         event.getGenerator().addProvider(event.includeServer(), dual(new VariantItemTags(output,
                 event.getLookupProvider(), blockTags.contentsGetter(), event.getExistingFileHelper())));
         event.getGenerator().addProvider(event.includeServer(), dual(new VariantRecipes(output)));
+        // Structure templates are bytes, not JSON - the dual layout cache
+        // twins them across the datapack layouts like everything else.
+        event.getGenerator().addProvider(event.includeServer(), dual(new VillageTemplates(output)));
+        event.getGenerator().addProvider(event.includeServer(), dual(new SprawlWorldgen(output)));
+        event.getGenerator().addProvider(event.includeServer(),
+                dual(new VillageOverrides(output, event.getExistingFileHelper())));
+        // Forge-only: the tree configs carry DMZ block states, which resolve
+        // eagerly - the neoforge node's datagen must not write them.
+        if (DatagenSupport.dmzPresent()) {
+            event.getGenerator().addProvider(event.includeServer(),
+                    dual(new NamekTreeOverrides(output)));
+        }
+        event.getGenerator().addProvider(event.includeServer(),
+                dual(new NewNamekIslands(output)));
+        event.getGenerator().addProvider(event.includeServer(),
+                dual(new WorldVillages(output)));
+        // Forge-only: the flat dimension copies carry Sparking's biome ids,
+        // which resolve eagerly - the neoforge node's datagen must not
+        // write them (same rule as the tree configs above).
+        if (DatagenSupport.sparkingPresent()) {
+            event.getGenerator().addProvider(event.includeServer(),
+                    dual(new FlatDimensionOverrides(output)));
+        }
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural
@@ -131,7 +154,8 @@ public final class ExpandedWorldsDataGen {
         private static final Map<String, String> TOP_LEVEL = Map.of(
                 "loot_tables", "loot_table",
                 "recipes", "recipe",
-                "advancements", "advancement");
+                "advancements", "advancement",
+                "structures", "structure");
 
         private final CachedOutput delegate;
 

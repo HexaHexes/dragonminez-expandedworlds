@@ -33,6 +33,25 @@ versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 
+# Load order (issue #18): the addon loads after the mods it extends.
+# Same-path file priority is a separate concern handled on the forge node
+# (see DatapackPriority); here the dependency ids bind empty when the mod
+# is absent, so nothing overlaps and nothing needs overriding. Optional:
+# without these mods the files parse but nothing spawns.
+[[dependencies.${mod_id}]]
+modId = "dragonminez"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "dmzsparking"
+type = "optional"
+versionRange = "*"
+ordering = "AFTER"
+side = "BOTH"
+
 # Add your mod's dependencies below. Use type = "optional" for anything the mod
 # works without, and gate the code that touches it (mixins, registrations) so it
 # no-ops when the dependency is absent.

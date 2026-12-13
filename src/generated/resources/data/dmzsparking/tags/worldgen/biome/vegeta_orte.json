@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dmzsparking:vegeta_steppe",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_green",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_crags",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_badlands",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_ostwald",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_violettwald",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_meadow",
+      "required": false
+    },
+    {
+      "id": "dmzsparking:vegeta_river",
+      "required": false
+    }
+  ]
+}

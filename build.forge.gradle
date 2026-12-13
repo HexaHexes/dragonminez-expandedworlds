@@ -179,7 +179,7 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
             into structures
         }
     }
-    def expectedTests = 5
+    def expectedTests = 10
     doLast {
         def log = file('run/logs/latest.log')
         if (!log.exists()) {
