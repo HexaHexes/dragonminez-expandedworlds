@@ -30,7 +30,25 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "dragonminez_expandedworlds:demon/shop",
+        "location": "dragonminez_expandedworlds:demon/shop_general",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:demon/shop_food",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:demon/shop_tools",
         "processors": "minecraft:empty",
         "projection": "rigid"
       },

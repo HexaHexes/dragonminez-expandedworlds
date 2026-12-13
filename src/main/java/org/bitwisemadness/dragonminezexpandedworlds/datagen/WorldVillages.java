@@ -88,6 +88,14 @@ public final class WorldVillages implements DataProvider {
     private static final String STREETS = MOD + ":vegeta/streets";
     private static final String HOUSES = MOD + ":vegeta/houses";
 
+    /** The three essential shops every world's house pool grows (issue #18). */
+    private static final List<ShopTraders.ShopType> WORLD_SHOPS = List.of(
+            ShopTraders.ShopType.GENERAL, ShopTraders.ShopType.FOOD,
+            ShopTraders.ShopType.TOOLS);
+
+    private static String typeName(final ShopTraders.ShopType type) {
+        return type.name().toLowerCase(java.util.Locale.ROOT);
+    }
     /** Start-pool candidates among the injected buildings. */
     private static final List<String> BIG_BUILDINGS = List.of(
             "haus_gross_versorgung", "haus_gross_werkstatt",
@@ -143,12 +151,20 @@ public final class WorldVillages implements DataProvider {
                         VillageTemplates.ID_HOUSE).toTag());
         writeTemplate(cache, "vegeta/center.nbt",
                 VillageTemplates.rusticCenter(VEGETA, STREETS).toTag());
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            writeTemplate(cache, "vegeta/shop_" + typeName(type) + ".nbt",
+                    VillageTemplates.rusticShop(VEGETA, VillageTemplates.ID_HOUSE, type,
+                            ShopTraders.CHAIN_POL, "vegeta").toTag());
+        }
         final List<Element> streets = List.of(
                 new Element("vegeta/street_straight", 3),
                 new Element("vegeta/street_corner", 2));
         final List<Element> houses = new ArrayList<>();
         for (final String building : buildings) {
             houses.add(new Element("vegeta/buildings/" + building, 3));
+        }
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            houses.add(new Element("vegeta/shop_" + typeName(type), 1));
         }
         final List<Element> starts = new ArrayList<>();
         starts.add(new Element("vegeta/center", 3));
@@ -214,17 +230,24 @@ public final class WorldVillages implements DataProvider {
                 VillageTemplates.modernCenter(NEW_VEGETA, streets).toTag());
         writeTemplate(cache, "new_vegeta/house.nbt",
                 VillageTemplates.modernHouse(NEW_VEGETA).toTag());
-        writeTemplate(cache, "new_vegeta/store.nbt",
-                VillageTemplates.modernStore(NEW_VEGETA).toTag());
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            writeTemplate(cache, "new_vegeta/store_" + typeName(type) + ".nbt",
+                    VillageTemplates.modernStore(NEW_VEGETA, type,
+                            ShopTraders.CHAIN_POL, "new_vegeta").toTag());
+        }
         biomeTag(cache, "new_vegeta_worlds", "dmzsparking:new_planet_vegeta");
+        final List<Element> storeElements = new ArrayList<>();
+        storeElements.add(new Element("new_vegeta/house", 3));
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            storeElements.add(new Element("new_vegeta/store_" + typeName(type), 1));
+        }
         village(cache, "new_vegeta_village", "new_vegeta",
                 "#" + MOD + ":new_vegeta_worlds", 730117, 40, 14,
                 List.of(new Element("new_vegeta/center", 3)),
                 List.of(new Element("new_vegeta/street_straight", 3),
                         new Element("new_vegeta/street_corner", 2),
                         new Element("new_vegeta/cross", 1)),
-                List.of(new Element("new_vegeta/house", 3),
-                        new Element("new_vegeta/store", 1)));
+                storeElements);
     }
 
     // ---- Yardrat: quartz and purpur halls --------------------------------
@@ -242,17 +265,24 @@ public final class WorldVillages implements DataProvider {
                 VillageTemplates.rusticCenter(YARDRAT, streets).toTag());
         writeTemplate(cache, "yardrat/house.nbt",
                 VillageTemplates.rusticHouse(YARDRAT, VillageTemplates.ID_HOUSE).toTag());
-        writeTemplate(cache, "yardrat/shop.nbt",
-                VillageTemplates.rusticShop(YARDRAT, VillageTemplates.ID_HOUSE).toTag());
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            writeTemplate(cache, "yardrat/shop_" + typeName(type) + ".nbt",
+                    VillageTemplates.rusticShop(YARDRAT, VillageTemplates.ID_HOUSE, type,
+                            ShopTraders.CHAIN_ZENI, "yardrat").toTag());
+        }
         biomeTag(cache, "yardrat_worlds", "dmzsparking:yardrat");
+        final List<Element> yardratHouses = new ArrayList<>();
+        yardratHouses.add(new Element("yardrat/house", 3));
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            yardratHouses.add(new Element("yardrat/shop_" + typeName(type), 1));
+        }
         village(cache, "yardrat_village", "yardrat",
                 "#" + MOD + ":yardrat_worlds", 845209, 40, 14,
                 List.of(new Element("yardrat/center", 3),
                         new Element("yardrat/house", 1)),
                 List.of(new Element("yardrat/street_straight", 3),
                         new Element("yardrat/street_corner", 2)),
-                List.of(new Element("yardrat/house", 3),
-                        new Element("yardrat/shop", 1)));
+                yardratHouses);
     }
 
     // ---- Demon realm: our streets drawing DMZ's houses in place ----------
@@ -272,14 +302,19 @@ public final class WorldVillages implements DataProvider {
                 VillageTemplates.rusticCenter(DEMON, streets).toTag());
         writeTemplate(cache, "demon/house.nbt",
                 VillageTemplates.rusticHouse(DEMON, VillageTemplates.ID_HOUSE_DMZ).toTag());
-        writeTemplate(cache, "demon/shop.nbt",
-                VillageTemplates.rusticShop(DEMON, VillageTemplates.ID_HOUSE_DMZ).toTag());
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            writeTemplate(cache, "demon/shop_" + typeName(type) + ".nbt",
+                    VillageTemplates.rusticShop(DEMON, VillageTemplates.ID_HOUSE_DMZ, type,
+                            ShopTraders.CHAIN_DOKURO, "demon").toTag());
+        }
         biomeTag(cache, "demon_worlds", "dragonminez:first_demon_world",
                 "dragonminez:second_demon_world", "dragonminez:third_demon_world");
         final List<Element> houseElements = new ArrayList<>();
         houseElements.add(new Element("demon/house", 3));
         houseElements.addAll(DEMON_HOUSES);
-        houseElements.add(new Element("demon/shop", 1));
+        for (final ShopTraders.ShopType type : WORLD_SHOPS) {
+            houseElements.add(new Element("demon/shop_" + typeName(type), 1));
+        }
         village(cache, "demon_realm_village", "demon",
                 "#" + MOD + ":demon_worlds", 917353, 40, 14,
                 List.of(new Element("demon/center", 3),

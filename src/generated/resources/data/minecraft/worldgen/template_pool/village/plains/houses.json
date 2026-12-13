@@ -356,7 +356,52 @@
     {
       "element": {
         "element_type": "minecraft:single_pool_element",
-        "location": "dragonminez_expandedworlds:sprawl/shop",
+        "location": "dragonminez_expandedworlds:sprawl/shop_general",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:sprawl/shop_food",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:sprawl/shop_tools",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:sprawl/shop_clothes",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:sprawl/shop_apotheosis",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dragonminez_expandedworlds:sprawl/shop_library",
         "processors": "minecraft:empty",
         "projection": "rigid"
       },

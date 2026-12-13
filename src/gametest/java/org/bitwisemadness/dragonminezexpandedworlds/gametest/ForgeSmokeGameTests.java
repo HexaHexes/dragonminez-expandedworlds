@@ -39,11 +39,13 @@ import net.minecraft.world.level.dimension.LevelStem;
 import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
+import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
 import org.bitwisemadness.dragonminezexpandedworlds.OreVariants;
+import org.bitwisemadness.dragonminezexpandedworlds.datagen.ShopTraders;
 //?}
 
 /**
@@ -443,6 +445,126 @@ public final class ForgeSmokeGameTests {
                         + " (holds: " + actual + ")");
             }
         }
+    }
+
+    // Issue #18: every baked Lightman's trader is well-formed and no
+    // quest-exclusive good leaked into a trade table. Shops are found by
+    // their palette (any lightmanscurrency block), so new shop types are
+    // covered without touching a list; the chain/coin pairs follow the
+    // currency matrix contract and the wiring pins prove the city pools
+    // and per-biome pool fix landed.
+    @GameTest(template = "empty")
+    public static void shop_traders_baked(GameTestHelper helper) {
+        final ResourceManager resources =
+                helper.getLevel().getServer().getResourceManager();
+        final Map<ResourceLocation, Resource> templates = resources.listResources(
+                "structures",
+                id -> DragonMineZExpandedWorlds.MOD_ID.equals(id.getNamespace()));
+        int shops = 0;
+        for (final Map.Entry<ResourceLocation, Resource> entry : templates.entrySet()) {
+            try (InputStream stream = entry.getValue().open()) {
+                final CompoundTag root = NbtIo.readCompressed(stream);
+                if (!paletteHasLc(root)) {
+                    continue;
+                }
+                shops++;
+                assertShopTraders(helper, entry.getKey(), root);
+            } catch (final IOException e) {
+                throw new IllegalStateException("unreadable template " + entry.getKey(), e);
+            }
+        }
+        helper.assertTrue(shops >= 70, "expected the full shop set, found " + shops);
+        // The city-only pools exist and the vendored cities joint into them;
+        // a biome centre reaches its own streets, not the plains root.
+        final Registry<StructureTemplatePool> pools = helper.getLevel().registryAccess()
+                .registryOrThrow(Registries.TEMPLATE_POOL);
+        for (final String pool : List.of("sprawl/modern/city/streets",
+                "sprawl/modern/city/houses")) {
+            helper.assertTrue(pools.getHolder(ResourceKey.create(Registries.TEMPLATE_POOL,
+                            ResourceLocation.fromNamespaceAndPath(
+                                    DragonMineZExpandedWorlds.MOD_ID, pool)))
+                    .isPresent(), "city pool not registered: " + pool);
+        }
+        helper.assertTrue(hasJigsawPool(helper, "sprawl/desert/center.nbt",
+                        VillageIdentity.MOD + ":sprawl/desert/streets"),
+                "desert centre no longer reaches the desert street pool");
+        helper.succeed();
+    }
+
+    private static boolean paletteHasLc(final CompoundTag root) {
+        final ListTag palette = root.getList("palette", Tag.TAG_COMPOUND);
+        for (int i = 0; i < palette.size(); i++) {
+            if (palette.getCompound(i).getString("Name")
+                    .startsWith("lightmanscurrency:")) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void assertShopTraders(final GameTestHelper helper,
+                                          final ResourceLocation template,
+                                          final CompoundTag root) {
+        final ListTag blocks = root.getList("blocks", Tag.TAG_COMPOUND);
+        int traders = 0;
+        for (int i = 0; i < blocks.size(); i++) {
+            final CompoundTag nbt = blocks.getCompound(i).getCompound("nbt");
+            if (!nbt.contains("CustomTrader")) {
+                continue;
+            }
+            traders++;
+            final CompoundTag custom = nbt.getCompound("CustomTrader");
+            helper.assertTrue("lightmanscurrency:item_trader"
+                            .equals(custom.getString("Type")),
+                    template + ": wrong trader Type " + custom.getString("Type"));
+            helper.assertTrue(custom.getBoolean("Creative"),
+                    template + ": trader is not creative");
+            helper.assertTrue(!custom.contains("Location"),
+                    template + ": baked Location would skip registration");
+            final ListTag trades = custom.getList("Trades", Tag.TAG_COMPOUND);
+            helper.assertTrue(nbt.getInt("TradeCount") == trades.size(),
+                    template + ": TradeCount disagrees with the trade list");
+            helper.assertTrue(!trades.isEmpty(), template + ": trader has no trades");
+            for (int t = 0; t < trades.size(); t++) {
+                final CompoundTag trade = trades.getCompound(t);
+                final CompoundTag price = trade.getCompound("Price");
+                helper.assertTrue("lightmanscurrency:coins"
+                                .equals(price.getString("type")),
+                        template + ": price is not coin-denominated");
+                final String chain = price.getString("Chain");
+                helper.assertTrue(ShopTraders.CHAIN_ZENI.equals(chain)
+                                || ShopTraders.CHAIN_POL.equals(chain)
+                                || ShopTraders.CHAIN_DOKURO.equals(chain),
+                        template + ": unexpected price chain " + chain);
+                final String coin = price.getList("Value", Tag.TAG_COMPOUND)
+                        .getCompound(0).getString("Coin");
+                helper.assertTrue(coin.startsWith("dragonminez_lightmans:" + chain + "_")
+                                || coin.startsWith("lightmanscurrency:coin_"),
+                        template + ": coin " + coin + " does not belong to " + chain);
+                final String item = trade.getList("Items", Tag.TAG_COMPOUND)
+                        .getCompound(0).getString("id");
+                helper.assertTrue(!item.isEmpty(), template + ": empty sell item");
+                helper.assertTrue(!ShopTraders.EXCLUDED.contains(item),
+                        template + ": quest-exclusive good in a trade: " + item);
+                helper.assertTrue("SALE".equals(trade.getString("TradeDirection")),
+                        template + ": unexpected trade direction");
+            }
+        }
+        helper.assertTrue(traders > 0, template + ": shop palette without traders");
+    }
+
+    /** Whether any jigsaw joint in the template pools into the given pool. */
+    private static boolean hasJigsawPool(final GameTestHelper helper,
+                                         final String template, final String pool) {
+        final CompoundTag root = readTemplate(helper, template);
+        final ListTag blocks = root.getList("blocks", Tag.TAG_COMPOUND);
+        for (int i = 0; i < blocks.size(); i++) {
+            final CompoundTag nbt = blocks.getCompound(i).getCompound("nbt");
+            if (nbt.contains("pool") && pool.equals(nbt.getString("pool"))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static JsonObject readJson(final GameTestHelper helper, final String path) {

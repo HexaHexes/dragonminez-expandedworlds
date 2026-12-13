@@ -124,6 +124,10 @@ public final class VillageOverrides implements DataProvider {
         elements.add(poolElement("dragonminez:" + village + "/houses/residence/"
                 + residence + "_house_big", 4));
         elements.add(poolElement(MOD + ":namek/" + ourHouse, weight));
+        // The village's trader stalls: Dokuro-ladder goods on DMZ's door
+        // identity, drawn by the same streets as every namek house.
+        elements.add(poolElement(MOD + ":namek/" + residence + "_trader_food", 2));
+        elements.add(poolElement(MOD + ":namek/" + residence + "_trader_clothes", 2));
         pool.add("elements", elements);
         this.pending.add(DataProvider.saveStable(cache, pool,
                 this.pools.json(new ResourceLocation("dragonminez",
@@ -148,10 +152,11 @@ public final class VillageOverrides implements DataProvider {
     }
 
     /**
-     * The five vanilla house pools with our biome-matched house and shop
+     * The five vanilla house pools with our biome-matched house and shops
      * appended - the vanilla entries are read from the classpath, never
      * transcribed.
-     */    private void vanillaHousePools(final CachedOutput cache) {
+     */
+    private void vanillaHousePools(final CachedOutput cache) {
         for (final String family : VANILLA_FAMILIES) {
             final JsonObject pool = readVanillaPool(family);
             final JsonArray elements = pool.getAsJsonArray("elements");
@@ -159,7 +164,15 @@ public final class VillageOverrides implements DataProvider {
             final String house = "plains".equals(family) ? "sprawl/house_oak"
                     : prefix + "/house";
             elements.add(poolElement(MOD + ":" + house, 3));
-            elements.add(poolElement(MOD + ":" + prefix + "/shop", 1));
+            // The essential shops plus clothes and the apotheosis stall; the
+            // library only exists where we emit it (plains and taiga).
+            for (final String shop : List.of("general", "food", "tools",
+                    "clothes", "apotheosis")) {
+                elements.add(poolElement(MOD + ":" + prefix + "/shop_" + shop, 1));
+            }
+            if ("plains".equals(family) || "taiga".equals(family)) {
+                elements.add(poolElement(MOD + ":" + prefix + "/shop_library", 1));
+            }
             this.pending.add(DataProvider.saveStable(cache, pool,
                     this.pools.json(new ResourceLocation("minecraft",
                             "village/" + family + "/houses"))));

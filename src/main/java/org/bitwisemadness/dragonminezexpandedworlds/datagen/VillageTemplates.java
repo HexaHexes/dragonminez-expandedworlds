@@ -10,6 +10,7 @@ import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -45,12 +46,27 @@ public final class VillageTemplates implements DataProvider {
     /** Vendored towns by template name, each rooted in its style's street
      * pool: the village-shaped towns are rustic, the city templates modern.
      * west_city is a tile system and stays out. */
+    /** The shops the plains (root) rustic pool grows: all essentials plus
+     * the rustic-only library and the apotheosis stall. */
+    private static final List<ShopTraders.ShopType> ROOT_RUSTIC_SHOPS = List.of(
+            ShopTraders.ShopType.GENERAL, ShopTraders.ShopType.FOOD,
+            ShopTraders.ShopType.TOOLS, ShopTraders.ShopType.CLOTHES,
+            ShopTraders.ShopType.LIBRARY, ShopTraders.ShopType.APOTHEOSIS);
+
+    /** Modern villages grow every modern shop except the city-only pair. */
+    private static final List<ShopTraders.ShopType> MODERN_SHOPS = List.of(
+            ShopTraders.ShopType.GENERAL, ShopTraders.ShopType.FOOD,
+            ShopTraders.ShopType.TOOLS, ShopTraders.ShopType.CLOTHES,
+            ShopTraders.ShopType.RECORDS, ShopTraders.ShopType.APOTHEOSIS);
     private static final Map<String, String> TOWNS = Map.of(
             "ginger_town", "sprawl/streets",
             "aru_village", "sprawl/streets",
-            "central_city", "sprawl/modern/streets",
-            "east_city", "sprawl/modern/streets",
-            "satan_city", "sprawl/modern/streets");
+            // The three cities grow their streets from the dedicated city
+            // pool (issue #18): city streets carry the city house pool, so
+            // the city-only bank and luxury shops never leak into villages.
+            "central_city", "sprawl/modern/city/streets",
+            "east_city", "sprawl/modern/city/streets",
+            "satan_city", "sprawl/modern/city/streets");
 
     private static final String JOINT_POOL_PREFIX =
             DragonMineZExpandedWorlds.MOD_ID + ":";
@@ -71,8 +87,6 @@ public final class VillageTemplates implements DataProvider {
     private static final String ID_CENTER = DragonMineZExpandedWorlds.MOD_ID + ":sprawl_center";
     private static final String POOL_STREETS = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/streets";
     private static final String POOL_HOUSES = DragonMineZExpandedWorlds.MOD_ID + ":sprawl/houses";
-    private static final String POOL_MODERN_HOUSES =
-            DragonMineZExpandedWorlds.MOD_ID + ":sprawl/modern/houses";
 
     /** Per-biome materials for the rustic archetype: floor, wall, roof,
      * path, verge, plaza and window. */
@@ -183,21 +197,51 @@ public final class VillageTemplates implements DataProvider {
                     rusticCorner(PLAINS_RUSTIC, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
             writeTemplate(cache, "sprawl/house_oak.nbt",
                     rusticHouse(PLAINS_RUSTIC, ID_HOUSE).toTag());
-            writeTemplate(cache, "sprawl/shop.nbt",
-                    rusticShop(PLAINS_RUSTIC, ID_HOUSE).toTag());
+            for (final ShopTraders.ShopType type : ROOT_RUSTIC_SHOPS) {
+                writeTemplate(cache, "sprawl/shop_" + typeName(type) + ".nbt",
+                        rusticShop(PLAINS_RUSTIC, ID_HOUSE, type,
+                                ShopTraders.CHAIN_ZENI, "overworld").toTag());
+            }
             writeTemplate(cache, "sprawl/center.nbt",
                     rusticCenter(PLAINS_RUSTIC, POOL_STREETS).toTag());
             writeModernFamily(cache, "sprawl/", PLAINS_MODERN);
+            // The three vendored cities grow their streets from the city
+            // pool; the street copies hand houses to the city-only pool so
+            // banks and luxury cases never leak into villages (issue #18).
+            final String cityStreets = JOINT_POOL_PREFIX + "sprawl/modern/city/streets";
+            final String cityHouses = JOINT_POOL_PREFIX + "sprawl/modern/city/houses";
+            writeTemplate(cache, "sprawl/modern/city/grid_street_straight.nbt",
+                    modernStreet(PLAINS_MODERN, cityStreets, cityHouses).toTag());
+            writeTemplate(cache, "sprawl/modern/city/grid_street_corner.nbt",
+                    modernCorner(PLAINS_MODERN, cityStreets, cityHouses).toTag());
+            writeTemplate(cache, "sprawl/modern/city/grid_street_cross.nbt",
+                    modernCross(PLAINS_MODERN, cityStreets, cityHouses).toTag());
+            // The two city-only shops ride the city house pool alone (issue #18).
+            for (final ShopTraders.ShopType type
+                    : List.of(ShopTraders.ShopType.LUXURY, ShopTraders.ShopType.BANK)) {
+                writeTemplate(cache, "sprawl/modern/store_" + typeName(type) + ".nbt",
+                        modernStore(PLAINS_MODERN, type,
+                                ShopTraders.CHAIN_ZENI, "overworld").toTag());
+            }
             for (final Map.Entry<String, Palette> biome : BIOMES.entrySet()) {
                 final String path = "sprawl/" + biome.getKey() + "/";
                 final Rustic rustic = biome.getValue().rustic();
+                // Each biome pools into its own streets and houses; the
+                // root stays plains/neutral because the vendored towns
+                // joint into it (the palette-leak fix, issue #18).
+                final String streets = JOINT_POOL_PREFIX + path + "streets";
+                final String houses = JOINT_POOL_PREFIX + path + "houses";
                 writeTemplate(cache, path + "street_straight.nbt",
-                        rusticStreet(rustic, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
+                        rusticStreet(rustic, streets, houses, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "street_corner.nbt",
-                        rusticCorner(rustic, POOL_STREETS, POOL_HOUSES, ID_HOUSE).toTag());
+                        rusticCorner(rustic, streets, houses, ID_HOUSE).toTag());
                 writeTemplate(cache, path + "house.nbt", rusticHouse(rustic, ID_HOUSE).toTag());
-                writeTemplate(cache, path + "shop.nbt", rusticShop(rustic, ID_HOUSE).toTag());
-                writeTemplate(cache, path + "center.nbt", rusticCenter(rustic, POOL_STREETS).toTag());
+                for (final ShopTraders.ShopType type : biomeShops(biome.getKey())) {
+                    writeTemplate(cache, path + "shop_" + typeName(type) + ".nbt",
+                            rusticShop(rustic, ID_HOUSE, type,
+                                    ShopTraders.CHAIN_ZENI, "overworld").toTag());
+                }
+                writeTemplate(cache, path + "center.nbt", rusticCenter(rustic, streets).toTag());
                 writeModernFamily(cache, path, biome.getValue().modern());
             }
             // Namek additions: houses in DMZ's own door identity, so the
@@ -207,6 +251,19 @@ public final class VillageTemplates implements DataProvider {
                     rusticHouse(NAMEK_AJISSA, ID_HOUSE_DMZ).toTag());
             writeTemplate(cache, "namek/sacred_house_2.nbt",
                     rusticHouse(NAMEK_SACRED, ID_HOUSE_DMZ).toTag());
+            // Namek trader stalls: the villages' own goods (Dokuro ladder)
+            // on DMZ's door identity, so their streets draw the stalls like
+            // every other namek house (issue #18).
+            for (final String village : List.of("ajissa", "sacred")) {
+                final VillageTemplates.Rustic palette =
+                        "ajissa".equals(village) ? NAMEK_AJISSA : NAMEK_SACRED;
+                for (final ShopTraders.ShopType type
+                        : List.of(ShopTraders.ShopType.FOOD, ShopTraders.ShopType.CLOTHES)) {
+                    writeTemplate(cache, "namek/" + village + "_trader_" + typeName(type)
+                            + ".nbt", rusticShop(palette, ID_HOUSE_DMZ, type,
+                            ShopTraders.CHAIN_DOKURO, "namek").toTag());
+                }
+            }
             // New Namek islands: self-contained land that grows straight
             // into DMZ's village system - our centre joint speaks their
             // street identity and pools.
@@ -251,26 +308,48 @@ public final class VillageTemplates implements DataProvider {
         final String grid = DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "grid/streets";
         final String organic =
                 DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "organic/streets";
+        // Streets hand houses to their own family's pool - per biome, so a
+        // desert city block grows desert storefronts (issue #18 wiring fix).
+        final String houses = DragonMineZExpandedWorlds.MOD_ID + ":" + modern + "houses";
         writeTemplate(cache, modern + "grid/street_straight.nbt",
-                modernStreet(palette, grid, POOL_MODERN_HOUSES).toTag());
+                modernStreet(palette, grid, houses).toTag());
         writeTemplate(cache, modern + "grid/street_corner.nbt",
-                modernCorner(palette, grid, POOL_MODERN_HOUSES).toTag());
+                modernCorner(palette, grid, houses).toTag());
         writeTemplate(cache, modern + "grid/cross.nbt",
-                modernCross(palette, grid, POOL_MODERN_HOUSES).toTag());
+                modernCross(palette, grid, houses).toTag());
         writeTemplate(cache, modern + "grid/center.nbt",
                 modernCenter(palette, grid).toTag());
         writeTemplate(cache, modern + "organic/street_straight.nbt",
-                modernStreet(palette, organic, POOL_MODERN_HOUSES).toTag());
+                modernStreet(palette, organic, houses).toTag());
         writeTemplate(cache, modern + "organic/street_corner.nbt",
-                modernCorner(palette, organic, POOL_MODERN_HOUSES).toTag());
+                modernCorner(palette, organic, houses).toTag());
         writeTemplate(cache, modern + "organic/dogleg.nbt",
-                modernDogleg(palette, organic, POOL_MODERN_HOUSES).toTag());
+                modernDogleg(palette, organic, houses).toTag());
         writeTemplate(cache, modern + "organic/t_junction.nbt",
-                modernT(palette, organic, POOL_MODERN_HOUSES).toTag());
+                modernT(palette, organic, houses).toTag());
         writeTemplate(cache, modern + "organic/center.nbt",
                 modernCenter(palette, organic).toTag());
         writeTemplate(cache, modern + "house.nbt", modernHouse(palette).toTag());
-        writeTemplate(cache, modern + "store.nbt", modernStore(palette).toTag());
+        for (final ShopTraders.ShopType type : MODERN_SHOPS) {
+            writeTemplate(cache, modern + "store_" + typeName(type) + ".nbt",
+                    modernStore(palette, type, ShopTraders.CHAIN_ZENI, "overworld").toTag());
+        }
+    }
+
+    /** The essential shops plus the overworld's rustic-only library. */
+    private static List<ShopTraders.ShopType> biomeShops(final String biome) {
+        final List<ShopTraders.ShopType> types = new ArrayList<>(List.of(
+                ShopTraders.ShopType.GENERAL, ShopTraders.ShopType.FOOD,
+                ShopTraders.ShopType.TOOLS, ShopTraders.ShopType.CLOTHES,
+                ShopTraders.ShopType.APOTHEOSIS));
+        if ("taiga".equals(biome)) {
+            types.add(ShopTraders.ShopType.LIBRARY);
+        }
+        return types;
+    }
+
+    private static String typeName(final ShopTraders.ShopType type) {
+        return type.name().toLowerCase(java.util.Locale.ROOT);
     }
 
     @Override
@@ -368,8 +447,15 @@ public final class VillageTemplates implements DataProvider {
         return scene;
     }
 
-    /** A rustic shop: an open shopfront with a counter under the roof. */
-    static VillageScene rusticShop(final Rustic palette, final String identity) {
+    /**
+     * A rustic shop: an open shopfront with a counter under the roof. The
+     * {@code type} decides which Lightman's trader blocks furnish the
+     * interior and which goods table they carry (issue #18); goods differ
+     * per world through {@code world}, the coin ladder through {@code chain}.
+     */
+    static VillageScene rusticShop(final Rustic palette, final String identity,
+                                   final ShopTraders.ShopType type, final String chain,
+                                   final String world) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 6, 0, 6, palette.floor());
         scene.box(0, 1, 5, 6, 3, 5, palette.wall());
@@ -382,9 +468,65 @@ public final class VillageTemplates implements DataProvider {
         scene.box(2, 2, 5, 4, 2, 5, palette.window());
         scene.box(0, 2, 2, 0, 2, 4, palette.window());
         scene.box(6, 2, 2, 6, 2, 4, palette.window());
-        scene.joint(3, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
+        shopFittings(scene, type, chain, world, 4, 3, 5, 1);
+        scene.joint(3, 0, VillageScene.Front.NORTH, identity, identity, "minecraft:empty",
                 palette.floor());
         return scene;
+    }
+
+    /**
+     * The Lightman's fittings for one shop type: block placement plus the
+     * baked trader NBT. The register, ATM and terminal carry no trades (a
+     * cash register links to its traders by absolute world position, which
+     * a structure cannot know - it ships unlinked and stays linkable in
+     * game); the paygate is omitted because an unlinked gate's passability
+     * cannot be verified from the mod's bytecode.
+     */
+    private static void shopFittings(final VillageScene scene,
+                                     final ShopTraders.ShopType type,
+                                     final String chain, final String world,
+                                     final int backZ, final int midX,
+                                     final int rightX, final int registerZ) {
+        switch (type) {
+            case GENERAL -> {
+                scene.blockEntity(midX, 1, registerZ, "lightmanscurrency:cash_register",
+                        new CompoundTag());
+                traderBlock(scene, 1, backZ, "lightmanscurrency:shelf_oak", chain, type, world);
+            }
+            case FOOD -> {
+                traderBlock(scene, 1, backZ, "lightmanscurrency:freezer", chain, type, world);
+                traderBlock(scene, rightX, backZ, "lightmanscurrency:vending_machine",
+                        chain, type, world);
+            }
+            case TOOLS -> traderBlock(scene, midX, backZ, "lightmanscurrency:shelf_oak",
+                    chain, type, world);
+            case CLOTHES -> traderBlock(scene, midX, backZ, "lightmanscurrency:armor_display",
+                    chain, type, world);
+            case RECORDS -> traderBlock(scene, midX, backZ, "lightmanscurrency:shelf_oak",
+                    chain, type, world);
+            case LIBRARY -> traderBlock(scene, midX, backZ,
+                    "lightmanscurrency:bookshelf_trader_oak", chain, type, world);
+            case LUXURY -> traderBlock(scene, midX, backZ, "lightmanscurrency:display_case",
+                    chain, type, world);
+            case BANK -> {
+                scene.blockEntity(1, 1, backZ, "lightmanscurrency:atm", new CompoundTag());
+                scene.blockEntity(midX, 1, backZ, "lightmanscurrency:terminal",
+                        new CompoundTag());
+                traderBlock(scene, rightX, backZ, "lightmanscurrency:display_case",
+                        chain, type, world);
+            }
+            case APOTHEOSIS -> traderBlock(scene, midX, backZ,
+                    "lightmanscurrency:display_case", chain, type, world);
+            default -> {
+            }
+        }
+    }
+
+    private static void traderBlock(final VillageScene scene, final int x, final int z,
+                                    final String block, final String chain,
+                                    final ShopTraders.ShopType type, final String world) {
+        scene.blockEntity(x, 1, z, block,
+                ShopTraders.trader(chain, ShopTraders.offers(type, world)));
     }
 
     /**
@@ -631,8 +773,13 @@ public final class VillageTemplates implements DataProvider {
         return scene;
     }
 
-    /** A modern store: the front is a glass storefront with the door in it. */
-    static VillageScene modernStore(final Modern palette) {
+    /**
+     * A modern store: the front is a glass storefront with the door in it.
+     * Fittings and goods follow the same shop-type contract as
+     * {@link #rusticShop}.
+     */
+    static VillageScene modernStore(final Modern palette, final ShopTraders.ShopType type,
+                                    final String chain, final String world) {
         final VillageScene scene = new VillageScene();
         scene.box(0, 0, 0, 8, 0, 8, palette.walk());
         scene.box(0, 4, 0, 8, 4, 8, palette.walk());
@@ -647,6 +794,7 @@ public final class VillageTemplates implements DataProvider {
                 "hinge=left", "open=false", "powered=false");
         scene.block(4, 2, 0, "minecraft:iron_door", "facing=north", "half=upper",
                 "hinge=left", "open=false", "powered=false");
+        shopFittings(scene, type, chain, world, 6, 4, 6, 2);
         scene.joint(4, 0, VillageScene.Front.NORTH, ID_HOUSE, ID_HOUSE, "minecraft:empty",
                 palette.walk());
         return scene;

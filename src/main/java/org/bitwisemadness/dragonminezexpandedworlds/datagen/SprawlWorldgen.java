@@ -5,6 +5,7 @@ package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.CachedOutput;
@@ -132,7 +133,12 @@ public final class SprawlWorldgen implements DataProvider {
                     entry("sprawl/street_corner", 2)));
             pool(cache, family + "/houses", List.of(
                     entry("sprawl/house_oak", 4),
-                    entry("sprawl/shop", 2)));
+                    entry("sprawl/shop_general", 2),
+                    entry("sprawl/shop_food", 1),
+                    entry("sprawl/shop_tools", 1),
+                    entry("sprawl/shop_clothes", 1),
+                    entry("sprawl/shop_library", 1),
+                    entry("sprawl/shop_apotheosis", 1)));
             // The modern start: both layout centres and the three cities.
             pool(cache, modern + "/start", List.of(
                     entry(modern + "/grid/center", 2),
@@ -151,16 +157,48 @@ public final class SprawlWorldgen implements DataProvider {
                     entry(modern + "/organic/t_junction", 1)));
             pool(cache, modern + "/houses", List.of(
                     entry(modern + "/house", 4),
-                    entry(modern + "/store", 2)));
+                    entry(modern + "/store_general", 2),
+                    entry(modern + "/store_food", 1),
+                    entry(modern + "/store_tools", 1),
+                    entry(modern + "/store_clothes", 1),
+                    entry(modern + "/store_records", 1),
+                    entry(modern + "/store_apotheosis", 1)));
+            // The city-only pair of pools: the vendored cities' street
+            // copies (VillageTemplates) chain here and hand houses to this
+            // pool, so banks and luxury cases stay in cities (issue #18).
+            pool(cache, "sprawl/modern/city/streets", List.of(
+                    entry("sprawl/modern/city/grid_street_straight", 3),
+                    entry("sprawl/modern/city/grid_street_corner", 2),
+                    entry("sprawl/modern/city/grid_street_cross", 1)));
+            pool(cache, "sprawl/modern/city/houses", List.of(
+                    entry("sprawl/modern/house", 4),
+                    entry("sprawl/modern/store_general", 2),
+                    entry("sprawl/modern/store_food", 1),
+                    entry("sprawl/modern/store_tools", 1),
+                    entry("sprawl/modern/store_clothes", 1),
+                    entry("sprawl/modern/store_records", 1),
+                    entry("sprawl/modern/store_luxury", 1),
+                    entry("sprawl/modern/store_bank", 1),
+                    entry("sprawl/modern/store_apotheosis", 1)));
             return;
         }
         pool(cache, family + "/start", List.of(entry(family + "/center", 1)));
         pool(cache, family + "/streets", List.of(
                 entry(family + "/street_straight", 3),
                 entry(family + "/street_corner", 2)));
-        pool(cache, family + "/houses", List.of(
-                entry(family + "/house", 4),
-                entry(family + "/shop", 2)));
+        final List<Element> biomeShops = new ArrayList<>(List.of(
+                entry(family + "/shop_general", 2),
+                entry(family + "/shop_food", 1),
+                entry(family + "/shop_tools", 1),
+                entry(family + "/shop_clothes", 1),
+                entry(family + "/shop_apotheosis", 1)));
+        if ("taiga".equals(biome)) {
+            biomeShops.add(entry(family + "/shop_library", 1));
+        }
+        final List<Element> biomeHouses = new ArrayList<>();
+        biomeHouses.add(entry(family + "/house", 4));
+        biomeHouses.addAll(biomeShops);
+        pool(cache, family + "/houses", biomeHouses);
         pool(cache, modern + "/start", List.of(
                 entry(modern + "/grid/center", 1),
                 entry(modern + "/organic/center", 1)));
@@ -175,7 +213,12 @@ public final class SprawlWorldgen implements DataProvider {
                 entry(modern + "/organic/t_junction", 1)));
         pool(cache, modern + "/houses", List.of(
                 entry(modern + "/house", 4),
-                entry(modern + "/store", 2)));
+                entry(modern + "/store_general", 2),
+                entry(modern + "/store_food", 1),
+                entry(modern + "/store_tools", 1),
+                entry(modern + "/store_clothes", 1),
+                entry(modern + "/store_records", 1),
+                entry(modern + "/store_apotheosis", 1)));
     }
 
     private record Element(String template, int weight) {
