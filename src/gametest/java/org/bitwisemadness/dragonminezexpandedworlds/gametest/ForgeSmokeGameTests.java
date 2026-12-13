@@ -34,6 +34,7 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.biome.CheckerboardColumnBiomeSource;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -531,7 +532,8 @@ public final class ForgeSmokeGameTests {
                                     final int blockX, final int blockZ,
                                     final String expected) {
         final Holder<Biome> biome =
-                source.getNoiseBiome(blockX >> 2, 70 >> 2, blockZ >> 2, null);
+                source.getNoiseBiome(blockX >> 2, 70 >> 2, blockZ >> 2,
+                Climate.empty());
         final String id = biome.unwrapKey().map(key -> key.location().toString())
                 .orElse("<unkeyed>");
         helper.assertTrue(expected.equals(id),
