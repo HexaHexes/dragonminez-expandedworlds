@@ -1,5 +1,6 @@
 package org.bitwisemadness.dragonminezexpandedworlds.datagen;
 
+//? if forge {
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
@@ -11,7 +12,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import org.bitwisemadness.dragonminezexpandedworlds.DragonMineZExpandedWorlds;
 
-//? if forge {
 /**
  * The two island biomes of new namek (issue #19): {@code ajissa_island}
  * and {@code sacred_island}, the biome half of the generator rebuild.
