@@ -29,7 +29,6 @@ import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.tags.BlockTags;
@@ -156,13 +155,9 @@ public final class ForgeSmokeGameTests {
 
     // ---- Issue #18: the seven-world village expansion --------------------
 
-    // Our same-path datapack files are the ones the server actually reads:
-    // vanilla sits at the bottom of the pack list, and the AFTER-dependency
-    // declarations in mods.toml put our copies above DMZ's and Sparking's
-    // (Forge's documented rule: a mod can override the resources of the mods
-    // it depends on). Without that ordering the dimension allowlists, the
-    // densified sets and the extended vanilla pools would silently never
-    // apply, so this probe pins the precedence the whole issue builds on.
+    // Our same-path copies must be the ones the server reads: vanilla sits
+    // at the pack-list bottom and our required priority pack must beat DMZ's
+    // and Sparking's files (the probe names the winning pack on failure).
     @GameTest(template = "empty")
     public static void village_overrides_take_priority(GameTestHelper helper) {
         final ResourceManager resources =
@@ -200,10 +195,9 @@ public final class ForgeSmokeGameTests {
         helper.succeed();
     }
 
-    // Every structure and set this issue ships is registered: the ten sprawl
-    // structures, the four reuse/new worlds and the islands. A set or pool
-    // that failed to parse would have stopped the boot, so registration here
-    // is the parse gate for the whole village program.
+    // Every structure and set this issue ships is registered. A set or pool
+    // that failed to parse would have stopped the boot, so registration is
+    // the parse gate for the whole village program.
     @GameTest(template = "empty")
     public static void village_structures_registered(GameTestHelper helper) {
         final RegistryAccess access = helper.getLevel().registryAccess();
@@ -232,12 +226,9 @@ public final class ForgeSmokeGameTests {
         helper.succeed();
     }
 
-    // Every template pool in every pack resolves every single-pool element
-    // to a loadable NBT - our generated pieces, the vendored vegeta
-    // buildings, DMZ's demon houses referenced in place, and the vanilla
-    // village pieces the extended pools still carry. Enumerated through the
-    // server's resource manager because dev runs expose the classpath as a
-    // union filesystem that cannot be walked.
+    // Every template pool in every pack resolves its single-pool elements to
+    // loadable NBT - ours, the vendored pieces, DMZ's in-place houses, the
+    // vanilla village pieces - via the server resource manager.
     @GameTest(template = "empty")
     public static void village_pools_resolve_templates(GameTestHelper helper) {
         final StructureTemplateManager templates =
@@ -272,12 +263,9 @@ public final class ForgeSmokeGameTests {
             try {
                 final JsonObject pool = JsonParser.parseReader(entry.getValue().openAsReader())
                         .getAsJsonObject();
-                // Element resolution is asserted for the pools this issue
-                // owns: ours, DMZ's (the namek pools we extended), and the
-                // village family. Vanilla's untouched pools are out of scope
-                // - 1.20.1 itself ships a dangling ancient-city element
-                // (walls/no_corners -> intact_horizontal_wall_stairs_5), which
-                // jigsaw tolerates by skipping at generation.
+                // Resolution is asserted for the pools this issue owns;
+                // vanilla's untouched pools are out of scope (1.20.1 ships
+                // its own dangling ancient-city element, skipped at gen).
                 final ResourceLocation poolId = entry.getKey();
                 final boolean ours = poolId.getNamespace().equals(VillageIdentity.MOD)
                         || poolId.getNamespace().equals("dragonminez")
@@ -306,11 +294,9 @@ public final class ForgeSmokeGameTests {
         helper.succeed();
     }
 
-    // The content contracts: each world's buildings carry that world's
-    // palette, the demon streets speak DMZ's door identity so their houses
-    // attach, every biome tag binds optional-only entries, and the three
-    // flat dimensions' allowlists hold our sets at runtime - which is also
-    // the proof that our dimension copies won the pack-order contest.
+    // Content contracts: per-world palettes, demon streets on DMZ's door
+    // identity, optional-only tags, and the flat allowlists holding our
+    // sets at runtime (the pack-order proof for the dimension copies).
     @GameTest(template = "empty")
     public static void village_worlds_content(GameTestHelper helper) {
         assertPalette(helper, "demon/house.nbt",
@@ -447,12 +433,9 @@ public final class ForgeSmokeGameTests {
         }
     }
 
-    // Issue #18: every baked Lightman's trader is well-formed and no
-    // quest-exclusive good leaked into a trade table. Shops are found by
-    // their palette (any lightmanscurrency block), so new shop types are
-    // covered without touching a list; the chain/coin pairs follow the
-    // currency matrix contract and the wiring pins prove the city pools
-    // and per-biome pool fix landed.
+    // Issue #18: traders well-formed, no quest-exclusive good leaked into
+    // a trade table. Shops are found by palette so new types stay covered;
+    // the wiring pins prove the city pools and per-biome fix landed.
     @GameTest(template = "empty")
     public static void shop_traders_baked(GameTestHelper helper) {
         final ResourceManager resources =

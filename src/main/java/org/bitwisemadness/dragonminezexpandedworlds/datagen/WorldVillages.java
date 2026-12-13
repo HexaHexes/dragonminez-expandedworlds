@@ -190,11 +190,17 @@ public final class WorldVillages implements DataProvider {
         final List<String> written = new ArrayList<>();
         try (Stream<Path> files = Files.list(root)) {
             final List<Path> templates = files
-                    .filter(file -> file.getFileName().toString().endsWith(".nbt"))
+                    .filter(file -> {
+                        final Path fileName = file.getFileName();
+                        return fileName != null && fileName.toString().endsWith(".nbt");
+                    })
                     .sorted().toList();
             for (final Path file : templates) {
-                final String name = file.getFileName().toString()
-                        .replace(".nbt", "");
+                final Path fileName = file.getFileName();
+                if (fileName == null) {
+                    continue;
+                }
+                final String name = fileName.toString().replace(".nbt", "");
                 try (InputStream in = Files.newInputStream(file)) {
                     final CompoundTag template = NbtIo.readCompressed(in);
                     final int joints = VillageTemplates.injectDoorJoints(
