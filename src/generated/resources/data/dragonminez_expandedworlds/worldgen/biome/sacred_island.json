@@ -1,0 +1,79 @@
+{
+  "carvers": {},
+  "downfall": 0.0,
+  "effects": {
+    "fog_color": 12638463,
+    "sky_color": 6530427,
+    "water_color": 9956722,
+    "water_fog_color": 329011
+  },
+  "features": [
+    [
+      "dmzsparking:new_namek_land"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "dragonminez:namek_coal_ore_placed",
+      "dragonminez:namek_copper_ore_placed",
+      "dragonminez:namek_iron_ore_placed",
+      "dragonminez:namek_gold_ore_placed",
+      "dragonminez:namek_redstone_ore_placed",
+      "dragonminez:namek_emerald_ore_placed",
+      "dragonminez:namek_lapis_ore_placed",
+      "dragonminez:namek_diamond_ore_placed",
+      "dragonminez:namek_kikono_ore_placed",
+      "dragonminez:namek_gete_debris_large_placed",
+      "dragonminez:namek_gete_debris_small_placed"
+    ],
+    [],
+    [],
+    [
+      "dragonminez:namek_patch_sacred_grass_placed",
+      "dragonminez:namek_sacred_flowers_placed",
+      "dragonminez:namek_sacred_tree_placed"
+    ]
+  ],
+  "has_precipitation": false,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [
+      {
+        "type": "minecraft:salmon",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 15
+      },
+      {
+        "type": "minecraft:cod",
+        "maxCount": 5,
+        "minCount": 1,
+        "weight": 10
+      },
+      {
+        "type": "minecraft:tropical_fish",
+        "maxCount": 4,
+        "minCount": 4,
+        "weight": 8
+      }
+    ],
+    "water_creature": [
+      {
+        "type": "minecraft:squid",
+        "maxCount": 4,
+        "minCount": 1,
+        "weight": 10
+      }
+    ]
+  },
+  "temperature": 0.8
+}

@@ -1,13 +1,21 @@
 {
   "placement": {
     "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 14,
+      "other_set": "dmzsparking:new_namek_dorf"
+    },
     "salt": 553091,
     "separation": 16,
     "spacing": 48
   },
   "structures": [
     {
-      "structure": "dragonminez_expandedworlds:new_namek_islands",
+      "structure": "dragonminez_expandedworlds:new_namek_ajissa_island",
+      "weight": 2
+    },
+    {
+      "structure": "dragonminez_expandedworlds:new_namek_sacred_island",
       "weight": 1
     }
   ]

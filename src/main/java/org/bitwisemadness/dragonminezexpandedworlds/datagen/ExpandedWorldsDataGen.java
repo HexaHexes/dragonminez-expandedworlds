@@ -129,6 +129,12 @@ public final class ExpandedWorldsDataGen {
             event.getGenerator().addProvider(event.includeServer(),
                     dual(new FlatDimensionOverrides(output)));
         }
+        // Forge-only: the island biomes list Sparking's land feature and
+        // DragonMine Z's placed features, all eager registry refs.
+        if (DatagenSupport.dmzPresent() && DatagenSupport.sparkingPresent()) {
+            event.getGenerator().addProvider(event.includeServer(),
+                    dual(new NamekIslandBiomes(output)));
+        }
     }
 
     // 1.21.1 reads singular datapack directories where 1.20.1 reads plural

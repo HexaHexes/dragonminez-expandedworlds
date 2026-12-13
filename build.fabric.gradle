@@ -79,6 +79,9 @@ processResources {
     exclude 'data/dragonminez/worldgen/structure_set/demon_village.json'
     exclude 'data/dmzsparking/worldgen/structure_set/vegeta_*.json'
     exclude 'data/dmzsparking/dimension/*.json'
+    exclude 'data/dragonminez_expandedworlds/worldgen/biome/ajissa_island.json'
+    exclude 'data/dragonminez_expandedworlds/worldgen/biome/sacred_island.json'
+    exclude 'data/dragonminez_expandedworlds/worldgen/structure_set/new_namek_islands.json'
 }
 
 repositories {

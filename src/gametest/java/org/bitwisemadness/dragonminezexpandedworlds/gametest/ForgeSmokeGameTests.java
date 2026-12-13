@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.HolderSet;
@@ -28,6 +29,13 @@ import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.biome.CheckerboardColumnBiomeSource;
+import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Climate;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -211,7 +219,8 @@ public final class ForgeSmokeGameTests {
         }
         final Registry<Structure> structures =
                 access.registryOrThrow(Registries.STRUCTURE);
-        for (final String structure : List.of("new_namek_islands", "vegeta_village",
+        for (final String structure : List.of("new_namek_ajissa_island",
+                "new_namek_sacred_island", "vegeta_village",
                 "new_vegeta_village", "yardrat_village", "demon_realm_village")) {
             helper.assertTrue(structures.getHolder(structureKey(Registries.STRUCTURE, structure))
                     .isPresent(), "structure not registered: " + structure);
@@ -245,7 +254,8 @@ public final class ForgeSmokeGameTests {
                 "dragonminez_expandedworlds:worldgen/template_pool/new_vegeta/start",
                 "dragonminez_expandedworlds:worldgen/template_pool/yardrat/start",
                 "dragonminez_expandedworlds:worldgen/template_pool/demon/start",
-                "dragonminez_expandedworlds:worldgen/template_pool/new_namek/start",
+                "dragonminez_expandedworlds:worldgen/template_pool/new_namek/ajissa_start",
+                "dragonminez_expandedworlds:worldgen/template_pool/new_namek/sacred_start",
                 "dragonminez:worldgen/template_pool/village_ajissa/buildings",
                 "minecraft:worldgen/template_pool/village/plains/houses");
         final List<String> present = new ArrayList<>();
@@ -321,8 +331,6 @@ public final class ForgeSmokeGameTests {
                 VillageIdentity.MOD + ":yardrat_village");
         collectAllowlist(helper, stems, allowlists, "dmzsparking:new_planet_vegeta",
                 VillageIdentity.MOD + ":new_vegeta_village");
-        collectAllowlist(helper, stems, allowlists, "dmzsparking:new_namek",
-                "dmzsparking:new_namek_dorf", VillageIdentity.MOD + ":new_namek_islands");
         helper.assertTrue(allowlists.isEmpty(), String.join(" ;; ", allowlists));
         helper.succeed();
     }
@@ -472,6 +480,65 @@ public final class ForgeSmokeGameTests {
                         VillageIdentity.MOD + ":sprawl/desert/streets"),
                 "desert centre no longer reaches the desert street pool");
         helper.succeed();
+    }
+
+    // Issue #19: the rebuilt new namek - noise generator, checkerboard
+    // grid, their fixed dorf chunk still on their biome. Cells are 512
+    // blocks (scale 5), index = floorMod(cellX + cellZ, 5) over the list.
+    @GameTest(template = "empty")
+    public static void new_namek_biome_alignment(GameTestHelper helper) {
+        final ServerLevel level = helper.getLevel().getServer().getLevel(
+                ResourceKey.create(Registries.DIMENSION,
+                        ResourceLocation.parse("dmzsparking:new_namek")));
+        helper.assertTrue(level != null, "new namek dimension is not loaded");
+        final ChunkGenerator generator = level.getChunkSource().getGenerator();
+        helper.assertTrue(generator instanceof NoiseBasedChunkGenerator,
+                "new namek is no longer a noise generator");
+        final BiomeSource source = generator.getBiomeSource();
+        helper.assertTrue(source instanceof CheckerboardColumnBiomeSource,
+                "new namek's biome source is not a checkerboard");
+        // Their dorf plaza (14,-6) and arrival pad (-62,70) - the dorf's
+        // own valid-biome gate sits on the plaza.
+        assertBiome(helper, source, 14, -6, "dmzsparking:new_namek");
+        assertBiome(helper, source, -62, 70, "dmzsparking:new_namek");
+        // Our island stripes: cells (1,0) and (2,0) at 512 blocks each.
+        assertBiome(helper, source, 600, 100,
+                VillageIdentity.MOD + ":ajissa_island");
+        assertBiome(helper, source, 1100, 100,
+                VillageIdentity.MOD + ":sacred_island");
+        // Without the land feature at step 0 their island cells would be
+        // bare noise floor - both shipped biomes must carry it.
+        for (final String biome : List.of("ajissa_island", "sacred_island")) {
+            final JsonObject json = readJson(helper, "/data/" + VillageIdentity.MOD
+                    + "/worldgen/biome/" + biome + ".json");
+            final JsonArray land =
+                    json.getAsJsonArray("features").get(0).getAsJsonArray();
+            helper.assertTrue(land.size() == 1
+                            && "dmzsparking:new_namek_land"
+                            .equals(land.get(0).getAsString()),
+                    biome + " does not carry the land feature at step 0");
+        }
+        // Generate the dorf chunk: noise floor, their land feature and
+        // the dorf's fixed placement must all run; the exclusion zone
+        // keeps our islands off this column, so it is only their terrain.
+        level.getChunk(0, -1);
+        helper.assertTrue(!level.getBlockState(new BlockPos(14, 70, -6)).isAir(),
+                "the dorf plaza column has no terrain after generation");
+        helper.succeed();
+    }
+
+    private static void assertBiome(final GameTestHelper helper,
+                                    final BiomeSource source,
+                                    final int blockX, final int blockZ,
+                                    final String expected) {
+        final Holder<Biome> biome =
+                source.getNoiseBiome(blockX >> 2, 70 >> 2, blockZ >> 2,
+                Climate.empty());
+        final String id = biome.unwrapKey().map(key -> key.location().toString())
+                .orElse("<unkeyed>");
+        helper.assertTrue(expected.equals(id),
+                "biome at (" + blockX + "," + blockZ + ") is " + id
+                        + ", expected " + expected);
     }
 
     private static boolean paletteHasLc(final CompoundTag root) {
