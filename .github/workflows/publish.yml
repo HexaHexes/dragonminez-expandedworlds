@@ -54,11 +54,11 @@ jobs:
           # The tag, not the default branch - see the header note.
           ref: ${{ github.event.release.tag_name || inputs.tag }}
 
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
           cache: gradle
 
       - name: Publish to GitHub Packages
